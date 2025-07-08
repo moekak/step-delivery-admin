@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+@layer base {
+  :root {
+      --primary-color: #2088d7;
+          /* プライマリーカラーの色相・彩度・明度を定義 */
+    /* HSL値（青色ベース） */
+    --primary-h: 204;
+    --primary-s: 74%;
+    --primary-l: 49%;
+  }
+
+
+}
