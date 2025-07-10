@@ -5,6 +5,7 @@ import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import Dashboard from './features/dashboard/components/Dashboard'
 import Tag from './features/tag/components/Tag'
+import InflowActionManager from './features/inflowAction'
 
 function App() {
       const [count, setCount] = useState(0)
@@ -13,6 +14,7 @@ function App() {
             <Routes>
                   <Route path="/dashboard" element={<Dashboard/>}/>
                   <Route path="/tag" element={<Tag/>}/>
+                  <Route path="/infow" element={<InflowActionManager/>}/>
             </Routes>
       )
 }

@@ -11,37 +11,27 @@ function UserList() {
       ])
                               
       const [users, setUsers] = useState([
-            { id: 1, name: '田中太郎', email: 'tanaka@example.com', tags: [1, 4], joinedDate: '2023-12-01' },
-            { id: 2, name: '山田花子', email: 'yamada@example.com', tags: [2, 4, 5], joinedDate: '2023-11-15' },
-            { id: 3, name: '佐藤次郎', email: 'sato@example.com', tags: [3], joinedDate: '2023-10-20' },
-            { id: 4, name: '鈴木美咲', email: 'suzuki@example.com', tags: [1], joinedDate: '2024-01-05' },
-            { id: 5, name: '高橋健一', email: 'takahashi@example.com', tags: [2, 4], joinedDate: '2023-09-10' },
+            { id: 1, name: '田中太郎', clientId: 'a8k9m2x7p4q6', tags: [1, 4], joinedDate: '2023-12-01' },
+            { id: 2, name: '山田花子', clientId: 'n5b3r9t1w8e7', tags: [2, 4, 5], joinedDate: '2023-11-15' },
+            { id: 3, name: '佐藤次郎', clientId: 'f2l6y4c8j1h9', tags: [3], joinedDate: '2023-10-20' },
+            { id: 4, name: '鈴木美咲', clientId: 'z7v3s5k2m9a4', tags: [1], joinedDate: '2024-01-05' },
+            { id: 5, name: '高橋健一', clientId: 'd1g8q6x3n7b2', tags: [2, 4], joinedDate: '2023-09-10' },
       ])
 
       const filteredUsers = users.filter(user =>
             user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            user.email.toLowerCase().includes(searchQuery.toLowerCase())
+            user.clientId.toLowerCase().includes(searchQuery.toLowerCase())
       )
       return (
             <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
                   <table className="min-w-full">
                         <thead className="bg-gray-50">
-                                    <tr>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                          ユーザー
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                          メールアドレス
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                          タグ
-                                    </th>
-                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                                          登録日
-                                    </th>
-                                    <th className="relative px-6 py-3">
-                                          <span className="sr-only">アクション</span>
-                                    </th>
+                              <tr>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ユーザー</th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">顧客コード</th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
+                                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">登録日</th>
+                                    <th className="relative px-6 py-3"><span className="sr-only">アクション</span></th>
                               </tr>
                         </thead>
                         <tbody className="bg-white divide-y divide-gray-200">
@@ -56,11 +46,10 @@ function UserList() {
                                                       </div>
                                                       <div className="ml-4">
                                                             <div className="text-sm font-medium text-gray-900">{user.name}</div>
-                                                            <div className="text-sm text-gray-500">ID: {user.id}</div>
                                                       </div>
                                                 </div>
                                           </td>
-                                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{user.email}</td>
+                                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{user.clientId}</td>
                                           <td className="px-6 py-4">
                                                 <div className="flex flex-wrap gap-1">
                                                       {user.tags.map(tagId => {
