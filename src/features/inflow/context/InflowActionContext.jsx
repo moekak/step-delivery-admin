@@ -105,8 +105,77 @@ export const InflowActionProvider = ({children})=>{
                         { name: '木村拓也', addedAt: '2024-01-19 22:18' }
                   ]
             },
+                  
+            // 既存の5件（省略）
+            // ↓ ここから新規追加分 ↓
+            { 
+                  id: 6, 
+                  actionName: 'LINEスタンプキャンペーン', 
+                  actionCode: 'LINE_STAMP_2024',
+                  tags: [2, 5], 
+                  addedCount: 302,
+                  createdDate: '2024年1月16日',
+                  status: 'active',
+                  recentUsers: [
+                        { name: '西村陽子', addedAt: '2024-01-21 10:00' },
+                        { name: '岡田翔太', addedAt: '2024-01-20 17:45' }
+                  ]
+            },
+            { 
+                  id: 7, 
+                  actionName: 'YouTube紹介動画', 
+                  actionCode: 'YOUTUBE_PR_2024',
+                  tags: [3, 4], 
+                  addedCount: 421,
+                  createdDate: '2024年1月17日',
+                  status: 'active',
+                  recentUsers: [
+                        { name: '井上真央', addedAt: '2024-01-20 21:10' },
+                        { name: '松本潤', addedAt: '2024-01-20 19:30' }
+                  ]
+            },
+            { 
+                  id: 8, 
+                  actionName: 'TikTokチャレンジ', 
+                  actionCode: 'TIKTOK_CHALLENGE_24',
+                  tags: [1, 3], 
+                  addedCount: 198,
+                  createdDate: '2024年1月18日',
+                  status: 'paused',
+                  recentUsers: [
+                        { name: '三浦大地', addedAt: '2024-01-19 16:10' },
+                        { name: '川口春奈', addedAt: '2024-01-19 14:00' }
+                  ]
+            },
+            { 
+                  id: 9, 
+                  actionName: 'LINE友達限定クーポン', 
+                  actionCode: 'LINE_COUPON_2024',
+                  tags: [2], 
+                  addedCount: 342,
+                  createdDate: '2024年1月18日',
+                  status: 'active',
+                  recentUsers: [
+                        { name: '大野智', addedAt: '2024-01-20 15:00' },
+                        { name: '櫻井翔', addedAt: '2024-01-20 12:20' }
+                  ]
+            },
+            { 
+                  id: 10, 
+                  actionName: 'キャンペーンアンケート', 
+                  actionCode: 'SURVEY_CAMP_2024',
+                  tags: [4, 5], 
+                  addedCount: 122,
+                  createdDate: '2024年1月19日',
+                  status: 'completed',
+                  recentUsers: [
+                        { name: '二宮和也', addedAt: '2024-01-19 18:00' },
+                        { name: '相葉雅紀', addedAt: '2024-01-19 16:40' }
+                  ]
+            },
       ])
 
+   
 
       
       const filteredActions = inflowActions.filter(action =>
