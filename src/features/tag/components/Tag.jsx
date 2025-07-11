@@ -15,12 +15,12 @@ function Tag() {
       ])
       
   // ユーザーデータ（サンプル）
-      const [users, setUsers] = useState([
-            { id: 1, name: '田中太郎', email: 'tanaka@example.com', tags: [1, 4], joinedDate: '2023-12-01' },
-            { id: 2, name: '山田花子', email: 'yamada@example.com', tags: [2, 4, 5], joinedDate: '2023-11-15' },
-            { id: 3, name: '佐藤次郎', email: 'sato@example.com', tags: [3], joinedDate: '2023-10-20' },
-            { id: 4, name: '鈴木美咲', email: 'suzuki@example.com', tags: [1], joinedDate: '2024-01-05' },
-            { id: 5, name: '高橋健一', email: 'takahashi@example.com', tags: [2, 4], joinedDate: '2023-09-10' },
+     const [users, setUsers] = useState([
+            { id: 1, name: '田中太郎', clientId: 'a8k9m2x7p4q6', tags: [1, 4], joinedDate: '2023-12-01' },
+            { id: 2, name: '山田花子', clientId: 'n5b3r9t1w8e7', tags: [2, 4, 5], joinedDate: '2023-11-15' },
+            { id: 3, name: '佐藤次郎', clientId: 'f2l6y4c8j1h9', tags: [3], joinedDate: '2023-10-20' },
+            { id: 4, name: '鈴木美咲', clientId: 'z7v3s5k2m9a4', tags: [1], joinedDate: '2024-01-05' },
+            { id: 5, name: '高橋健一', clientId: 'd1g8q6x3n7b2', tags: [2, 4], joinedDate: '2023-09-10' },
       ])
 
       const [activeTab, setActiveTab] = useState('tags')
@@ -51,7 +51,7 @@ function Tag() {
 
   const filteredUsers = users.filter(user =>
     user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.email.toLowerCase().includes(searchQuery.toLowerCase())
+    user.clientId.toLowerCase().includes(searchQuery.toLowerCase())
   )
 
   return (
@@ -256,7 +256,7 @@ function Tag() {
         <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-2">{selectedUser.name}のタグ編集</h3>
-            <p className="text-sm text-gray-500 mb-4">{selectedUser.email}</p>
+            <p className="text-sm text-gray-500 mb-4">{selectedUser.clientId}</p>
             
             <div className="space-y-2 max-h-96 overflow-y-auto">
               {tags.map(tag => (

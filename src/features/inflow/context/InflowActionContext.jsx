@@ -69,7 +69,7 @@ export const InflowActionProvider = ({children})=>{
             { 
                   id: 3, 
                   actionName: 'メルマガ特別企画', 
-                  actionCode: 'EMAIL_SPECIAL_JAN',
+                  actionCode: 'clientId_SPECIAL_JAN',
                   tags: [4], 
                   addedCount: 89,
                   createdDate: '2024年1月15日',
@@ -203,7 +203,7 @@ export const InflowActionProvider = ({children})=>{
             { id: 'line_ads', name: 'aa006', description: 'LINE広告配信' },
             { id: 'yahoo_ads', name: 'aa007', description: 'Yahoo!検索・ディスプレイ広告' },
             { id: 'organic_seo', name: 'aa008', description: 'SEO経由の自然流入' },
-            { id: 'email_marketing', name: 'aa009', description: 'メルマガ・メール配信' },
+            { id: 'clientId_marketing', name: 'aa009', description: 'メルマガ・メール配信' },
             { id: 'referral', name: 'aa0010', description: '友達紹介・口コミ経由' },
             { id: 'direct', name: 'aa012', description: '直接アクセス' },
             { id: 'other', name: 'aa043', description: 'その他の流入経路' }
@@ -240,19 +240,19 @@ export const InflowActionProvider = ({children})=>{
             : filteredTagsForSelection.slice(0, 10)
       
         // ユーザー詳細データ（拡張版）
-      const [allUsers] = useState([
-            { id: 1, name: '田中太郎', email: 'tanaka@example.com', addedAt: '2024-01-20 14:30', actionId: 1 },
-            { id: 2, name: '山田花子', email: 'yamada@example.com', addedAt: '2024-01-20 12:15', actionId: 1 },
-            { id: 3, name: '佐藤次郎', email: 'sato@example.com', addedAt: '2024-01-19 18:45', actionId: 1 },
-            { id: 4, name: '鈴木美咲', email: 'suzuki@example.com', addedAt: '2024-01-20 16:20', actionId: 2 },
-            { id: 5, name: '高橋健一', email: 'takahashi@example.com', addedAt: '2024-01-20 11:30', actionId: 2 },
-            { id: 6, name: '伊藤優子', email: 'ito@example.com', addedAt: '2024-01-19 20:10', actionId: 3 },
-            { id: 7, name: '加藤大輔', email: 'kato@example.com', addedAt: '2024-01-19 15:22', actionId: 3 },
-            { id: 8, name: '小林麻衣', email: 'kobayashi@example.com', addedAt: '2024-01-19 09:15', actionId: 3 },
-            { id: 9, name: '渡辺慎也', email: 'watanabe@example.com', addedAt: '2024-01-20 13:45', actionId: 4 },
-            { id: 10, name: '中村真理', email: 'nakamura@example.com', addedAt: '2024-01-20 10:30', actionId: 5 },
-            { id: 11, name: '木村拓也', email: 'kimura@example.com', addedAt: '2024-01-19 22:18', actionId: 5 },
-      ])
+            const [allUsers] = useState([
+                  { id: 1, name: '田中太郎', clientId: 'a3b7x9k2m5n8p1q', addedAt: '2024-01-20 14:30', actionId: 1 },
+                  { id: 2, name: '山田花子', clientId: '7y2h5j9k3m6n8x1', addedAt: '2024-01-20 12:15', actionId: 1 },
+                  { id: 3, name: '佐藤次郎', clientId: 'p4q8r2s6t1u5v9w', addedAt: '2024-01-19 18:45', actionId: 1 },
+                  { id: 4, name: '鈴木美咲', clientId: 'k8m3n5p2q7r1s6t', addedAt: '2024-01-20 16:20', actionId: 2 },
+                  { id: 5, name: '高橋健一', clientId: 'v9w2x5y8z1a4b7c', addedAt: '2024-01-20 11:30', actionId: 2 },
+                  { id: 6, name: '伊藤優子', clientId: 'd3e6f9g2h5j8k1m', addedAt: '2024-01-19 20:10', actionId: 3 },
+                  { id: 7, name: '加藤大輔', clientId: 'n4p7q1r4s7t1u4v', addedAt: '2024-01-19 15:22', actionId: 3 },
+                  { id: 8, name: '小林麻衣', clientId: 'w7x1y4z7a3b6c9d', addedAt: '2024-01-19 09:15', actionId: 3 },
+                  { id: 9, name: '渡辺慎也', clientId: 'e2f5g8h1j4k7m9n', addedAt: '2024-01-20 13:45', actionId: 4 },
+                  { id: 10, name: '中村真理', clientId: 'p3q6r9s2t5u8v1w', addedAt: '2024-01-20 10:30', actionId: 5 },
+                  { id: 11, name: '木村拓也', clientId: 'x4y7z1a4b7c2d5e', addedAt: '2024-01-19 22:18', actionId: 5 },
+            ])
 
       const value = {
             displayedTags,

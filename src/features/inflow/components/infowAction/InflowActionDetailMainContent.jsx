@@ -27,16 +27,16 @@ function InflowActionDetailMainContent() {
   ]
 
   // ダミーのユーザーデータ
-  const users = [
-    { id: 1, name: '田中太郎', email: 'tanaka@example.com', addedAt: '2024-03-15 14:23:45', pageView: 5 },
-    { id: 2, name: '佐藤花子', email: 'sato@example.com', addedAt: '2024-03-15 13:15:22', pageView: 3 },
-    { id: 3, name: '山田次郎', email: 'yamada@example.com', addedAt: '2024-03-15 11:45:10', pageView: 8 },
-    { id: 4, name: '鈴木美咲', email: 'suzuki@example.com', addedAt: '2024-03-14 16:30:55', pageView: 2 },
-    { id: 5, name: '高橋健一', email: 'takahashi@example.com', addedAt: '2024-03-14 15:20:33', pageView: 6 },
-    { id: 6, name: '渡辺由美', email: 'watanabe@example.com', addedAt: '2024-03-14 10:15:44', pageView: 4 },
-    { id: 7, name: '伊藤大輔', email: 'ito@example.com', addedAt: '2024-03-13 17:45:22', pageView: 7 },
-    { id: 8, name: '中村愛子', email: 'nakamura@example.com', addedAt: '2024-03-13 14:30:11', pageView: 3 },
-  ]
+const users = [
+    { id: 1, name: '田中太郎', clientId: 'f8g2h5j9k3m7n1p', addedAt: '2024-03-15 14:23:45', pageView: 5 },
+    { id: 2, name: '佐藤花子', clientId: 'q4r8s2t6u9v3w7x', addedAt: '2024-03-15 13:15:22', pageView: 3 },
+    { id: 3, name: '山田次郎', clientId: 'y1z5a9b3c7d2e6f', addedAt: '2024-03-15 11:45:10', pageView: 8 },
+    { id: 4, name: '鈴木美咲', clientId: 'g4h8j2k6m1n5p9q', addedAt: '2024-03-14 16:30:55', pageView: 2 },
+    { id: 5, name: '高橋健一', clientId: 'r3s7t2u6v1w5x9y', addedAt: '2024-03-14 15:20:33', pageView: 6 },
+    { id: 6, name: '渡辺由美', clientId: 'z2a6b1c5d9e3f7g', addedAt: '2024-03-14 10:15:44', pageView: 4 },
+    { id: 7, name: '伊藤大輔', clientId: 'h4j8k3m7n2p6q1r', addedAt: '2024-03-13 17:45:22', pageView: 7 },
+    { id: 8, name: '中村愛子', clientId: 's5t9u4v8w3x7y2z', addedAt: '2024-03-13 14:30:11', pageView: 3 },
+]
 
   // 合計値
   const totals = {
@@ -170,7 +170,7 @@ function InflowActionDetailMainContent() {
                     名前
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                    メールアドレス
+                        顧客コード
                   </th>
                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                     追加日時
@@ -194,7 +194,7 @@ function InflowActionDetailMainContent() {
                       </div>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {user.email}
+                      {user.clientId}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {user.addedAt}
