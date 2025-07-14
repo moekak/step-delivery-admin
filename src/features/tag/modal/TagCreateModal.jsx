@@ -44,7 +44,7 @@ function TagCreateModal() {
                         
                         <div className="space-y-4">
                               <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                                    <label className="block text-sm font-medium text-gray-700 mb-1 text-left">
                                           タグ名 <span className="text-red-500">*</span>
                                     </label>
                                     <input
@@ -57,9 +57,7 @@ function TagCreateModal() {
                               </div>
 
                               <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                                          カラー
-                                    </label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-2 text-left">カラー</label>
                                     <div className="flex gap-2"> 
                                           {colorOptions.map(color => (
                                                 <button key={color} onClick={() => setNewTag({ ...newTag, color })} className={`w-8 h-8 rounded-md border-2 transition-all ${newTag.color === color 
@@ -73,7 +71,7 @@ function TagCreateModal() {
                               </div>
 
                               <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1"> 説明</label>
+                                    <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
                                     <textarea
                                           value={newTag.description}
                                           onChange={(e) => setNewTag({ ...newTag, description: e.target.value })}

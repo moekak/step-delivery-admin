@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import Menu from '../../../components/ui/Menu'
-import TagCreateModal from './TagCreateModal'
+import TagCreateModal from '../modal/TagCreateModal'
 import TagList from './TagList'
 import UserList from '../../user/components/UserList'
+import TagEditModal from '../modal/TagEditModal'
 
 function Tag() {
       // タグデータ
@@ -70,7 +71,7 @@ function Tag() {
           </div>
           
           {/* タブ */}
-          <div className="px-6">
+          {/* <div className="px-6">
             <div className="flex space-x-8 border-b border-gray-200">
               <button
                 onClick={() => setActiveTab('tags')}
@@ -93,7 +94,7 @@ function Tag() {
                 ユーザー管理
               </button>
             </div>
-          </div>
+          </div> */}
         </div>
 
         {/* メインコンテンツ */}
@@ -166,6 +167,11 @@ function Tag() {
       {showCreateModal && (
             <TagCreateModal/>
       )}
+      
+      {showEditModal && (
+            <TagEditModal/>
+      )}
+
 
       {/* タグ編集モーダル */}
       {showEditModal && editingTag && (
