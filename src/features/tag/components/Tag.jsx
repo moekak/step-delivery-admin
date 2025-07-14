@@ -168,9 +168,9 @@ function Tag() {
             <TagCreateModal/>
       )}
       
-      {/* {showEditModal && ( */}
+      {showEditModal && (
             <TagEditModal/>
-      {/* )} */}
+      )}
 
 
       {/* タグ編集モーダル */}
