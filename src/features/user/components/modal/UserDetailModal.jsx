@@ -14,7 +14,7 @@ function UserDetailModal({ user, onClose }) {
                   { name: '優良顧客', backgroundColor: '#2563eb' },
                   { name: '東京', backgroundColor: '#06b6d4' }
             ],
-            notes: 'メインプロダクトに興味あり。定期的にフォローアップ必要。'
+            notes: 'テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト'
       }
 
       console.log(userData);

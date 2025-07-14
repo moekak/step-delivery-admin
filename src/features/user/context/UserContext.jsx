@@ -29,7 +29,7 @@ export const UserProvider =({children}) =>{
                   avgResponseTime: '5分',
                   blockStatus: null,
                   purchaseTotal: 125000,
-                  notes: 'メインプロダクトに興味あり。定期的にフォローアップ必要。',
+                  notes: 'テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト',
                   devices: ['iOS', 'Web'],
                   score: 85
             },

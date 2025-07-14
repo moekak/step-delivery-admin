@@ -107,7 +107,7 @@ function UserEditModal({ user }) {
     email: user?.email || 'yamada.hanako@example.com',
     phone: user?.phone || '090-8765-4321',
     status: user?.status || 'active',
-    notes: user?.notes || '定期的に新商品の情報を希望。月1回のフォローアップを実施中。前回購入商品：スキンケアセット（2024年2月）',
+    notes: user?.notes || 'テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト',
     selectedTags: user?.tags || [
       { id: 1, name: 'VIP', backgroundColor: '#7c3aed' },
       { id: 3, name: '新規顧客', backgroundColor: '#059669' },
