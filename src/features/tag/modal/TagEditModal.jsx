@@ -49,7 +49,7 @@ function TagEditModal() {
                                     </label>
                                     <input
                                           type="text"
-                                          value={newTag.name}
+                                          value="新規顧客"
                                           onChange={(e) => setNewTag({ ...newTag, name: e.target.value })}
                                           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                           placeholder="例: 新規顧客"
@@ -73,7 +73,7 @@ function TagEditModal() {
                               <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
                                     <textarea
-                                          value={newTag.description}
+                                          value="テキストテキストテキストテキストテキストテキストテキストテキスト"
                                           onChange={(e) => setNewTag({ ...newTag, description: e.target.value })}
                                           rows={3}
                                           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
@@ -84,7 +84,7 @@ function TagEditModal() {
 
                         <div className="mt-6 flex gap-3">
                               <button onClick={handleCreateTag} disabled={!newTag.name.trim()} className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed">
-                                    作成
+                                    更新
                               </button>
                               <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
                                     onClick={() => {
