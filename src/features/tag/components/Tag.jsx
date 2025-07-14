@@ -43,16 +43,6 @@ function Tag() {
       ]
 
 
-  // 検索フィルター
-  const filteredTags = tags.filter(tag =>
-    tag.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    tag.description?.toLowerCase().includes(searchQuery.toLowerCase())
-  )
-
-  const filteredUsers = users.filter(user =>
-    user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    user.clientId.toLowerCase().includes(searchQuery.toLowerCase())
-  )
 
   return (
     <div className="flex h-screen bg-gray-50">
@@ -65,8 +55,7 @@ function Tag() {
           <div className="px-6 py-4">
             <div className="flex items-center justify-between">
               <div>
-                <h1 className="text-2xl font-semibold text-gray-900">タグ管理</h1>
-                <p className="text-sm text-gray-500 mt-1">ユーザーの分類とセグメント管理</p>
+                <h1 className="text-2xl font-semibold text-gray-900 text-left">タグ管理</h1>
               </div>
               {activeTab === 'tags' && (
                 <button
@@ -85,7 +74,7 @@ function Tag() {
             <div className="flex space-x-8 border-b border-gray-200">
               <button
                 onClick={() => setActiveTab('tags')}
-                className={`pb-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+                className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${
                   activeTab === 'tags' 
                     ? 'border-primary text-primary' 
                     : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -95,7 +84,7 @@ function Tag() {
               </button>
               <button
                 onClick={() => setActiveTab('users')}
-                className={`pb-4 px-1 border-b-2 font-medium text-sm transition-colors ${
+                className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${
                   activeTab === 'users' 
                     ? 'border-primary text-primary' 
                     : 'border-transparent text-gray-500 hover:text-gray-700'
@@ -180,7 +169,7 @@ function Tag() {
 
       {/* タグ編集モーダル */}
       {showEditModal && editingTag && (
-        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50  flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-4">タグを編集</h3>
             
@@ -253,7 +242,7 @@ function Tag() {
 
       {/* ユーザータグ編集モーダル */}
       {showUserTagModal && selectedUser && (
-        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
+        <div className="fixed inset-0 bg-black bg-opacity-50  flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-lg max-w-md w-full p-6">
             <h3 className="text-lg font-medium text-gray-900 mb-2">{selectedUser.name}のタグ編集</h3>
             <p className="text-sm text-gray-500 mb-4">{selectedUser.clientId}</p>

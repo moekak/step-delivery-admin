@@ -5,7 +5,7 @@ import InflowActionMainContent from './infowAction/inflowActionMainContent'
 import { useInflowActionContext } from '../context/InflowActionContext'
 import InflowAnalysisMainContent from './inflowAnalysis/inflowAnalysisMainContent'
 import InflowUserMainContent from './inflowUser/InflowUserMainContent'
-import ChooseTagModal from './infowAction/modal/ChooseTagModal'
+
 import InflowActionDetailMainContent from './infowAction/InflowActionDetailMainContent'
 import CreateInflowActionModal from './infowAction/modal/CreateInflowActionModal'
 import EditInflowActionModal from './infowAction/modal/EditInflowActionModal'

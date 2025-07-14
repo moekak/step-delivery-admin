@@ -7,6 +7,8 @@ import Dashboard from './features/dashboard/components/Dashboard'
 import Tag from './features/tag/components/Tag'
 import { InflowActionProvider } from './features/inflow/context/InflowActionContext'
 import Inflow from './features/inflow/components/Inflow'
+import UserManagement from './features/user/components/UserManagement'
+import { UserProvider } from './features/user/context/UserContext'
 
 
 function App() {
@@ -14,11 +16,15 @@ function App() {
 
       return (
             <InflowActionProvider>
+            <UserProvider>
                   <Routes>
                         <Route path="/dashboard" element={<Dashboard/>}/>
                         <Route path="/tag" element={<Tag/>}/>
                         <Route path="/inflow" element={<Inflow/>}/>  
+                        <Route path="/user" element={<UserManagement/>}/>  
                   </Routes>
+            </UserProvider>
+
             </InflowActionProvider>
 
       )

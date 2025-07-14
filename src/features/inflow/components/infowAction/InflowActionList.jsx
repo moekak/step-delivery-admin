@@ -171,7 +171,7 @@ function InflowActionList() {
 
                   {/* URL表示モーダル */}
                   {showUrlModal && (
-                        <div className="fixed inset-0 bg-gray-500 bg-opacity-75 flex items-center justify-center p-4 z-50">
+                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                               <div className="bg-white rounded-lg max-w-2xl w-full shadow-xl">
                                     {/* モーダルヘッダー */}
                                     <div className="px-6 py-4 border-b border-gray-200">
@@ -218,26 +218,7 @@ function InflowActionList() {
                                                       URLをクリップボードにコピーしました！
                                                 </p>
                                           )}
-{/* 
-                                          <div className="mt-6 space-y-2">
-                                                <h4 className="text-sm font-medium text-gray-900">使用方法：</h4>
-                                                <ul className="text-sm text-gray-600 space-y-1 list-disc list-inside">
-                                                      <li>このURLを広告やSNSの投稿に設定してください</li>
-                                                      <li>URLからの友だち追加が自動的に計測されます</li>
-                                                      <li>詳細画面で日別の統計を確認できます</li>
-                                                </ul>
-                                          </div>
 
-                                          <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-                                                <div className="flex items-start">
-                                                      <i className="fas fa-info-circle text-blue-500 mt-0.5"></i>
-                                                      <div className="ml-2">
-                                                            <p className="text-sm text-blue-800">
-                                                                  QRコードが必要な場合は、このURLをQRコード生成サービスで変換してご利用ください。
-                                                            </p>
-                                                      </div>
-                                                </div>
-                                          </div> */}
                                     </div>
 
                                     {/* モーダルフッター */}

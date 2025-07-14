@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 function Menu() {
       // サイドバーメニューデータ
 
       const [sidebarOpen, setSidebarOpen] = useState(false);
+      const navigate = useNavigate();
       const menuItems = [
             {
                   icon: 'fa-tachometer-alt',
                   label: 'ダッシュボード',
                   active: true,
             },
-            { icon: 'fa-users', label: '友だち管理', badge: '1,234' },
-            { icon: 'fa-paper-plane', label: '一斉配信' },
-            { icon: 'fa-route', label: 'ステップ配信', badge: 'NEW' },
-            { icon: 'fa-robot', label: '自動応答' },
-            { icon: 'fa-tags', label: 'タグ管理' },
-            { icon: 'fa-chart-bar', label: '分析' },
-            { icon: 'fa-cog', label: '設定' },
+            { icon: 'fa-users', label: '友だち管理', badge: '1,234', link: '/user' },
+            { icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
+            { icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/'  },
+            { icon: 'fa-robot', label: '自動応答', link: '/'  },
+            { icon: 'fa-tags', label: 'タグ管理', link: '/tag'  },
+            { icon: 'fa-chart-bar', label: '分析', link: '/'  },
+            { icon: 'fa-cog', label: '設定', link: '/'  },
       ];
 
       return (
@@ -44,11 +46,11 @@ function Menu() {
                         </button>
                   </div>
 
-                  <nav className="mt-8 px-4">
+                  <nav className="mt-8 px-4 cursor-pointer" >
                         {menuItems.map((item, index) => (
                               <a
                                     key={index}
-                                    href="#"
+                                    onClick={()=> navigate(item.link)}
                                     className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 ${
                                           item.active
                                                 ? 'bg-primary text-white'
