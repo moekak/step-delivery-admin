@@ -14,7 +14,7 @@ function Menu() {
             },
             { icon: 'fa-users', label: '友だち管理', badge: '1,234', link: '/user' },
             { icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
-            { icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/'  },
+            { icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage'  },
             { icon: 'fa-robot', label: '自動応答', link: '/'  },
             { icon: 'fa-tags', label: 'タグ管理', link: '/tag'  },
             { icon: 'fa-chart-bar', label: '分析', link: '/'  },

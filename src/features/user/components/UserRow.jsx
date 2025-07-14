@@ -38,12 +38,12 @@ function UserRow({ user, onSelect }) {
                                     className="w-8 h-8 rounded-full mr-3"
                               />
                               <div className="text-sm">
-                                    <p className="font-medium text-gray-900">{user.name}</p>
+                                    <p className="text-sm font-medium text-gray-900">{user.name}</p>
                               </div>
                         </div>
                   </td>
                   <td className="px-6 py-4">
-                        <span className="text-sm font-medium text-gray-900">aa002</span>
+                        <span className="text-sm text-gray-900 font-medium">aa002</span>
                   </td>
                   <td className="px-6 py-4">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusBadge.bg} ${statusBadge.text}`}>
@@ -53,20 +53,20 @@ function UserRow({ user, onSelect }) {
                   <td className="px-6 py-4">
                         <div className="flex flex-wrap gap-1">
                               {user.tags.slice(0, 3).map((tag, idx) => (
-                                    <div className="flex items-center inline-flex px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full" key={idx}>
-                                          <div className="w-2 h-2 rounded-full mr-3" style={{ backgroundColor: "red" }}/>
-                                          <span className="text-xs font-medium text-gray-900">{tag}</span>
-                                    </div>
+                                    <span key={idx} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
+                                          <div className="w-2 h-2 rounded-full mr-1.5 bg-blue-500 " />
+                                          {tag}
+                                    </span>
                               ))}
                         </div>
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex items-center gap-1">
-                              <span className="text-sm text-gray-600">30回</span>
+                              <span className="text-sm text-gray-900 font-medium">30回</span>
                         </div>
                   </td>
                   <td className="px-6 py-4">
-                        <p className="text-sm font-medium text-gray-700">2025年5月12日</p>
+                        <p className="text-sm text-gray-900 font-medium">2025年5月12日</p>
                   </td>
                   <td className="px-6 py-4">
                         <div className="relative action-menu">

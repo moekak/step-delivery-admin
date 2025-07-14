@@ -9,6 +9,8 @@ import { InflowActionProvider } from './features/inflow/context/InflowActionCont
 import Inflow from './features/inflow/components/Inflow'
 import UserManagement from './features/user/components/UserManagement'
 import { UserProvider } from './features/user/context/UserContext'
+import StepDeliveryManagement from './features/stepMessage/StepDeliveryManagement'
+import CreateScenario from './features/stepMessage/CreateScenario'
 
 
 function App() {
@@ -22,6 +24,8 @@ function App() {
                         <Route path="/tag" element={<Tag/>}/>
                         <Route path="/inflow" element={<Inflow/>}/>  
                         <Route path="/user" element={<UserManagement/>}/>  
+                        <Route path="/stepMessage" element={<StepDeliveryManagement/>}/>  
+                        <Route path="/create/stepMessage" element={<CreateScenario/>}/>  
                   </Routes>
             </UserProvider>
 
