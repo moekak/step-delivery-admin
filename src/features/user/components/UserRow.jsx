@@ -47,7 +47,7 @@ function UserRow({ user, onSelect }) {
                   </td>
                   <td className="px-6 py-4">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusBadge.bg} ${statusBadge.text}`}>
-                        {statusBadge.label}
+                              {statusBadge.label}
                         </span>
                   </td>
                   <td className="px-6 py-4">
@@ -62,8 +62,7 @@ function UserRow({ user, onSelect }) {
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex items-center gap-1">
-                              <span>{frequencyBadge.icon}</span>
-                              <span className="text-sm text-gray-600">{frequencyBadge.label}</span>
+                              <span className="text-sm text-gray-600">30回</span>
                         </div>
                   </td>
                   <td className="px-6 py-4">
