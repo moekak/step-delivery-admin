@@ -273,7 +273,7 @@ function DraggableStep({ step, index, isActive, onClick, onDelete, onDuplicate }
         <i className="fas fa-grip-vertical text-gray-400 cursor-move"></i>
       </div>
       
-      <div className="ml-6">
+      <div>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center">
             <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
