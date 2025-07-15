@@ -2,7 +2,7 @@ import React from 'react';
 import { useInflowActionContext } from '../../../context/InflowActionContext';
 
 function CreateBasicInformationModal() {
-      const { newAction, setNewAction } = useInflowActionContext();
+      const { newAction } = useInflowActionContext();
       return (
             <div className="space-y-4">
                   <h4 className="text-md font-medium text-gray-900 border-b border-gray-200 pb-2 text-left">
@@ -16,7 +16,6 @@ function CreateBasicInformationModal() {
                         <input
                               type="text"
                               value={newAction.actionName}
-                              o
                               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                               placeholder="例: 春のキャンペーン2024"
                         />

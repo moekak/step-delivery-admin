@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import Menu from '../../components/ui/Menu'
+import { useNavigate } from 'react-router-dom'
 
 
 // ステップ配信管理メインコンポーネント
@@ -8,6 +9,7 @@ function StepDeliveryManagement() {
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [selectedScenario, setSelectedScenario] = useState(null)
   const [showMenu, setShowMenu] = useState(null)
+  const navigate = useNavigate()
 
   // ダミーデータ
   const [scenarios] = useState([
@@ -111,7 +113,7 @@ function StepDeliveryManagement() {
                 <p className="text-sm text-gray-500 mt-1">自動配信シナリオの作成・管理</p>
               </div>
               <button 
-                onClick={() => setShowCreateModal(true)}
+                onClick={() => navigate("/create/stepMessage")}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
               >
                 <i className="fas fa-plus mr-2"></i>

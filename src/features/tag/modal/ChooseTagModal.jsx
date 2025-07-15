@@ -1,7 +1,4 @@
-import React from 'react'
-import SearchTagModal from '../../inflow/components/infowAction/modal/SearchTagModal'
-import InflowTagList from '../../inflow/components/infowAction/modal/InflowTagList'
-import { useInflowActionContext } from '../../inflow/context/InflowActionContext'
+
 
 function ChooseTagModal({ isOpen, onClose }) {
   const dummyTags = [

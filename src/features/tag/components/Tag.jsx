@@ -1,11 +1,23 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
 import TagCreateModal from '../modal/TagCreateModal'
 import TagList from './TagList'
-import UserList from '../../user/components/UserList'
 import TagEditModal from '../modal/TagEditModal'
+import axios from 'axios'
 
 function Tag() {
+
+      const formData = {id: 17}
+      const generateToken = async() =>{
+            const response = await axios.post("https://step-api.tokyo/api/token", formData);
+            console.log('6. ✅ 成功:', response.data);
+            return response.data;
+      }
+
+      useEffect(()=>{
+            generateToken()
+      },[])
+
       // タグデータ
       const [tags, setTags] = useState([
             { id: 1, name: '新規顧客', color: '#059669', count: 234, createdAt: '2024-01-15', description: '初めて購入したお客様' },
@@ -156,9 +168,9 @@ function Tag() {
             )}
 
             {/* ユーザー管理タブ */}
-            {activeTab === 'users' && (
+            {/* {activeTab === 'users' && (
               <UserList/>
-            )}
+            )} */}
           </div>
         </div>
       </div>

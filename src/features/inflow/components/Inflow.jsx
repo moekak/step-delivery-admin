@@ -4,7 +4,7 @@ import InflowActionHeader from './infowAction/InflowActionHeader'
 import InflowActionMainContent from './infowAction/inflowActionMainContent'
 import { useInflowActionContext } from '../context/InflowActionContext'
 import InflowAnalysisMainContent from './inflowAnalysis/inflowAnalysisMainContent'
-import InflowUserMainContent from './inflowUser/InflowUserMainContent'
+
 
 import InflowActionDetailMainContent from './infowAction/InflowActionDetailMainContent'
 import CreateInflowActionModal from './infowAction/modal/CreateInflowActionModal'
@@ -46,8 +46,6 @@ function Inflow() {
                                     {activeTab === 'actions' && <InflowActionMainContent/>}
                                     {/* 流入分析タブ */}
                                     {activeTab === 'analytics' && <InflowAnalysisMainContent/>}
-                                    {/* 追加ユーザー管理タブ */}
-                                    {activeTab === 'users' && <InflowUserMainContent/>}
 
                                     {activeTab === 'detail' && <InflowActionDetailMainContent/>}
                               </div>

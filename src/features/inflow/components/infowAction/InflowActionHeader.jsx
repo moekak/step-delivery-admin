@@ -1,5 +1,5 @@
 import React from 'react'
-import InflowActionTab from '../common/InflowTab'
+import InflowTab from '../common/InflowTab'
 import { useInflowActionContext } from '../../context/InflowActionContext'
 
 function InflowActionHeader() {
@@ -21,7 +21,7 @@ function InflowActionHeader() {
                   </div>
                   
                   {/* タブ */}
-                  <InflowActionTab/>
+                  <InflowTab/>
             </div>
       )
 }

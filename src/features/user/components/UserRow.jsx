@@ -1,7 +1,7 @@
-import { UserContext, useUserContext } from "../context/UserContext"
+import { useUserContext } from "../context/UserContext"
 
 // ユーザー行コンポーネント
-function UserRow({ user, onSelect }) {
+function UserRow({ user }) {
             const getStatusBadge = (status) => {
             const badges = {
                   active: { bg: 'bg-green-100', text: 'text-green-800', label: 'アクティブ' },
@@ -11,18 +11,8 @@ function UserRow({ user, onSelect }) {
             return badges[status]
       }
 
-      const getFrequencyBadge = (frequency) => {
-            const badges = {
-                  high: { icon: '🔥', label: '高頻度' },
-                  medium: { icon: '⚡', label: '中頻度' },
-                  low: { icon: '💤', label: '低頻度' },
-                  none: { icon: '❌', label: 'なし' }
-            }
-            return badges[frequency]
-      }
 
       const statusBadge = getStatusBadge(user.status)
-      const frequencyBadge = getFrequencyBadge(user.accessFrequency)
       const {setOpenMenu, openMenu, menuId, setMenuId, setAction, setSelectedUser} = useUserContext()
 
       return (
@@ -32,11 +22,7 @@ function UserRow({ user, onSelect }) {
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex items-center">
-                              <img 
-                                    src={`https://i.pravatar.cc/40`}
-                                    alt={user.name}
-                                    className="w-8 h-8 rounded-full mr-3"
-                              />
+                              <img src={`https://i.pravatar.cc/40`} alt={user.name} className="w-8 h-8 rounded-full mr-3"/>
                               <div className="text-sm">
                                     <p className="text-sm font-medium text-gray-900">{user.name}</p>
                               </div>
