@@ -256,8 +256,8 @@ function ScenarioRow({ scenario, onMenuClick, showMenu }) {
     <tr className="hover:bg-gray-50">
       <td className="px-6 py-4">
         <div>
-          <p className="text-sm font-medium text-gray-900">{scenario.name}</p>
-          <p className="text-xs text-gray-500 mt-1">{scenario.description}</p>
+          <p className="text-sm font-medium text-gray-900 text-left">{scenario.name}</p>
+          <p className="text-xs text-gray-500 mt-1 text-left">{scenario.description}</p>
         </div>
       </td>
       <td className="px-6 py-4">
