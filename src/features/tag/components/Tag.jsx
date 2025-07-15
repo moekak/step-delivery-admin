@@ -3,20 +3,20 @@ import Menu from '../../../components/ui/Menu'
 import TagCreateModal from '../modal/TagCreateModal'
 import TagList from './TagList'
 import TagEditModal from '../modal/TagEditModal'
-import axios from 'axios'
+// import axios from 'axios'
 
 function Tag() {
 
-      const formData = {id: 17}
-      const generateToken = async() =>{
-            const response = await axios.post("https://step-api.tokyo/api/token", formData);
-            console.log('6. ✅ 成功:', response.data);
-            return response.data;
-      }
+      // const formData = {id: 17}
+      // const generateToken = async() =>{
+      //       const response = await axios.post("https://step-api.tokyo/api/token", formData);
+      //       console.log('6. ✅ 成功:', response.data);
+      //       return response.data;
+      // }
 
-      useEffect(()=>{
-            generateToken()
-      },[])
+      // useEffect(()=>{
+      //       generateToken()
+      // },[])
 
       // タグデータ
       const [tags, setTags] = useState([

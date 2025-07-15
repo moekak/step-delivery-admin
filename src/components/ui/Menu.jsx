@@ -6,7 +6,7 @@ function Menu() {
       const location = useLocation();
       const navigate = useNavigate();
       const menuItems = [
-            {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/dashboard'},
+            {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
             {icon: 'fa-users', label: '友だち管理', badge: '1,234', link: '/user' },
             {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
             {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage'  },

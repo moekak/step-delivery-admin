@@ -145,14 +145,14 @@ function StepDeliveryManagement() {
         <div className="flex-1 overflow-y-auto">
           <div className="px-6 py-6">
             {/* 統計カード */}
-            <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-6">
+            {/* <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mb-6">
               <StatCard icon="fas fa-layer-group" label="総シナリオ数" value={stats.total} />
               <StatCard icon="fas fa-play-circle" label="配信中" value={stats.active} color="green" />
               <StatCard icon="fas fa-paper-plane" label="総配信数" value={stats.totalSent.toLocaleString()} color="blue" />
               <StatCard icon="fas fa-percentage" label="平均CV率" value={`${stats.avgConversion.toFixed(1)}%`} color="purple" />
               <StatCard icon="fas fa-users" label="到達ユーザー" value="3,456" color="yellow" />
               <StatCard icon="fas fa-clock" label="今日の配信" value="234" color="gray" />
-            </div>
+            </div> */}
 
             {/* シナリオテーブル */}
             <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
@@ -174,9 +174,9 @@ function StepDeliveryManagement() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       配信数
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    {/* <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       CV率
-                    </th>
+                    </th> */}
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                       最終更新
                     </th>
@@ -284,7 +284,7 @@ function ScenarioRow({ scenario, onMenuClick, showMenu }) {
       <td className="px-6 py-4">
         <span className="text-sm text-gray-900">{scenario.totalSent.toLocaleString()}件</span>
       </td>
-      <td className="px-6 py-4">
+      {/* <td className="px-6 py-4">
         <div className="flex items-center">
           <div className="flex-1 bg-gray-200 rounded-full h-2 mr-2 max-w-[60px]">
             <div 
@@ -294,7 +294,7 @@ function ScenarioRow({ scenario, onMenuClick, showMenu }) {
           </div>
           <span className="text-sm font-medium text-gray-700">{scenario.conversionRate}%</span>
         </div>
-      </td>
+      </td> */}
       <td className="px-6 py-4">
         <p className="text-sm text-gray-700">{scenario.lastUpdated}</p>
       </td>
