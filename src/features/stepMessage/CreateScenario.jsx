@@ -787,11 +787,6 @@ function BranchFlowEditor({ branches, onUpdate, availableTags }) {
 
   const getConditionTypes = () => [
     { value: 'tag', label: 'タグを持っている', icon: '🏷️' },
-    { value: 'user_type', label: 'ユーザータイプ', icon: '👤' },
-    { value: 'gender', label: '性別', icon: '⚥' },
-    { value: 'age', label: '年齢', icon: '🎂' },
-    { value: 'prefecture', label: '都道府県', icon: '📍' },
-    { value: 'follow_days', label: 'フォロー日数', icon: '📅' }
   ]
 
   const getValueInput = (condition, branchId) => {
@@ -1782,22 +1777,6 @@ function CreateScenario() {
                           className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                           placeholder="例: 新規友だち向けウェルカムメッセージ"
                         />
-                        
-                        {/* クイック選択 */}
-                        {/* <div className="mt-3">
-                          <p className="text-xs text-gray-500 mb-2 text-left">よく使われる名前:</p>
-                          <div className="flex flex-wrap gap-2">
-                            {['ウェルカムメッセージ', '購入お礼メッセージ', 'フォローアップ配信', '誕生日配信'].map(name => (
-                              <button
-                                key={name}
-                                onClick={() => setScenario({...scenario, name})}
-                                className="px-3 py-1 text-xs bg-gray-100 text-gray-700 rounded-full hover:bg-blue-100 hover:text-blue-700 transition-all"
-                              >
-                                {name}
-                              </button>
-                            ))}
-                          </div>
-                        </div> */}
                       </div>
 
                       {/* 説明 */}
@@ -1816,32 +1795,58 @@ function CreateScenario() {
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-3 text-left">対象ユーザー</label>
                         <button
-                              onClick={() => setShowTagModal(true)}
-                              className="w-full p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all"
+                        onClick={() => setShowTagModal(true)}
+                        className="w-full p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all"
                         >
-                          {scenario.targetTags.length > 0 ? (
-                            <div>
-                              <div className="flex flex-wrap gap-2 justify-center mb-2">
-                                {scenario.targetTags.map((tagId) => {
-                                  const tag = availableTags.find(t => t.id === tagId)
-                                  return tag ? (
-                                    <span key={tag.id} className="inline-flex items-center px-3 py-1 bg-white border border-gray-200 rounded-full text-sm">
-                                      <div className="w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: tag.color }} />
-                                      {tag.name}
-                                    </span>
-                                  ) : null
-                                })}
+                        {scenario.targetTags.length > 0 || scenario.targetActions?.length > 0 ? (
+                              <div>
+                              {/* タグの表示 */}
+                              {scenario.targetTags.length > 0 && (
+                              <div className="mb-3">
+                                    <div className="text-xs text-gray-500 mb-1 text-left">対象タグ:</div>
+                                    <div className="flex flex-wrap gap-2 justify-center">
+                                    {scenario.targetTags.map((tagId) => {
+                                    const tag = availableTags.find(t => t.id === tagId)
+                                    return tag ? (
+                                          <span key={tag.id} className="inline-flex items-center px-3 py-1 bg-white border border-gray-200 rounded-full text-sm">
+                                          <div className="w-2.5 h-2.5 rounded-full mr-2" style={{ backgroundColor: tag.color }} />
+                                          {tag.name}
+                                          </span>
+                                    ) : null
+                                    })}
+                                    </div>
                               </div>
-                              <p className="text-xs text-gray-500">クリックして編集</p>
-                            </div>
-                          ) : (
-                            <div>
+                              )}
+                              
+                              {/* 流入アクションの表示 */}
+                              {scenario.targetActions?.length > 0 && (
+                              <div className="mb-2">
+                                    <div className="text-xs text-gray-500 mb-1 text-left">流入アクション:</div>
+                                    <div className="flex flex-wrap gap-2 justify-center">
+                                    {scenario.targetActions.map((actionId) => {
+                                    const action = availableActions?.find(a => a.id === actionId)
+                                    return action ? (
+                                          <span key={action.id} className="inline-flex items-center px-3 py-1 bg-blue-50 border border-blue-200 rounded-full text-sm">
+                                          <i className={`${action.icon} text-blue-600 mr-2 text-xs`}></i>
+                                          {action.name}
+                                          </span>
+                                    ) : null
+                                    })}
+                                    </div>
+                              </div>
+                              )}
+                              
+                              <p className="text-xs text-gray-500 mt-2">クリックして編集</p>
+                              </div>
+                        ) : (
+                              <div>
                               <i className="fas fa-users text-gray-400 text-2xl mb-2"></i>
-                              <p className="text-sm text-gray-600">全員に配信 / タグで絞り込み</p>
-                            </div>
-                          )}
+                              <p className="text-sm text-gray-600">全員に配信 / 条件で絞り込み</p>
+                              <p className="text-xs text-gray-500 mt-1">タグや流入アクションで配信対象を設定</p>
+                              </div>
+                        )}
                         </button>
-                      </div>
+                        </div>
                     </div>
                   </div>
 
@@ -2413,63 +2418,147 @@ function ScheduleModal({ dateTime, onClose, onSave }) {
 }
 
 // タグ選択モーダル
-function TagSelectionModal({ availableTags, selectedTags, onClose, onSave }) {
-  const [tempSelected, setTempSelected] = useState(selectedTags)
+function TagSelectionModal({ 
+  availableTags = [], 
+  selectedTags = [], 
+  availableActions = [], 
+  selectedActions = [], 
+  onClose, 
+  onSave 
+}) {
+  const [activeTab, setActiveTab] = useState('tags')
+  const [tempSelectedTags, setTempSelectedTags] = useState(Array.isArray(selectedTags) ? selectedTags : [])
+  const [tempSelectedActions, setTempSelectedActions] = useState(Array.isArray(selectedActions) ? selectedActions : [])
+
+  const handleSave = () => {
+    onSave({
+      tags: tempSelectedTags,
+      actions: tempSelectedActions
+    })
+  }
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
       <div className="bg-white rounded-lg w-full max-w-md">
         <div className="p-4 border-b flex items-center justify-between">
-          <h3 className="text-lg font-semibold">対象タグを選択</h3>
+          <h3 className="text-lg font-semibold">配信条件を選択</h3>
           <button onClick={onClose} className="text-gray-400 hover:text-gray-600">
-            <i className="fas fa-times"></i>
+            ✕
           </button>
         </div>
-        <div className="p-4 max-h-96 overflow-y-auto">
-          <div className="space-y-2">
-            <label className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-              <input
-                type="radio"
-                checked={tempSelected.length === 0}
-                onChange={() => setTempSelected([])}
-                className="mr-3"
-              />
-              <div className="flex items-center">
-                <i className="fas fa-users text-blue-500 mr-3"></i>
-                <span className="text-sm font-medium">全員に配信</span>
-              </div>
-            </label>
-            
-            <div className="border-t border-gray-200 pt-3 mt-3">
-              <p className="text-xs text-gray-500 mb-2">または、タグで絞り込み:</p>
-              {availableTags.map(tag => (
-                <label key={tag.id} className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
-                  <input
-                    type="checkbox"
-                    checked={tempSelected.includes(tag.id)}
-                    onChange={(e) => {
-                      if (e.target.checked) {
-                        setTempSelected([...tempSelected, tag.id])
-                      } else {
-                        setTempSelected(tempSelected.filter(id => id !== tag.id))
-                      }
-                    }}
-                    className="mr-3"
-                  />
-                  <div className="flex items-center flex-1">
-                    <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.color }} />
-                    <span className="text-sm font-medium">{tag.name}</span>
-                  </div>
-                </label>
-              ))}
-            </div>
-          </div>
+        
+        {/* タブナビゲーション */}
+        <div className="flex border-b">
+          <button
+            onClick={() => setActiveTab('tags')}
+            className={`flex-1 py-3 px-4 text-sm font-medium border-b-2 ${
+              activeTab === 'tags' 
+                ? 'border-blue-500 text-blue-600 bg-blue-50' 
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            🏷️ 対象タグ
+          </button>
+          <button
+            onClick={() => setActiveTab('actions')}
+            className={`flex-1 py-3 px-4 text-sm font-medium border-b-2 ${
+              activeTab === 'actions' 
+                ? 'border-blue-500 text-blue-600 bg-blue-50' 
+                : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+            }`}
+          >
+            ➡️ 流入アクション
+          </button>
         </div>
+
+        <div className="p-4 max-h-96 overflow-y-auto">
+          {activeTab === 'tags' ? (
+            <div className="space-y-2">
+              <label className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                <input
+                  type="radio"
+                  checked={tempSelectedTags.length === 0}
+                  onChange={() => setTempSelectedTags([])}
+                  className="mr-3"
+                />
+                <div className="flex items-center">
+                  👥 <span className="text-sm font-medium ml-2">全員に配信</span>
+                </div>
+              </label>
+              
+              <div className="border-t border-gray-200 pt-3 mt-3">
+                <p className="text-xs text-gray-500 mb-2">または、タグで絞り込み:</p>
+                {availableTags.map(tag => (
+                  <label key={tag.id} className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input
+                      type="checkbox"
+                      checked={tempSelectedTags.includes(tag.id)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setTempSelectedTags([...tempSelectedTags, tag.id])
+                        } else {
+                          setTempSelectedTags(tempSelectedTags.filter(id => id !== tag.id))
+                        }
+                      }}
+                      className="mr-3"
+                    />
+                    <div className="flex items-center flex-1">
+                      <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.color }} />
+                      <span className="text-sm font-medium">{tag.name}</span>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              <label className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                <input
+                  type="radio"
+                  checked={tempSelectedActions.length === 0}
+                  onChange={() => setTempSelectedActions([])}
+                  className="mr-3"
+                />
+                <div className="flex items-center">
+                  🌐 <span className="text-sm font-medium ml-2">全ての流入元</span>
+                </div>
+              </label>
+              
+              <div className="border-t border-gray-200 pt-3 mt-3">
+                <p className="text-xs text-gray-500 mb-2">または、流入アクションで絞り込み:</p>
+                {availableActions.map(action => (
+                  <label key={action.id} className="flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                    <input
+                      type="checkbox"
+                      checked={tempSelectedActions.includes(action.id)}
+                      onChange={(e) => {
+                        if (e.target.checked) {
+                          setTempSelectedActions([...tempSelectedActions, action.id])
+                        } else {
+                          setTempSelectedActions(tempSelectedActions.filter(id => id !== action.id))
+                        }
+                      }}
+                      className="mr-3"
+                    />
+                    <div className="flex items-center flex-1">
+                      <span className="mr-3">{action.icon}</span>
+                      <div>
+                        <div className="text-sm font-medium">{action.name}</div>
+                        <div className="text-xs text-gray-500">{action.description}</div>
+                      </div>
+                    </div>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+        
         <div className="p-4 border-t flex justify-end gap-3">
           <button onClick={onClose} className="px-4 py-2 border border-gray-300 text-gray-700 rounded hover:bg-gray-50">
             キャンセル
           </button>
-          <button onClick={() => onSave(tempSelected)} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+          <button onClick={handleSave} className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
             選択
           </button>
         </div>

@@ -20,7 +20,7 @@ function CreateBasicInformationModal() {
                               placeholder="例: 春のキャンペーン2024"
                         />
                   </div>
-                  <div>
+                  {/* <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1 text-left">
                               Liff ID <span className="text-red-500">*</span>
                         </label>
@@ -30,7 +30,7 @@ function CreateBasicInformationModal() {
                               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                               placeholder="1234567890-AbcdEfgh"
                         />
-                  </div>
+                  </div> */}
             </div>
       );
 }

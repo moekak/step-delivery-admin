@@ -82,41 +82,17 @@ function CreateInflowActionModal() {
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2 text-left">
-                  広告コード/流入経路 <span className="text-red-500">*</span>
+                  広告コード<span className="text-red-500">*</span>
                 </label>
-                <select
-                  value={newAction.adCode}
-                  onChange={(e) => setNewAction({...newAction, adCode: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
-                >
-                  <option value="">流入経路を選択してください</option>
-                  {adCodes.map(code => (
-                    <option key={code.id} value={code.id}>
-                      {code.name} - {code.description}
-                    </option>
-                  ))}
-                </select>
+                  <input
+                            type="text"
+                        //     value={newAction.actionName}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                            placeholder="aa001"
+                      />
               </div>
             </div>
 
-            {/* ステータス */}
-            <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2 text-left">
-                  ステータス<span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={newAction.status}
-                  onChange={(e) => setNewAction({...newAction, status: e.target.value})}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
-                >
-                  <option value="">ステータスを選択してください</option>
-                  <option value="active">アクティブ</option>
-                  <option value="paused">一時停止</option>
-                  <option value="completed">完了</option>
-                </select>
-              </div>
-            </div>
 
             {/* フォルダ選択 */}
             <div className="space-y-4">

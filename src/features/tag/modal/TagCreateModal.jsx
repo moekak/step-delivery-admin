@@ -1,9 +1,29 @@
 import React, { useEffect, useState } from 'react'
 import { useTagCreateContext } from '../context/TagCreateContext'
+import { useMutation } from '@tanstack/react-query'
 
 function TagCreateModal() {
 
       const {colorOptions, setTagData, tagData} = useTagCreateContext()  
+      const {mutate, isPending, isError, isSuccess, error, data} = useMutation({
+            mutationFn: createTag,
+            onError: (error)=>{
+
+            },
+            onSuccess: (data)=>{
+
+            }
+      })
+
+      const createTag = async(tagData) =>{
+            const response = await axios("https://twitter-clone.click/api/login", tagData)
+            return response.data
+      }
+
+      const handleSubmit = async(e) =>{
+            e.preventDefault()
+            mutate(tagData)
+      }
       
       
       useEffect(()=>{
