@@ -164,10 +164,6 @@ function StepDeliveryDetail() {
                 <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${getStatusBadge(scenario.status).bg} ${getStatusBadge(scenario.status).text}`}>
                   {getStatusBadge(scenario.status).label}
                 </span>
-                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
-                  <i className="fas fa-edit mr-2"></i>
-                  編集
-                </button>
               </div>
             </div>
           </div>
