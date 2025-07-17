@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 
 function Menu() {
       const [sidebarOpen, setSidebarOpen] = useState(false);
       const location = useLocation();
       const navigate = useNavigate();
+      const {id} = useParams()
+
+      console.log(id);
+      
       const menuItems = [
             {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
             {icon: 'fa-users', label: '友だち管理', badge: '1,234', link: '/user' },
@@ -41,7 +45,7 @@ function Menu() {
                               <a
                                     key={index}
                                     onClick={()=>{
-                                          navigate(item.link);
+                                          navigate(`${item.link}/${id}`);
                                           setSelectedMenu(item.name)
                                     }}
 

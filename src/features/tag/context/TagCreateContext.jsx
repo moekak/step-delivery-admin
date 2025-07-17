@@ -26,9 +26,11 @@ export const TagCreateProvider = ({children}) =>{
             description: "",
       })
 
+      const [folders, setFolders] = useState([])
+
 
       const value = {
-            tagData, setTagData,colorOptions
+            tagData, setTagData, colorOptions, folders, setFolders
       }
 
       return (

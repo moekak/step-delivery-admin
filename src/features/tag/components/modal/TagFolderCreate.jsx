@@ -1,34 +1,25 @@
-import { useMutation } from '@tanstack/react-query'
-import axios from 'axios'
-import React, { useEffect, useState } from 'react'
+
+import { useState } from 'react'
+import ModalLoading from '../../../../components/ui/ModalLoading'
+import { useParams } from 'react-router-dom'
+import { useCreateTagFolder } from '../../hooks/useCreateTagFolder'
 
 function TagFolderCreate() {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
+      const {errorMsg, createTagFolder, successMsg,  isCreating} = useCreateTagFolder()
       const [tagFolder, setTagFolder] = useState("")
-
-      const createTagFolder = async(data) =>{
-            const response = await axios.post("https://step-api.tokyo/api/create/tag/folder", data)
-            return response.data
-      }
+      const {id} = useParams()
 
       const handleSubmit = (e) =>{
             e.preventDefault()
-            mutate({"tag_folder" : tagFolder})
+            createTagFolder({"tag_folder" : tagFolder, "account_id":id})
+            setTagFolder("")
       }
 
-      const {isPending, mutate} = useMutation({
-            mutationFn: createTagFolder,
-                  
-            onError: (error)=>{
-                  console.error('フォルダ作成エラー:', error)
-            },
-            onSuccess: (data)=>{
-                  console.log(data);
-            }
-      })
 
       return (
             <>
+                  {/* {isCreating && <ModalLoading message={"処理中..."} subMessage={"タグフォルダを作成しています"}/>} */}
                   {!isCreatingFolder ? (
                         <button
                               type="button"
@@ -45,16 +36,19 @@ function TagFolderCreate() {
                                     placeholder="フォルダ名を入力..."
                                     autoFocus
                                     onChange={(e)=> setTagFolder(e.target.value)}
+                                    value={tagFolder}
+
                               />
                               <button
                                     type="button"
-                                    className="px-3 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300"
+                                    className="flex items-center px-3 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300"
                                     onClick={handleSubmit}
-                                    // onClick={handleCreateFolder}
-                                    // disabled={!newFolderName.trim() || isFolderPending}
+                                    disabled={isCreating}
                               >
-                                    作成
-                                    {/* {isFolderPending ? '作成中...' : '作成'} */}
+                                    {isCreating &&(
+                                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
+                                    )}
+                                    {isCreating ? '作成中...' : '作成'}
                               </button>
                               <button
                                     type="button"
@@ -64,6 +58,12 @@ function TagFolderCreate() {
                                     キャンセル
                               </button>
                         </div>
+                  )}
+                  {errorMsg && (
+                        <p className="mt-2 text-sm text-red-600 text-left">{errorMsg}</p>
+                  )}
+                  {successMsg && (
+                        <p className="mt-2 text-sm text-green-600 text-left">{successMsg}</p>
                   )}
             </>
       )     

@@ -1,12 +1,40 @@
 import React, { useEffect, useState } from 'react'
-import { useTagCreateContext } from '../context/TagCreateContext'
+import { useTagCreateContext } from '../../context/TagCreateContext'
 import { useMutation } from '@tanstack/react-query'
 import TagFolderCreate from './TagFolderCreate'
+import { useParams } from 'react-router-dom'
+import axios from 'axios'
 
 function TagCreateModal() {
       const {colorOptions, setTagData, tagData, folders = []} = useTagCreateContext()
-      // const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const [newFolderName, setNewFolderName] = useState('')
+      const id = useParams()
+      const accountId = {"account_id":id}
+      const token = localStorage.getItem('token');
+      
+      useEffect(() => {
+            const fetchData = async () => {
+            try {
+                  const response = await axios.post(
+                  "https://step-api.tokyo/api/tag/folder",
+                  accountId, // ここも気になるので後述
+                  {
+                  headers: {
+                        Authorization: token ? `Bearer ${token}` : '',
+                        'Content-Type': 'application/json',
+                  },
+                  }
+                  );
+
+                  console.log(response.data);
+            } catch (error) {
+                  console.error("APIエラー", error);
+            }
+            };
+
+            fetchData();
+            }, []);
+
       
       const createTag = async(tagData) =>{
             const response = await axios("https://twitter-clone.click/api/login", tagData)

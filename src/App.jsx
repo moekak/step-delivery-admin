@@ -28,21 +28,21 @@ function App() {
                   <UserProvider>
                   <TagCreateProvider>
                         <Routes>
-                              <Route path="/login" element={<Login/>}/>
-                              <Route path="/" element={<Dashboard/>}/>
-                              <Route path="/tag" 
+                              <Route path="/login/:id" element={<Login/>}/>
+                              <Route path="/:id" element={<Dashboard/>}/>
+                              <Route path="/tag/:id" 
                               element={
                                           <PrivateRoute redirectTo="/login">
                                                 <Tag />
                                           </PrivateRoute>
                                     }
                               />
-                              <Route path="/inflow" element={<Inflow/>}/>  
-                              <Route path="/user" element={<UserManagement/>}/>  
-                              <Route path="/stepMessage" element={<StepDeliveryManagement/>}/>  
-                              <Route path="/create/stepMessage" element={<CreateScenario/>}/>  
-                              <Route path="/edit/stepMessage" element={<EditScenario/>}/>  
-                              <Route path="/show/stepMessage" element={<StepDeliveryDetail/>}/>  
+                              <Route path="/inflow/:id" element={<Inflow/>}/>  
+                              <Route path="/user/:id" element={<UserManagement/>}/>  
+                              <Route path="/stepMessag/:ide" element={<StepDeliveryManagement/>}/>  
+                              <Route path="/create/stepMessage/:id" element={<CreateScenario/>}/>  
+                              <Route path="/edit/stepMessage/:id" element={<EditScenario/>}/>  
+                              <Route path="/show/stepMessage/:id" element={<StepDeliveryDetail/>}/>  
                         </Routes>  
                   </TagCreateProvider>
                   </UserProvider>

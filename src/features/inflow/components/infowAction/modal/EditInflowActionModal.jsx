@@ -1,6 +1,6 @@
 import { useState } from "react"
 import CreateBasicInformationModal from "./CreateBasicInformationModal"
-import ChooseTagModal from "../../../../tag/modal/ChooseTagModal"
+import ChooseTagModal from "../../../../tag/components/modal/ChooseTagModal"
 
 function EditInflowActionModal() {
   const [showTagModal, setShowTagModal] = useState(false)

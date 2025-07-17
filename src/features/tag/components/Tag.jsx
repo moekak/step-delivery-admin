@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
-import TagCreateModal from '../modal/TagCreateModal'
+import TagCreateModal from './modal/TagCreateModal'
 import TagList from './TagList'
-import TagEditModal from '../modal/TagEditModal'
+import TagEditModal from './modal/TagEditModal'
 import axios from 'axios'
 import useCheckToken from '../../../hook/useCheckToken'
 

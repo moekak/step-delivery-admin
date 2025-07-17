@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 
 function Login() {
 
@@ -9,6 +9,7 @@ function Login() {
       const [password, setPassword] = useState("");
       const [authError , setAuthError] = useState("")
       const navigate = useNavigate()
+      const {id} = useParams()
 
       const login = async(loginData) =>{
             const response = await axios.post("https://step-api.tokyo/api/login", loginData)
@@ -24,7 +25,7 @@ function Login() {
             onSuccess: (data)=>{
                   const token = data["token"]
                   localStorage.setItem("token", token)
-                  navigate("/tag")
+                  navigate(`/${id}`)
             }
       })
 
