@@ -2,11 +2,15 @@ import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useState } from "react";
 
+import { useTagCommonContext } from "../context/TagCommonContext";
+
 export function useCreateTagFolder(){
       const [errorMsg, setErrorMsg] = useState("")
       const [successMsg, setSuccessrMsg] = useState("")
       const token = localStorage.getItem('token');
-
+      const [isFetchingData, setIsFetchingData] = useState(true)
+      const { tagFolder,setTagFolder } = useTagCommonContext()
+      // 新規タグフォルダを作成する
       const submitTagFolder = async(data) =>{
             const response = await axios.post(
                   "https://step-api.tokyo/api/create/tag/folder",
@@ -48,6 +52,14 @@ export function useCreateTagFolder(){
             },
             onSuccess: (data)=>{
                   setSuccessrMsg(data.message)
+                  const newTagFolder = data.data
+                  setTagFolder(prev => [
+                        ...prev,
+                        {
+                              id: newTagFolder.id,
+                              tag_folder: newTagFolder.tag_folder,
+                        }
+                        ]);
                   setErrorMsg("")
                   setTimeout(()=>{
                         setSuccessrMsg("")
@@ -62,8 +74,14 @@ export function useCreateTagFolder(){
             onError: (error)=>{
                   const errorMsg = error.response.data.message
                   setErrorMsg(errorMsg)
+                  
             },
             onSuccess: (data)=>{
+
+                  const folders = data.data
+                  setTagFolder(folders)
+
+                  setIsFetchingData(false)
                   setSuccessrMsg(data.message)
                   setErrorMsg("")
                   setTimeout(()=>{
@@ -75,11 +93,12 @@ export function useCreateTagFolder(){
 
 
       return {
+            isFetchingData,
             createTagFolder,
             isCreating,
             isFetching,
             errorMsg,
             fetchTagFolder,
-            successMsg
+            successMsg,
       }
 }

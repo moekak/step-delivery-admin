@@ -19,6 +19,8 @@ function Login() {
       const {mutate, data, isPending, error} = useMutation({
             mutationFn: login,
             onError: (error)=>{
+                  console.log(error);
+                  
                   setAuthError(error.response.data.error.message)
                   
             },
@@ -30,6 +32,7 @@ function Login() {
       })
 
       const handleSubmit = (e) =>{
+            setAuthError("")
             e.preventDefault()
             mutate({"name": name, "password": password})
 

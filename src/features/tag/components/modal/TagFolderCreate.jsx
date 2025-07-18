@@ -1,25 +1,23 @@
 
 import { useState } from 'react'
-import ModalLoading from '../../../../components/ui/ModalLoading'
 import { useParams } from 'react-router-dom'
 import { useCreateTagFolder } from '../../hooks/useCreateTagFolder'
 
 function TagFolderCreate() {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const {errorMsg, createTagFolder, successMsg,  isCreating} = useCreateTagFolder()
-      const [tagFolder, setTagFolder] = useState("")
+      const [newTagFolder, setNewTagFolder] = useState("")
       const {id} = useParams()
 
       const handleSubmit = (e) =>{
             e.preventDefault()
-            createTagFolder({"tag_folder" : tagFolder, "account_id":id})
-            setTagFolder("")
+            createTagFolder({"tag_folder" : newTagFolder, "account_id":id})
+            setNewTagFolder("")
       }
 
 
       return (
             <>
-                  {/* {isCreating && <ModalLoading message={"処理中..."} subMessage={"タグフォルダを作成しています"}/>} */}
                   {!isCreatingFolder ? (
                         <button
                               type="button"
@@ -35,8 +33,8 @@ function TagFolderCreate() {
                                     className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                     placeholder="フォルダ名を入力..."
                                     autoFocus
-                                    onChange={(e)=> setTagFolder(e.target.value)}
-                                    value={tagFolder}
+                                    onChange={(e)=> setNewTagFolder(e.target.value)}
+                                    value={newTagFolder}
 
                               />
                               <button
@@ -53,7 +51,6 @@ function TagFolderCreate() {
                               <button
                                     type="button"
                                     className="px-3 py-2 text-sm text-gray-600 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-      
                               >
                                     キャンセル
                               </button>

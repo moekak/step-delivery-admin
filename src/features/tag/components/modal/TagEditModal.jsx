@@ -1,99 +1,233 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
+import { useTagEditContext } from '../../context/TagEditContext';
+import { useTagCommonContext } from '../../context/TagCommonContext';
+import { useSpecificTagFetch } from '../../hooks/useSpecificTagFetch';
+import { useEditTag } from '../../hooks/useEditTag';
+import ColorPicker from '../../../../components/ui/ColorPicker';
+import TagFolderCreate from './TagFolderCreate';
+import { Skeleton } from '@mui/material';
 
 function TagEditModal() {
-      const [newTag, setNewTag] = useState({ name: '', color: '#059669', description: '' })
-        // タグの作成
-  const handleCreateTag = () => {
-    if (!newTag.name.trim()) return
+      const {selectedTagId, setShowTagEditModal} = useTagEditContext()
+      const {colorOptions, tagFolder, sendingTagData, setSendingTagData, errors, successMsg} = useTagCommonContext()
+      const {mutate, isPending, tag} = useSpecificTagFetch()
+      const {editTag, isEditing} = useEditTag()
 
-    const tag = {
-      id: Date.now(),
-      name: newTag.name,
-      color: newTag.color,
-      description: newTag.description,
-      count: 0,
-      createdAt: new Date().toISOString().split('T')[0]
-    }
+      const handleSubmit = (e) =>{
+            e.preventDefault()
+            editTag()
+      }
+      
+        // タグの取得
+      useEffect(() => {
+            mutate()
+      }, [])
+      
 
-    setTags([tag, ...tags])
-    setNewTag({ name: '', color: '#059669', description: '' })
-    setShowCreateModal(false)
-  }
-    const colorOptions = [
-    '#059669', // 緑 - 成功・新規
-    '#2563eb', // 青 - 情報・標準
-    '#dc2626', // 赤 - 重要・警告
-    '#7c3aed', // 紫 - 特別
-    '#ea580c', // オレンジ - 注意
-    '#6b7280', // グレー - 無効・休眠
-  ]
 
-    const [tags, setTags] = useState([
-      { id: 1, name: '新規顧客', color: '#059669', count: 234, createdAt: '2024-01-15', description: '初めて購入したお客様' },
-      { id: 2, name: 'VIP会員', color: '#dc2626', count: 56, createdAt: '2024-01-10', description: '年間10万円以上購入' },
-      { id: 3, name: '休眠顧客', color: '#6b7280', count: 123, createdAt: '2024-01-08', description: '3ヶ月以上購入なし' },
-      { id: 4, name: 'アクティブユーザー', color: '#2563eb', count: 456, createdAt: '2024-01-05', description: '週1回以上アクセス' },
-      { id: 5, name: 'キャンペーン参加者', color: '#7c3aed', count: 89, createdAt: '2024-01-03', description: '最新キャンペーンに参加' },
-    ])
-  
-
-      return (
-            <div className="fixed inset-0 bg-black bg-opacity-50  flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-lg max-w-md w-full p-6">
+       return (
+            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+                  <div className="bg-white rounded-lg max-w-md w-full p-6 relative">
                         <h3 className="text-lg font-medium text-gray-900 mb-4">タグ編集</h3>
-                        
-                        <div className="space-y-4">
-                              <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1 text-left">
-                                          タグ名 <span className="text-red-500">*</span>
-                                    </label>
-                                    <input
-                                          type="text"
-                                          value="新規顧客"
-                                          onChange={(e) => setNewTag({ ...newTag, name: e.target.value })}
-                                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                                          placeholder="例: 新規顧客"
-                                    />
-                              </div>
-
-                              <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-2 text-left">カラー</label>
-                                    <div className="flex gap-2"> 
-                                          {colorOptions.map(color => (
-                                                <button key={color} onClick={() => setNewTag({ ...newTag, color })} className={`w-8 h-8 rounded-md border-2 transition-all ${newTag.color === color 
-                                                      ? 'border-gray-900 scale-110' 
-                                                      : 'border-gray-300 hover:border-gray-400'
-                                                }`}
-                                                      style={{ backgroundColor: color }}
-                                                />
+                        {errors.length > 0 && (
+                              <div className="mt-2 rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 shadow-sm">
+                                    <ul className="list-disc pl-5 space-y-1">
+                                          {errors.map((error, index) => (
+                                                <li key={index} className="text-left">
+                                                      {error}
+                                                </li>
                                           ))}
-                                    </div>
+                                    </ul>
                               </div>
 
+                        )}
+                        {successMsg !== "" && (
+                              <div className="mt-2 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-sm">
+                                    <ul className="list-disc pl-5 space-y-1">
+                                          <li className="text-left">{successMsg}</li>
+                                    </ul>
+                              </div>
+                        )}
+
+                        
+                        <div className="space-y-4 mt-4">
+                              {/* タグ名フィールド */}
                               <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
-                                    <textarea
-                                          value="テキストテキストテキストテキストテキストテキストテキストテキスト"
-                                          onChange={(e) => setNewTag({ ...newTag, description: e.target.value })}
-                                          rows={3}
-                                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                                          placeholder="タグの説明を入力..."
-                                    />
+                                    {isPending ? (
+                                          <>
+                                                <Skeleton variant="text" width={80} height={20} className="mb-1" />
+                                                <Skeleton variant="rectangular" width="100%" height={40} />
+                                          </>
+                                    ) : (
+                                          <>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">タグ名 <span className="text-red-500">*</span>
+                                                </label>
+                                                <input 
+                                                      type="text"
+                                                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                                      placeholder="例: 新規顧客"
+                                                      value={sendingTagData["tag_name"] }
+                                                      onChange={(e)=>{
+                                                            setSendingTagData(prev=>({
+                                                                  ...prev,
+                                                                  tag_name: e.target.value
+                                                            }))
+                                                      }}
+                                                  
+                                                      // disabled={isPending}
+                                                />
+                                          </>
+                                    )}
+                              </div>
+
+                              {/* カラー選択フィールド */}
+                              <div>
+                                    {isPending ? (
+                                          <>
+                                                <Skeleton variant="text" width={60} height={20} className="mb-2" />
+                                                <div className="flex gap-2">
+                                                      {[...Array(7)].map((_, index) => (
+                                                            <Skeleton key={index} variant="rectangular" width={32} height={32} />
+                                                      ))}
+                                                </div>
+                                          </>
+                                    ) : (
+                                          <>
+                                                <label className="block text-sm font-medium text-gray-700 mb-2 text-left">カラー</label>
+                                                
+                                                {/* デフォルトカラー */}
+                                                <div className="mb-3">
+                                                      <div className="flex gap-2"> 
+                                                            {colorOptions.map(color => (
+                                                                  <button 
+                                                                        key={color} 
+                                                                        type="button"
+                                                                        className={`w-8 h-8 rounded-md border-2 transition-all ${sendingTagData.tag_color === color ? 'border-gray-900 scale-110': 'border-gray-300 hover:border-gray-400'}`}
+                                                                        style={{ backgroundColor: color}}
+                                                                        disabled={isPending}
+                                                                        // onClick={()=>{
+                                                                        //       setSendingTagData(prev=>({
+                                                                        //             ...prev,
+                                                                        //             tag_color: color
+                                                                        //       }));
+                                                                        // }}
+                                                                        value={sendingTagData["tag_color"] ?? ""} 
+                                                                  />
+                                                            ))}
+                                                             {/* カスタムカラー */}
+                                                            <ColorPicker/>
+                                                      </div>
+                                                </div>
+                                                {/* 選択中の色の表示 */}
+                                                {sendingTagData.color && (
+                                                      <div className="mt-2 flex items-center gap-2">
+                                                            <span className="text-xs text-gray-500">選択中:</span>
+                                                            <div 
+                                                                  className="w-4 h-4 rounded border border-gray-300"
+                                                                  style={{ backgroundColor: sendingTagData.tag_color }}
+                                                            />
+                                                            <span className="text-xs text-gray-600">{sendingTagData.color}</span>
+                                                      </div>
+                                                )}
+                                          </>
+                                    )}
+                              </div>
+
+                              {/* フォルダ選択フィールド */}
+                              <div>
+                                    {isPending ? (
+                                          <>
+                                                <Skeleton variant="text" width={70} height={20} className="mb-1" />
+                                                <div className="space-y-2">
+                                                      <Skeleton variant="rectangular" width="100%" height={40} />
+                                                      <Skeleton variant="rectangular" width="100%" height={36} />
+                                                </div>
+                                          </>
+                                    ) : (
+                                          <>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">フォルダ</label>
+                                                <div className="space-y-2">
+                                                      <select
+                                                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                                            value={sendingTagData.tag_folder_id || ''}
+                                                            onChange={(e) => {
+                                                                  setSendingTagData(prev => ({
+                                                                        ...prev,
+                                                                        tag_folder_id: e.target.value
+                                                                  }))
+                                                            }}
+                                                            // disabled={isPending}
+                                                      >
+                                                            <option value="">フォルダを選択...</option>
+                                                                  {tagFolder.map(folder => (
+                                                                        <option key={folder.id} value={folder.id} selected={tag.tag_folder_id === folder.id}>
+                                                                              {folder.tag_folder}
+                                                                        </option>
+                                                                  ))}
+                                                      </select>
+                                                      
+                                                      <TagFolderCreate/>
+                                                </div>
+                                          </>
+                                    )}
+                              </div>
+
+                              {/* 説明フィールド */}
+                              <div>
+                                    {isPending ? (
+                                          <>
+                                                <Skeleton variant="text" width={50} height={20} className="mb-1" />
+                                                <Skeleton variant="rectangular" width="100%" height={72} />
+                                          </>
+                                    ) : (
+                                          <>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
+                                                <textarea
+                                                      rows={3}
+                                                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                                      placeholder="タグの説明を入力..."
+                                                      // disabled={isPending}
+                                                      onChange={(e)=>{
+                                                            setSendingTagData(prev=>({
+                                                                  ...prev,
+                                                                  description: e.target.value
+                                                            }))
+                                                      }}
+                                                      value={sendingTagData["description"] ?? ""} 
+                                                />
+                                          </>
+                                    )}
                               </div>
                         </div>
 
                         <div className="mt-6 flex gap-3">
-                              <button onClick={handleCreateTag} disabled={!newTag.name.trim()} className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed">
-                                    更新
-                              </button>
-                              <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-                                    onClick={() => {
-                                          setShowCreateModal(false)
-                                          setNewTag({ name: '', color: '#059669', description: '' })
-                                    }}
-                              >
-                                    キャンセル
-                              </button>
+                              {isPending ? (
+                                    <>
+                                          <Skeleton variant="rectangular" width="50%" height={40} />
+                                          <Skeleton variant="rectangular" width="50%" height={40} />
+                                    </>
+                              ) : (
+                                    <>
+                                          <button 
+                                                onClick={handleSubmit}
+                                                disabled={isEditing}
+                                                className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
+                                          >
+                                                <div className="flex items-center justify-center">
+                                                      {isEditing&&(
+                                                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
+                                                      )}
+                                                      
+                                                      {isEditing ? '更新中...' : '編集'}
+                                                </div>
+                                          </button>
+                                          <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" onClick={()=>{
+                                                setShowTagEditModal(false)
+                                          }}>
+                                                キャンセル
+                                          </button>
+                                    </>
+                              )}
                         </div>
                   </div>
             </div>
