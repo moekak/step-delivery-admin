@@ -44,21 +44,25 @@ export function useCreateTag(){
                   console.log(data);
                   console.log(tags);
                   
-                  const tag = data.data
-                  setTags(prev => [
-                        ...prev,
-                        {
-                              id: tag.id,
-                              tag_folder_id: tag.tag_folder_id,
-                              tag_name: tag.tag_name,
-                              tag_color: tag.tag_color,
-                              description: tag.description,
-                              created_at: tag.created_at,
-                              updated_at: tag.updated_at,
-                              // tag_folder: tag.tag_folder, // 必要であれば
-                              // tag_user: tag.tag_user      // 必要であれば
+                  const newTag = data.data
+                  const folderName = newTag["tag_folder_name"]; 
+
+                  setTags(prev => {
+                        const updated = { ...prev };
+
+                        if (Array.isArray(updated[folderName])) {
+                              // 既にフォルダがある場合は重複チェックして追加
+                                    const exists = updated[folderName].some(t => t.id === newTag.id);
+                              if (!exists) {
+                                    updated[folderName] = [...updated[folderName], newTag];
+                              }
+                        } else {
+                              // フォルダがなければ新規作成
+                              updated[folderName] = [newTag];
                         }
-                        ]);
+
+                        return updated;
+                  });
                   
                   console.log(tags);
                   

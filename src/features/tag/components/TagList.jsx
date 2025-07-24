@@ -1,13 +1,16 @@
 
-import { useTagEditContext } from '../context/TagEditContext'
 import { useTagCommonContext } from '../context/TagCommonContext'
+import { useState } from 'react'
+import TagEditModal from './modal/TagEditModal'
+import TagDeleteModal from './modal/TagDeleteModal'
 
 
 // メインコンポーネント
 function TagList() {
-      const {tags} = useTagCommonContext()
-      const {setShowTagEditModal, setselectedTagId} = useTagEditContext()
-      
+      const {tags, setSelectedTagId} = useTagCommonContext()
+      const [showTagEditModal, setShowTagEditModal] = useState(false)
+      const [showTagDeleteModal, setShowTagDeleteModal] = useState(false)
+
       return (
             <div className="space-y-6">
                   {Object.entries(tags).map(([folderName, tagList]) => (
@@ -61,13 +64,19 @@ function TagList() {
                                                             <button className="text-gray-600 hover:text-gray-900 mr-3" 
                                                                   onClick={()=>{
                                                                         setShowTagEditModal(true);
-                                                                        setselectedTagId(tag.id)
+                                                                        setSelectedTagId(tag.id)
                                                                   }}>
                                                                   編集
                                                             </button>
-                                                            <button className="text-red-600 hover:text-red-900">削除</button>
+                                                            <button className="text-red-600 hover:text-red-900"
+                                                                  onClick={()=>{
+                                                                        setShowTagDeleteModal(true);
+                                                                        setSelectedTagId(tag.id)
+                                                                  }}>
+                                                                  削除
+                                                            </button>
                                                       </td>
-                                          </tr>
+                                                </tr>
                                           ))}
                                     </tbody>
                               </table>
@@ -89,6 +98,12 @@ function TagList() {
                               </button>
                         </div>
                   )}
+
+
+                  {/* タグ編集モーダル */}
+                  {showTagEditModal &&  <TagEditModal setShowTagEditModal={setShowTagEditModal}/>}
+                  {/* タグ削除モーダル */}
+                  {showTagDeleteModal &&  <TagDeleteModal setShowTagDeleteModal={setShowTagDeleteModal}/>}
             </div>
       )
 }

@@ -2,12 +2,10 @@ import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 
 import { useTagCommonContext } from "../context/TagCommonContext";
-import { useTagEditContext } from "../context/TagEditContext";
 
 export function useEditTag(){
       const token = localStorage.getItem('token');
-      const {sendingTagData, setSendingTagData, setErrors, setSuccessMsg } = useTagCommonContext()
-      const {selectedTagId} = useTagEditContext()
+      const {sendingTagData, setSendingTagData, setErrors, setSuccessMsg, selectedTagId } = useTagCommonContext()
       const newErrors = [] 
 
       // 新規タグを作成する

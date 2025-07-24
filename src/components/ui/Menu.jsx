@@ -7,8 +7,6 @@ function Menu() {
       const navigate = useNavigate();
       const {id} = useParams()
 
-      console.log(id);
-      
       const menuItems = [
             {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
             {icon: 'fa-users', label: '友だち管理', badge: '1,234', link: '/user' },

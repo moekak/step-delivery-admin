@@ -2,22 +2,15 @@ import React, { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
 import TagCreateModal from './modal/TagCreateModal'
 import TagList from './TagList'
-import TagEditModal from './modal/TagEditModal'
 import { useCreateTagFolder } from '../hooks/useCreateTagFolder'
 import { useParams } from 'react-router-dom'
 import { useTagFetch } from '../hooks/useTagFetch'
 import { Skeleton } from '@mui/material'
-import { useTagEditContext } from '../context/TagEditContext'
 import { useTagCommonContext } from '../context/TagCommonContext'
 
 function Tag() {
       const {isPending, mutate} = useTagFetch()
       const {tags} = useTagCommonContext()
-
-      useEffect(()=>{
-            console.log(tags);
-            
-      }, [tags])
 
       useEffect(()=>{
             mutate()
@@ -42,15 +35,9 @@ function Tag() {
       ])
 
       const [activeTab, setActiveTab] = useState('tags')
-      const [showUserTagModal, setShowUserTagModal] = useState(false)
-      const [editingTag, setEditingTag] = useState(null)
-      const [selectedUser, setSelectedUser] = useState(null)
       const [searchQuery, setSearchQuery] = useState('')
       const {fetchTagFolder, isFetchingData } = useCreateTagFolder()
       const [showTagCreateModal, setShowTagCreateModal] = useState(false)
-      const {colorOptions} = useTagCommonContext()
-
-      const {showTagEditModal} = useTagEditContext()
       const {id} = useParams()
 
       useEffect(()=>{
@@ -223,150 +210,8 @@ return (
 
                   {/* タグ作成モーダル */}
                   {showTagCreateModal && <TagCreateModal setShowTagCreateModal={setShowTagCreateModal}/>}
-                  
-                  {showTagEditModal && (
-                        <TagEditModal/>
-                  )}
 
 
-                  {/* タグ編集モーダル */}
-                  {showTagEditModal && editingTag && (
-                  <div className="fixed inset-0 bg-black bg-opacity-50  flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-lg max-w-md w-full p-6">
-                        <h3 className="text-lg font-medium text-gray-900 mb-4">タグを編集</h3>
-                        
-                        <div className="space-y-4">
-                        <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                              タグ名 <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                              type="text"
-                              value={editingTag.name}
-                              onChange={(e) => setEditingTag({ ...editingTag, name: e.target.value })}
-                              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                        />
-                        </div>
-
-                        <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
-                              カラー
-                        </label>
-                        <div className="flex gap-2">
-                              {colorOptions.map(color => (
-                              <button
-                              key={color}
-                              onClick={() => setEditingTag({ ...editingTag, color })}
-                              className={`w-8 h-8 rounded-md border-2 transition-all ${
-                                    editingTag.color === color 
-                                    ? 'border-gray-900 scale-110' 
-                                    : 'border-gray-300 hover:border-gray-400'
-                              }`}
-                              style={{ backgroundColor: color }}
-                              />
-                              ))}
-                        </div>
-                        </div>
-
-                        <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
-                              説明
-                        </label>
-                        <textarea
-                              value={editingTag.description || ''}
-                              onChange={(e) => setEditingTag({ ...editingTag, description: e.target.value })}
-                              rows={3}
-                              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                        />
-                        </div>
-                        </div>
-
-                        <div className="mt-6 flex gap-3">
-                        <button
-                        onClick={handleEditTag}
-                        className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors"
-                        >
-                        保存
-                        </button>
-                        <button
-                        onClick={() => {
-                              setShowEditModal(false)
-                              setEditingTag(null)
-                        }}
-                        className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-                        >
-                        キャンセル
-                        </button>
-                        </div>
-                  </div>
-                  </div>
-                  )}
-
-                  {/* ユーザータグ編集モーダル */}
-                  {showUserTagModal && selectedUser && (
-                  <div className="fixed inset-0 bg-black bg-opacity-50  flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-lg max-w-md w-full p-6">
-                        <h3 className="text-lg font-medium text-gray-900 mb-2">{selectedUser.name}のタグ編集</h3>
-                        <p className="text-sm text-gray-500 mb-4">{selectedUser.clientId}</p>
-                        
-                        <div className="space-y-2 max-h-96 overflow-y-auto">
-                        {tags.map(tag => (
-                        <label
-                              key={tag.id}
-                              className="flex items-center p-3 rounded-md border border-gray-200 hover:bg-gray-50 cursor-pointer"
-                        >
-                              <input
-                              type="checkbox"
-                              checked={selectedUser.tags.includes(tag.id)}
-                              onChange={(e) => {
-                              const newTags = e.target.checked
-                                    ? [...selectedUser.tags, tag.id]
-                                    : selectedUser.tags.filter(t => t !== tag.id)
-                              setSelectedUser({ ...selectedUser, tags: newTags })
-                              }}
-                              className="h-4 w-4 text-primary rounded focus:ring-primary"
-                              />
-                              <div className="ml-3 flex-1">
-                              <div className="flex items-center">
-                              <div 
-                                    className="w-3 h-3 rounded-full mr-2"
-                                    style={{ backgroundColor: tag.color }}
-                              />
-                              <span className="text-sm font-medium text-gray-900">{tag.name}</span>
-                              </div>
-                              {tag.description && (
-                              <p className="text-xs text-gray-500 mt-1 text-left">{tag.description}</p>
-                              )}
-                              </div>
-                              <span className="text-sm text-gray-400 ml-2">{tag.count}人</span>
-                        </label>
-                        ))}
-                        </div>
-
-                        <div className="mt-6 flex gap-3">
-                        <button
-                        onClick={() => {
-                              handleUpdateUserTags(selectedUser.id, selectedUser.tags)
-                              setShowUserTagModal(false)
-                              setSelectedUser(null)
-                        }}
-                        className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors"
-                        >
-                        保存
-                        </button>
-                        <button
-                        onClick={() => {
-                              setShowUserTagModal(false)
-                              setSelectedUser(null)
-                        }}
-                        className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
-                        >
-                        キャンセル
-                        </button>
-                        </div>
-                  </div>
-                  </div>
-                  )}
             </div>
       </>
 )

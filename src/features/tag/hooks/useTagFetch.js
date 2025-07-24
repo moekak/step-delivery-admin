@@ -32,9 +32,7 @@ export function useTagFetch(){
                   console.log(error);
             },
             onSuccess: (data)=>{
-                  setTags(data.data)
-                  console.log(data);
-                  
+                  setTags(data.data)    
             }
       })
 

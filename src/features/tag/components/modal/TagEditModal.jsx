@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react'
-import { useTagEditContext } from '../../context/TagEditContext';
 import { useTagCommonContext } from '../../context/TagCommonContext';
 import { useSpecificTagFetch } from '../../hooks/useSpecificTagFetch';
 import { useEditTag } from '../../hooks/useEditTag';
@@ -7,10 +6,9 @@ import ColorPicker from '../../../../components/ui/ColorPicker';
 import TagFolderCreate from './TagFolderCreate';
 import { Skeleton } from '@mui/material';
 
-function TagEditModal() {
-      const {selectedTagId, setShowTagEditModal} = useTagEditContext()
+function TagEditModal({setShowTagEditModal}) {
       const {colorOptions, tagFolder, sendingTagData, setSendingTagData, errors, successMsg} = useTagCommonContext()
-      const {mutate, isPending, tag} = useSpecificTagFetch()
+      const {mutate, isPending} = useSpecificTagFetch("edit")
       const {editTag, isEditing} = useEditTag()
 
       const handleSubmit = (e) =>{
@@ -25,7 +23,7 @@ function TagEditModal() {
       
 
 
-       return (
+      return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                   <div className="bg-white rounded-lg max-w-md w-full p-6 relative">
                         <h3 className="text-lg font-medium text-gray-900 mb-4">タグ編集</h3>
@@ -73,7 +71,6 @@ function TagEditModal() {
                                                                   tag_name: e.target.value
                                                             }))
                                                       }}
-                                                  
                                                       // disabled={isPending}
                                                 />
                                           </>
@@ -160,7 +157,7 @@ function TagEditModal() {
                                                       >
                                                             <option value="">フォルダを選択...</option>
                                                                   {tagFolder.map(folder => (
-                                                                        <option key={folder.id} value={folder.id} selected={tag.tag_folder_id === folder.id}>
+                                                                        <option key={folder.id} value={folder.id} selected={sendingTagData.tag_folder_id === folder.id}>
                                                                               {folder.tag_folder}
                                                                         </option>
                                                                   ))}

@@ -11,8 +11,10 @@ export const useTagCommonContext = ()=>{
 }
 
 export const TagCommonProvider = ({children}) =>{
+      const [selectedTagId, setSelectedTagId] = useState("")
       const [tagFolder, setTagFolder] = useState([]) // APIで取得したタグフォルダ一覧
       const [sendingTagData, setSendingTagData] = useState([]) //作成または編集するタグデータ
+      const [deleteTag, setDeleteTag] = useState([]) //削除するタグデータ
       const [errors, setErrors] = useState([]) //タグ作成または編集エラー
       const [successMsg, setSuccessMsg] = useState("") //タグ作成または編集成功
       const [tags, setTags] = useState([]) //APIで取得したタグ一覧
@@ -29,7 +31,7 @@ export const TagCommonProvider = ({children}) =>{
 
 
       const value = {
-            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,errors, setErrors, successMsg, setSuccessMsg, tags, setTags
+            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,errors, setErrors, successMsg, setSuccessMsg, tags, setTags,selectedTagId, setSelectedTagId, deleteTag, setDeleteTag
       }
 
       return (
