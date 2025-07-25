@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { useTagCommonContext } from '../../features/tag/context/TagCommonContext';
 
-function ColorPicker() {
+function ColorPicker({isPending}) {
       const [color, setColor] = useState('');
       const [showColorPicker, setShowColorPicker] = useState(false)
       const {sendingTagData, setSendingTagData}= useTagCommonContext()
@@ -14,6 +14,7 @@ function ColorPicker() {
       return (
             <div>
                   <button
+                        disabled={isPending}
                         title='カスタム'
                         type="button"
                         className={`w-8 h-8 rounded-md border-2 transition-all relative ${sendingTagData.tag_color === color? 'border-gray-900 scale-110': 'border-gray-300 hover:border-gray-400'}`}

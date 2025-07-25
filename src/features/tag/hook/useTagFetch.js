@@ -7,7 +7,7 @@ export function useTagFetch(){
       const id = useParams()
       const data = {"account_id": id}
       const token  = localStorage.getItem("token")
-      const {setTags} = useTagCommonContext()
+      const {setTags, setTotalTagsCount} = useTagCommonContext()
 
       // タグデータ覧を取得する
       const fetchTagsByAccount = async() =>{
@@ -32,7 +32,11 @@ export function useTagFetch(){
                   console.log(error);
             },
             onSuccess: (data)=>{
-                  setTags(data.data)    
+                  const tags = data.data
+                  console.log(tags);
+                  
+                  setTags(tags)   
+
             }
       })
 

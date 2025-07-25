@@ -2,19 +2,30 @@ import React, { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
 import TagCreateModal from './modal/TagCreateModal'
 import TagList from './TagList'
-import { useCreateTagFolder } from '../hooks/useCreateTagFolder'
+import { useCreateTagFolder } from '../hook/useCreateTagFolder'
 import { useParams } from 'react-router-dom'
-import { useTagFetch } from '../hooks/useTagFetch'
-import { Skeleton } from '@mui/material'
+import { useTagFetch } from '../hook/useTagFetch'
+import { Alert, Skeleton, Snackbar } from '@mui/material'
 import { useTagCommonContext } from '../context/TagCommonContext'
+import TagEditModal from './modal/TagEditModal'
+import TagDeleteModal from './modal/TagDeleteModal'
+import TagFolderDelete from './modal/TagFolderDelete'
 
 function Tag() {
       const {isPending, mutate} = useTagFetch()
-      const {tags} = useTagCommonContext()
+      const {tags, isTagEditSuccess, successMsg, isTagDeleteSuccess, isTagFolderDeleteSuccess, showTagEditModal, showTagDeleteModal, showFolderDeleteModal, totalTagsCount, setTotalTagsCount} = useTagCommonContext()
 
       useEffect(()=>{
             mutate()
       }, [])
+
+      useEffect(()=>{
+            setTotalTagsCount(()=>{
+                  return Object.entries(tags).reduce((accumulator, currentValue)=>{
+                        return accumulator + currentValue[1].length
+                  }, 0)
+            })
+      }, [tags])
 
       // タグデータ
       // const [tags, setTags] = useState([
@@ -34,21 +45,46 @@ function Tag() {
             { id: 5, name: '高橋健一', clientId: 'd1g8q6x3n7b2', tags: [2, 4], joinedDate: '2023-09-10' },
       ])
 
-      const [activeTab, setActiveTab] = useState('tags')
+      const [activeTab] = useState('tags')
       const [searchQuery, setSearchQuery] = useState('')
-      const {fetchTagFolder, isFetchingData } = useCreateTagFolder()
-      const [showTagCreateModal, setShowTagCreateModal] = useState(false)
+      const {fetchTagFolder } = useCreateTagFolder()
+      const {setShowTagCreateModal, showTagCreateModal, setTags,setSearchedTags, searchedTags} = useTagCommonContext()
       const {id} = useParams()
 
       useEffect(()=>{
             fetchTagFolder({"account_id":id})
       }, [])
 
+      useEffect(()=>{
+            if(searchQuery.length === 0){
+                  setSearchedTags([])
+                  return
+            }
+            const results = {}
+
+            const formattedTags = Object.entries(tags).reduce((accumulator, current)=>{
+                  accumulator.push(...current[1])
+                  return accumulator
+            }, [])
+
+            const targetTags = formattedTags.filter((tag) =>
+                  tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            targetTags.forEach((tag)=>{
+                  if(results[tag.tag_folder_name]){
+                        results[tag.tag_folder_name].push(tag)
+                  }else{
+                        results[tag.tag_folder_name] = [tag]
+                  }
+            })
+            setSearchedTags(results)
+
+      },[searchQuery])
 
 
 return (
       <>
-            {/* {isPending && <FetchLoading message={"データを取得しています"} subMessage={"しばらくおまちください..."}/>} */}
             <div className="flex h-screen bg-gray-50">
                   {/* スライドメニュー */}
                   <Menu />
@@ -81,6 +117,13 @@ return (
 
                         {/* メインコンテンツ */}
                         <div className="flex-1 overflow-y-auto bg-gray-50">
+                              {(isTagEditSuccess || isTagDeleteSuccess || isTagFolderDeleteSuccess) && (
+                                    <Snackbar open={open} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
+                                          <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
+                                                {successMsg}
+                                          </Alert>
+                                    </Snackbar>
+                              )}
                               <div className="max-w-7xl mx-auto px-6 py-6">
                                     {/* 検索バー */}
                                     <div className="mb-6">
@@ -92,7 +135,7 @@ return (
                                                             <i className="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                                                             <input
                                                                   type="text"
-                                                                  placeholder={activeTab === 'tags' ? "タグを検索..." : "ユーザーを検索..."}
+                                                                  placeholder="タグを検索..."
                                                                   value={searchQuery}
                                                                   onChange={(e) => setSearchQuery(e.target.value)}
                                                                   className="w-full pl-10 pr-4 py-2 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
@@ -145,7 +188,7 @@ return (
                                                                         <div className="flex items-center justify-between">
                                                                               <div>
                                                                                     <p className="text-sm text-gray-600">総タグ数</p>
-                                                                                    <p className="text-2xl font-semibold text-gray-900 mt-1">{tags.length}</p>
+                                                                                    <p className="text-2xl font-semibold text-gray-900 mt-1">{totalTagsCount}</p>
                                                                               </div>
                                                                               <i className="fas fa-tags text-gray-400 text-xl"></i>
                                                                         </div>
@@ -209,7 +252,13 @@ return (
                   </div>
 
                   {/* タグ作成モーダル */}
-                  {showTagCreateModal && <TagCreateModal setShowTagCreateModal={setShowTagCreateModal}/>}
+                  {showTagCreateModal && <TagCreateModal/>}
+                  {/* タグ編集モーダル */}
+                  {showTagEditModal &&  <TagEditModal/>}
+                  {/* タグ削除モーダル */}
+                  {showTagDeleteModal &&  <TagDeleteModal/>}
+                  {/* タグフォルダ削除モーダル */}
+                  {showFolderDeleteModal &&  <TagFolderDelete/>}
 
 
             </div>

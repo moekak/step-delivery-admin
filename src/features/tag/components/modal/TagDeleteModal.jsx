@@ -2,13 +2,14 @@
 import { useEffect, useState } from "react"
 import { useTagCommonContext } from "../../context/TagCommonContext"
 import { Skeleton } from "@mui/material"
-import { useSpecificTagFetch } from "../../hooks/useSpecificTagFetch"
-import { useDeleteTag } from "../../hooks/useDeleteTag"
 
-function TagDeleteModal({setShowTagDeleteModal}) {
+import { useDeleteTag } from "../../hook/useDeleteTag"
+import { useSpecificTagFetch } from "../../hook/useSpecificTagFetch"
+
+function TagDeleteModal() {
       const {mutate, isPending} = useSpecificTagFetch("delete")
-      const { errors, deleteTag, successMsg,tags } = useTagCommonContext()
-      const {mutateDestory, isDeleting, isSuccess} = useDeleteTag()
+      const { errors, deleteTag, setShowTagDeleteModal } = useTagCommonContext()
+      const {mutateDestory, isDeleting } = useDeleteTag(setShowTagDeleteModal)
       const [confirmText, setConfirmText] = useState('')
       const [isConfirmed, setIsConfirmed] = useState(true)
 
@@ -23,14 +24,6 @@ function TagDeleteModal({setShowTagDeleteModal}) {
             }
             
       }
-
-      useEffect(()=>{
-            if(isSuccess){
-                  setShowTagDeleteModal(false)  
-                  
-            }  
-      }, [isSuccess])
-
 
       // 削除タグの取得
       useEffect(() => {
@@ -78,13 +71,6 @@ function TagDeleteModal({setShowTagDeleteModal}) {
                               </div>
                         )}
 
-                        {successMsg !== "" && (
-                              <div className="mt-2 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-sm">
-                                    <ul className="list-disc pl-5 space-y-1">
-                                          <li className="text-left">{successMsg}</li>
-                                    </ul>
-                              </div>
-                        )}
 
                         <div className="space-y-4 mt-4">
                               {/* 削除対象タグの表示 */}

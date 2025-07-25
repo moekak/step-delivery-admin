@@ -1,16 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useState} from 'react'
 
 import TagFolderCreate from './TagFolderCreate'
 import { useParams } from 'react-router-dom'
 import { Skeleton } from '@mui/material'
 import ColorPicker from '../../../../components/ui/ColorPicker'
-import { useCreateTagFolder } from '../../hooks/useCreateTagFolder'
-import { useCreateTag } from '../../hooks/useCreateTag'
+import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
+import { useCreateTag } from '../../hook/useCreateTag'
 import { useTagCommonContext } from '../../context/TagCommonContext'
 
 
-function TagCreateModal({setShowTagCreateModal}) {
-      const {sendingTagData,setSendingTagData, tagFolder, errors, successMsg} = useTagCommonContext()
+function TagCreateModal() {
+      const {sendingTagData,setSendingTagData, tagFolder, errors, createSuccessMsg, tagLength, setTagLength, descriptionLength, setDescriptionLength, setErrors,setShowTagCreateModal} = useTagCommonContext()
       const {colorOptions} = useTagCommonContext()
       const {mutate, isPending} = useCreateTag()
       
@@ -46,10 +46,10 @@ function TagCreateModal({setShowTagCreateModal}) {
                               </div>
 
                         )}
-                        {successMsg !== "" && (
+                        {(createSuccessMsg !== "") && (
                               <div className="mt-2 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-sm">
                                     <ul className="list-disc pl-5 space-y-1">
-                                          <li className="text-left">{successMsg}</li>
+                                          <li className="text-left">{createSuccessMsg}</li>
                                     </ul>
                               </div>
                         )}
@@ -62,11 +62,11 @@ function TagCreateModal({setShowTagCreateModal}) {
                                           <>
                                                 <Skeleton variant="text" width={80} height={20} className="mb-1" />
                                                 <Skeleton variant="rectangular" width="100%" height={40} />
+                                                <Skeleton variant="text" width={80} height={20} className="mb-1" />
                                           </>
                                     ) : (
                                           <>
-                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">タグ名 <span className="text-red-500">*</span>
-                                                </label>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">タグ名 <span className="text-red-500">*</span></label>
                                                 <input 
                                                       type="text"
                                                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
@@ -75,11 +75,15 @@ function TagCreateModal({setShowTagCreateModal}) {
                                                             setSendingTagData(prev=>({
                                                                   ...prev,
                                                                   tag_name: e.target.value
-                                                            }))
+                                                            }));
+                                                            setTagLength(e.target.value.length)
                                                       }}
                                                       value={sendingTagData["tag_name"] ?? ""} 
                                                       disabled={isPending}
+                                                      maxLength={50}
+                                                      minLength={1}
                                                 />
+                                                <p className="text-left text-xs text-gray-500 mt-1"><span>{tagLength}</span>/50文字</p>
                                           </>
                                     )}
                               </div>
@@ -119,7 +123,7 @@ function TagCreateModal({setShowTagCreateModal}) {
                                                                   />
                                                             ))}
                                                              {/* カスタムカラー */}
-                                                            <ColorPicker/>
+                                                            <ColorPicker isPending={isPending}/>
                                                       </div>
                                                 </div>
                                                 {/* 選択中の色の表示 */}
@@ -170,7 +174,7 @@ function TagCreateModal({setShowTagCreateModal}) {
                                                                   ))}
                                                       </select>
                                                       
-                                                      <TagFolderCreate/>
+                                                      <TagFolderCreate isPending={isPending}/>
                                                 </div>
                                           </>
                                     )}
@@ -181,13 +185,14 @@ function TagCreateModal({setShowTagCreateModal}) {
                                     {isFetchingData ? (
                                           <>
                                                 <Skeleton variant="text" width={50} height={20} className="mb-1" />
-                                                <Skeleton variant="rectangular" width="100%" height={72} />
+                                                <Skeleton variant="rectangular" width="100%" height={170} />
+                                                <Skeleton variant="text" width={80} height={20} className="mb-2" />
                                           </>
                                     ) : (
                                           <>
                                                 <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
                                                 <textarea
-                                                      rows={3}
+                                                      rows={5}
                                                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                                       placeholder="タグの説明を入力..."
                                                       disabled={isPending}
@@ -195,10 +200,15 @@ function TagCreateModal({setShowTagCreateModal}) {
                                                             setSendingTagData(prev=>({
                                                                   ...prev,
                                                                   description: e.target.value
-                                                            }))
+                                                            }));
+                                                            setDescriptionLength(e.target.value.length)
                                                       }}
+                                                      maxLength={1000}
+                                                      minLength={1}
                                                       value={sendingTagData["description"] ?? ""} 
+                                                      
                                                 />
+                                                <p className="text-left text-xs text-gray-500"><span>{descriptionLength}</span>/1000文字</p>
                                           </>
                                     )}
                               </div>
@@ -225,7 +235,12 @@ function TagCreateModal({setShowTagCreateModal}) {
                                                       {isPending ? '作成中...' : '作成'}
                                                 </div>
                                           </button>
-                                          <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" onClick={()=> setShowTagCreateModal(false)}>
+                                          <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isPending} 
+                                          onClick={()=>{
+                                                setShowTagCreateModal(false);
+                                                setErrors([]);    
+                                                setSendingTagData([])                                      
+                                          }}>
                                                 キャンセル
                                           </button>
                                     </>

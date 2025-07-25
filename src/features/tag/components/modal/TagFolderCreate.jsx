@@ -1,9 +1,9 @@
 
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { useCreateTagFolder } from '../../hooks/useCreateTagFolder'
+import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
 
-function TagFolderCreate() {
+function TagFolderCreate({isPending}) {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const {errorMsg, createTagFolder, successMsg,  isCreating} = useCreateTagFolder()
       const [newTagFolder, setNewTagFolder] = useState("")
@@ -23,6 +23,7 @@ function TagFolderCreate() {
                               type="button"
                               className="w-full px-3 py-2 text-sm text-gray-600 border border-dashed border-gray-300 rounded-md hover:border-gray-400 hover:text-gray-700 transition-colors"
                               onClick={() => setIsCreatingFolder(true)}
+                              disabled={isPending}
                         >
                               + 新しいフォルダを作成
                         </button>
@@ -35,13 +36,16 @@ function TagFolderCreate() {
                                     autoFocus
                                     onChange={(e)=> setNewTagFolder(e.target.value)}
                                     value={newTagFolder}
+                                    disabled={isPending}
+                                    maxLength={50}
+                                    minLength={1}
 
                               />
                               <button
                                     type="button"
                                     className="flex items-center px-3 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300"
                                     onClick={handleSubmit}
-                                    disabled={isCreating}
+                                    disabled={isCreating || isPending}
                               >
                                     {isCreating &&(
                                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  

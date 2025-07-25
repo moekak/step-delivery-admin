@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react'
 import { useTagCommonContext } from '../../context/TagCommonContext';
-import { useSpecificTagFetch } from '../../hooks/useSpecificTagFetch';
-import { useEditTag } from '../../hooks/useEditTag';
+import { useEditTag } from '../../hook/useEditTag';
 import ColorPicker from '../../../../components/ui/ColorPicker';
 import TagFolderCreate from './TagFolderCreate';
 import { Skeleton } from '@mui/material';
+import { useSpecificTagFetch } from '../../hook/useSpecificTagFetch';
 
-function TagEditModal({setShowTagEditModal}) {
-      const {colorOptions, tagFolder, sendingTagData, setSendingTagData, errors, successMsg} = useTagCommonContext()
+function TagEditModal() {
+      const {colorOptions, tagFolder, sendingTagData, setSendingTagData, errors, tagLength, setTagLength, descriptionLength, setDescriptionLength, setErrors, setShowTagEditModal} = useTagCommonContext()
       const {mutate, isPending} = useSpecificTagFetch("edit")
-      const {editTag, isEditing} = useEditTag()
+      const {editTag, isEditing} = useEditTag(setShowTagEditModal)
 
       const handleSubmit = (e) =>{
             e.preventDefault()
@@ -21,8 +21,6 @@ function TagEditModal({setShowTagEditModal}) {
             mutate()
       }, [])
       
-
-
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                   <div className="bg-white rounded-lg max-w-md w-full p-6 relative">
@@ -39,13 +37,6 @@ function TagEditModal({setShowTagEditModal}) {
                               </div>
 
                         )}
-                        {successMsg !== "" && (
-                              <div className="mt-2 rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-sm">
-                                    <ul className="list-disc pl-5 space-y-1">
-                                          <li className="text-left">{successMsg}</li>
-                                    </ul>
-                              </div>
-                        )}
 
                         
                         <div className="space-y-4 mt-4">
@@ -55,6 +46,7 @@ function TagEditModal({setShowTagEditModal}) {
                                           <>
                                                 <Skeleton variant="text" width={80} height={20} className="mb-1" />
                                                 <Skeleton variant="rectangular" width="100%" height={40} />
+                                                <Skeleton variant="text" width={80} height={20} className="mb-1" />
                                           </>
                                     ) : (
                                           <>
@@ -69,10 +61,14 @@ function TagEditModal({setShowTagEditModal}) {
                                                             setSendingTagData(prev=>({
                                                                   ...prev,
                                                                   tag_name: e.target.value
-                                                            }))
+                                                            }));
+                                                            setTagLength(e.target.value.length)
                                                       }}
-                                                      // disabled={isPending}
+                                                      disabled={isEditing}
+                                                      maxLength={50}
+                                                      minLength={1}
                                                 />
+                                                <p className="text-left text-xs text-gray-500 mt-1"><span>{tagLength}</span>/50文字</p>
                                           </>
                                     )}
                               </div>
@@ -101,13 +97,13 @@ function TagEditModal({setShowTagEditModal}) {
                                                                         type="button"
                                                                         className={`w-8 h-8 rounded-md border-2 transition-all ${sendingTagData.tag_color === color ? 'border-gray-900 scale-110': 'border-gray-300 hover:border-gray-400'}`}
                                                                         style={{ backgroundColor: color}}
-                                                                        disabled={isPending}
-                                                                        // onClick={()=>{
-                                                                        //       setSendingTagData(prev=>({
-                                                                        //             ...prev,
-                                                                        //             tag_color: color
-                                                                        //       }));
-                                                                        // }}
+                                                                        disabled={isEditing}
+                                                                        onClick={()=>{
+                                                                              setSendingTagData(prev=>({
+                                                                                    ...prev,
+                                                                                    tag_color: color
+                                                                              }));
+                                                                        }}
                                                                         value={sendingTagData["tag_color"] ?? ""} 
                                                                   />
                                                             ))}
@@ -153,7 +149,7 @@ function TagEditModal({setShowTagEditModal}) {
                                                                         tag_folder_id: e.target.value
                                                                   }))
                                                             }}
-                                                            // disabled={isPending}
+                                                            disabled={isEditing}
                                                       >
                                                             <option value="">フォルダを選択...</option>
                                                                   {tagFolder.map(folder => (
@@ -163,7 +159,7 @@ function TagEditModal({setShowTagEditModal}) {
                                                                   ))}
                                                       </select>
                                                       
-                                                      <TagFolderCreate/>
+                                                      <TagFolderCreate isPending={isEditing}/>
                                                 </div>
                                           </>
                                     )}
@@ -175,6 +171,7 @@ function TagEditModal({setShowTagEditModal}) {
                                           <>
                                                 <Skeleton variant="text" width={50} height={20} className="mb-1" />
                                                 <Skeleton variant="rectangular" width="100%" height={72} />
+                                                <Skeleton variant="text" width={80} height={20} className="mb-2" />
                                           </>
                                     ) : (
                                           <>
@@ -183,15 +180,19 @@ function TagEditModal({setShowTagEditModal}) {
                                                       rows={3}
                                                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                                       placeholder="タグの説明を入力..."
-                                                      // disabled={isPending}
+                                                      disabled={isEditing}
                                                       onChange={(e)=>{
                                                             setSendingTagData(prev=>({
                                                                   ...prev,
                                                                   description: e.target.value
-                                                            }))
+                                                            }));
+                                                            setDescriptionLength(e.target.value.length)
                                                       }}
+                                                      maxLength={1000}
+                                                      minLength={1}
                                                       value={sendingTagData["description"] ?? ""} 
                                                 />
+                                                <p className="text-left text-xs text-gray-500 mt-1"><span>{descriptionLength}</span>/1000文字</p>
                                           </>
                                     )}
                               </div>
@@ -218,8 +219,10 @@ function TagEditModal({setShowTagEditModal}) {
                                                       {isEditing ? '更新中...' : '編集'}
                                                 </div>
                                           </button>
-                                          <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" onClick={()=>{
+                                          <button disabled={isEditing} className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" onClick={()=>{
                                                 setShowTagEditModal(false)
+                                                setErrors([]);    
+                                                setSendingTagData([]) 
                                           }}>
                                                 キャンセル
                                           </button>

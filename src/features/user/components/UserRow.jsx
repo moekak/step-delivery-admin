@@ -2,18 +2,8 @@ import { useUserContext } from "../context/UserContext"
 
 // ユーザー行コンポーネント
 function UserRow({ user }) {
-            const getStatusBadge = (status) => {
-            const badges = {
-                  active: { bg: 'bg-green-100', text: 'text-green-800', label: 'アクティブ' },
-                  inactive: { bg: 'bg-gray-100', text: 'text-gray-800', label: '休眠' },
-                  blocked: { bg: 'bg-red-100', text: 'text-red-800', label: 'ブロック' }
-            }
-            return badges[status]
-      }
-
-
-      const statusBadge = getStatusBadge(user.status)
       const {setOpenMenu, openMenu, menuId, setMenuId, setAction, setSelectedUser} = useUserContext()
+
 
       return (
             <tr className="hover:bg-gray-50">
@@ -22,37 +12,33 @@ function UserRow({ user }) {
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex items-center">
-                              <img src={`https://i.pravatar.cc/40`} alt={user.name} className="w-8 h-8 rounded-full mr-3"/>
+                              <img src={user.user_picture} alt={user.name} className="w-8 h-8 rounded-full mr-3"/>
                               <div className="text-sm">
-                                    <p className="text-sm font-medium text-gray-900">{user.name}</p>
+                                    <p className="text-sm font-medium text-gray-900">{user.line_name}</p>
                               </div>
                         </div>
                   </td>
                   <td className="px-6 py-4">
-                        <span className="text-sm text-gray-900 font-medium">aa002</span>
-                  </td>
-                  <td className="px-6 py-4">
-                        <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${statusBadge.bg} ${statusBadge.text}`}>
-                              {statusBadge.label}
-                        </span>
+                        <span className="text-sm text-gray-900 font-medium">{user.chat_user_details?.ad_code ?? "未定"}</span>
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex flex-wrap gap-1">
-                              {user.tags.slice(0, 3).map((tag, idx) => (
+                              {user.tag_users.map((tag, idx) => (
+                                    
                                     <span key={idx} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
-                                          <div className="w-2 h-2 rounded-full mr-1.5 bg-blue-500 " />
-                                          {tag}
+                                          <div className="w-2 h-2 rounded-full mr-1.5"  style={{ backgroundColor: tag.tag.tag_color }}/>
+                                          {tag["tag"]["tag_name"]}
                                     </span>
                               ))}
                         </div>
                   </td>
                   <td className="px-6 py-4">
                         <div className="flex items-center gap-1">
-                              <span className="text-sm text-gray-900 font-medium">30回</span>
+                              <span className="text-sm text-gray-900 font-medium">{user.chat_user_details?.access_count ?? 0}回</span>
                         </div>
                   </td>
                   <td className="px-6 py-4">
-                        <p className="text-sm text-gray-900 font-medium">2025年5月12日</p>
+                        <p className="text-sm text-gray-900 font-medium">{user.chat_user_details?.last_accessed_at_formatted}</p>
                   </td>
                   <td className="px-6 py-4">
                         <div className="relative action-menu">

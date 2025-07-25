@@ -4,7 +4,7 @@ import { useTagCommonContext } from "../context/TagCommonContext";
 
 export function useCreateTag(){
       const token = localStorage.getItem('token');
-      const {setErrors, setSuccessMsg} = useTagCommonContext()
+      const {setCreateSuccessMsg, setErrors, setTotalTagsCount,totalTagsCount} = useTagCommonContext()
       const {setSendingTagData, setTags, tags} = useTagCommonContext()
       const newErrors = []
 
@@ -30,12 +30,11 @@ export function useCreateTag(){
 
             onError: (error)=>{
                   console.log(error);
-                  const errorMessages= error["response"]["data"]["errors"]
+                  const errorMessages= error["response"]["data"]["error"]["details"]
 
                   for(const errorMessage in errorMessages){
                         newErrors.push(errorMessages[errorMessage][0])
                   }
-                  
                   setErrors(newErrors)
 
             },
@@ -66,10 +65,11 @@ export function useCreateTag(){
                   
                   console.log(tags);
                   
-                  setSuccessMsg(data.message)
+                  setCreateSuccessMsg(data.message)
                   setSendingTagData([])
+                  setTotalTagsCount(totalTagsCount + 1)
                   setTimeout(() => {
-                        setSuccessMsg("")
+                        setCreateSuccessMsg("")
                   }, 3000);
                   setErrors([])  
             }

@@ -4,9 +4,9 @@ import { useTagCommonContext } from "../context/TagCommonContext";
 import { useParams } from "react-router-dom";
 
 
-export function useDeleteTag(){
+export function useDeleteTag(setShowTagDeleteModal){
       const token = localStorage.getItem('token');
-      const {setErrors, setDeleteTag, selectedTagId, setSuccessMsg, tags, setTags} = useTagCommonContext()
+      const {setErrors, setDeleteTag, selectedTagId, setSuccessMsg, tags, setTags, setIsTagDeleteSuccess, setTotalTagsCount, totalTagsCount} = useTagCommonContext()
       const newErrors = [] 
       const id = useParams()
       const data = {"account_id": id}
@@ -39,6 +39,7 @@ export function useDeleteTag(){
                   setErrors(newErrors)
             },
             onSuccess: (data)=>{
+                  setIsTagDeleteSuccess(true)
                   const formattedTags = Object.entries(tags).reduce((accumulator, current)=>{
                         accumulator.push(...current[1])
                         return accumulator
@@ -46,12 +47,17 @@ export function useDeleteTag(){
 
                   const targetTag = formattedTags.find((tag)=> tag.id == data.data)
                   console.log(targetTag);
-
                   
+
                   setTags(prev => {
                         const updated = { ...prev };
-                        const targetFolder = targetTag["tag_folder"]["tag_folder"]
+                        const targetFolder = targetTag["tag_folder_name"]
                         updated[targetFolder] = updated[targetFolder].filter(tag=> tag.id !== targetTag["id"]);
+
+                        if(updated[targetFolder].length === 0){
+                              delete updated[targetFolder] 
+                        }
+                        
 
                         return updated;
                   });
@@ -59,8 +65,10 @@ export function useDeleteTag(){
 
                   setSuccessMsg(data.message)
                   setDeleteTag(data.data)
+                  setShowTagDeleteModal(false)
 
                   setTimeout(() => {
+                        setIsTagDeleteSuccess(false)
                         setSuccessMsg("")
                   }, 3000);
             }
