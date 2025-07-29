@@ -33,14 +33,21 @@ function App() {
                               <Route path="/login/:id" element={<Login/>}/>
                               <Route path="/:id" element={<Dashboard/>}/>
                               <Route path="/tag/:id" 
-                              element={
-                                          <PrivateRoute redirectTo="/login">
-                                                <Tag />
-                                          </PrivateRoute>
-                                    }
+                                    element={
+                                                <PrivateRoute redirectTo="/login/:id">
+                                                      <Tag />
+                                                </PrivateRoute>
+                                          }
+                              />
+                              <Route path="/user/:id" 
+                                    element={
+                                                <PrivateRoute redirectTo="/login/:id">
+                                                      <UserManagement />
+                                                </PrivateRoute>
+                                          }
                               />
                               <Route path="/inflow/:id" element={<Inflow/>}/>  
-                              <Route path="/user/:id" element={<UserManagement/>}/>  
+                              {/* <Route path="/user/:id" element={<UserManagement/>}/>   */}
                               <Route path="/stepMessag/:ide" element={<StepDeliveryManagement/>}/>  
                               <Route path="/create/stepMessage/:id" element={<CreateScenario/>}/>  
                               <Route path="/edit/stepMessage/:id" element={<EditScenario/>}/>  

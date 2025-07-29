@@ -5,7 +5,7 @@ import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 
 export function useEditTag(setShowTagEditModal){
-      const {fetch} = apiClient8
+      const {fetch} = apiClient()
       const {sendingTagData, setSendingTagData, setErrors, setSuccessMsg, selectedTagId, setTags, tags, setIsTagEditSuccess } = useTagCommonContext()
       const newErrors = [] 
 

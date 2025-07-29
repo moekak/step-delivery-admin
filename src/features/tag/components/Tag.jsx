@@ -5,11 +5,12 @@ import TagList from './TagList'
 import { useCreateTagFolder } from '../hook/useCreateTagFolder'
 import { useParams } from 'react-router-dom'
 import { useTagFetch } from '../hook/useTagFetch'
-import { Alert, Skeleton, Snackbar } from '@mui/material'
+import { Alert, Pagination, Skeleton, Snackbar, Stack } from '@mui/material'
 import { useTagCommonContext } from '../context/TagCommonContext'
 import TagEditModal from './modal/TagEditModal'
 import TagDeleteModal from './modal/TagDeleteModal'
 import TagFolderDelete from './modal/TagFolderDelete'
+import ScrollableBox from '../ScrollableBox'
 
 function Tag() {
       const {isPending, mutate} = useTagFetch("byFolder")
@@ -153,7 +154,7 @@ return (
                                     {activeTab === 'tags' && (
                                           <>
                                                 {/* 統計情報（シンプル版） */}
-                                                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                                {/* <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                                                       {isPending ? (
                                                             // スケルトン表示
                                                             <>
@@ -217,7 +218,7 @@ return (
                                                                   </div>
                                                             </>
                                                       )}
-                                                </div>
+                                                </div> */}
 
                                                 {/* タグリスト（テーブル形式） */}
                                                 {isPending ? (
@@ -252,6 +253,12 @@ return (
                                           </>
                                     )}
                               </div>
+                              {/* <ScrollableBox/> */}
+                              {/* ページネーション */}
+                              {/* <Stack spacing={2}>
+                                    <Pagination count={10} color="primary" />
+                              </Stack> */}
+
                         </div>
                   </div>
 

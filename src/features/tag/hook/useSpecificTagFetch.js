@@ -14,7 +14,7 @@ export function useSpecificTagFetch(type){
 
       // タグデータを取得する
       const fetchSpecificTag = async() =>{
-            const response = await fetch(`${GET_SPECIFIC_TAG.UPDATE_TAG}/${selectedTagId}`, data)
+            const response = await fetch(`${API_ENDPOINTS.GET_SPECIFIC_TAG}/${selectedTagId}`, data)
             return response.data
       }
 

@@ -11,6 +11,7 @@ export function useTagFetch(type = null){
       const {setTags, setOriginalTags} = useTagCommonContext()
       const URL = type === "byFolder" ? API_ENDPOINTS.GET_TAGS_BY_FOLDER : API_ENDPOINTS.GET_TAGS
 
+      
       // タグデータ覧を取得する
       const fetchTagsByAccount = async() =>{
             const response = await fetch(URL, data)

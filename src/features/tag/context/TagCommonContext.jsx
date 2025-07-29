@@ -31,6 +31,13 @@ export const TagCommonProvider = ({children}) =>{
       const [showFolderDeleteModal, setShowFolderDeleteModal] = useState(false)
       const [selectedFolderName, setSelectedFolderName] = useState(false)
       const [originalTags, setOriginalTags] = useState([])
+      const [isAllData, setIsAllData] = useState(
+            tagFolder.reduce((acc, current) => {
+                  acc[current.id] = false;
+                  return acc;
+
+            }, {})
+      )
 
 
       const [totalTagsCount, setTotalTagsCount] = useState(0)
@@ -50,7 +57,7 @@ export const TagCommonProvider = ({children}) =>{
             tagLength, setTagLength, descriptionLength, setDescriptionLength, isTagEditSuccess, setIsTagEditSuccess,isTagDeleteSuccess, setIsTagDeleteSuccess,
             isTagFolderDeleteSuccess, setIsTagFolderDeleteSuccess, createSuccessMsg, setCreateSuccessMsg,showTagEditModal, setShowTagEditModal, showTagDeleteModal,showFolderDeleteModal,
             setShowFolderDeleteModal, setShowTagDeleteModal, selectedFolderName,setSelectedFolderName, showTagCreateModal, setShowTagCreateModal,totalTagsCount, setTotalTagsCount,
-            originalTags, setOriginalTags
+            originalTags, setOriginalTags, isAllData, setIsAllData
       }
 
       return (

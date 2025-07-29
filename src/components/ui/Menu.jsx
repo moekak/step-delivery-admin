@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useTagCommonContext } from '../../features/tag/context/TagCommonContext';
 
 function Menu() {
       const [sidebarOpen, setSidebarOpen] = useState(false);
       const location = useLocation();
       const navigate = useNavigate();
       const {id} = useParams()
+      const [selectedMenu, setSelectedMenu] = useState("")
+      const {setTags} = useTagCommonContext()
 
       const menuItems = [
             {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
@@ -45,6 +48,7 @@ function Menu() {
                                     onClick={()=>{
                                           navigate(`${item.link}/${id}`);
                                           setSelectedMenu(item.name)
+                                          setTags([])
                                     }}
 
                                     className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 ${
