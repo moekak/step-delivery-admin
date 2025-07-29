@@ -5,7 +5,7 @@ import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
 
 function TagFolderCreate({isPending}) {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
-      const {errorMsg, createTagFolder, successMsg,  isCreating} = useCreateTagFolder()
+      const {errorMsg, createTagFolder, successMessage,  isCreating} = useCreateTagFolder()
       const [newTagFolder, setNewTagFolder] = useState("")
       const {id} = useParams()
 
@@ -63,8 +63,8 @@ function TagFolderCreate({isPending}) {
                   {errorMsg && (
                         <p className="mt-2 text-sm text-red-600 text-left">{errorMsg}</p>
                   )}
-                  {successMsg && (
-                        <p className="mt-2 text-sm text-green-600 text-left">{successMsg}</p>
+                  {successMessage && (
+                        <p className="mt-2 text-sm text-green-600 text-left">{successMessage}</p>
                   )}
             </>
       )     

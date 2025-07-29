@@ -1,27 +1,19 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useParams } from "react-router-dom";
 import { useTagCommonContext } from "../context/TagCommonContext";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
-export function useTagFetch(){
+export function useTagFetch(type = null){
       const id = useParams()
       const data = {"account_id": id}
-      const token  = localStorage.getItem("token")
-      const {setTags, setTotalTagsCount} = useTagCommonContext()
+      const {fetch} = apiClient()
+      const {setTags, setOriginalTags} = useTagCommonContext()
+      const URL = type === "byFolder" ? API_ENDPOINTS.GET_TAGS_BY_FOLDER : API_ENDPOINTS.GET_TAGS
 
       // タグデータ覧を取得する
       const fetchTagsByAccount = async() =>{
-            const response = await axios.post(
-                  "https://step-api.tokyo/api/get/tags",
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(URL, data)
             return response.data
       }
 
@@ -32,11 +24,11 @@ export function useTagFetch(){
                   console.log(error);
             },
             onSuccess: (data)=>{
-                  const tags = data.data
-                  console.log(tags);
+                  console.log(data);
                   
+                  const tags = data.data
+                  setOriginalTags(tags)
                   setTags(tags)   
-
             }
       })
 

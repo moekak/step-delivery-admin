@@ -3,42 +3,26 @@ import axios from "axios";
 import { useState } from "react";
 
 import { useTagCommonContext } from "../context/TagCommonContext";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
 export function useCreateTagFolder(){
       const [errorMsg, setErrorMsg] = useState("")
-      const [successMsg, setSuccessrMsg] = useState("")
+      const [successMessage, setSuccessrMsg] = useState("")
       const token = localStorage.getItem('token');
       const [isFetchingData, setIsFetchingData] = useState(true)
-      const { tagFolder,setTagFolder } = useTagCommonContext()
+      const { setTagFolder } = useTagCommonContext()
+      const {fetch} = apiClient()
+
       // 新規タグフォルダを作成する
       const submitTagFolder = async(data) =>{
-            const response = await axios.post(
-                  "https://step-api.tokyo/api/create/tag/folder",
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(API_ENDPOINTS.CREATE_TAG_FOLDER, data)
             return response.data
       }
 
       // タグフォルダ一覧を取得する
       const fetchTagFoldersByAccount = async(data) =>{
-            const response = await axios.post(
-                  "https://step-api.tokyo/api/tag/folder",
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(API_ENDPOINTS.GET_TAG_FOLDERS, data)
             return response.data
       }
 
@@ -99,6 +83,6 @@ export function useCreateTagFolder(){
             isFetching,
             errorMsg,
             fetchTagFolder,
-            successMsg,
+            successMessage,
       }
 }

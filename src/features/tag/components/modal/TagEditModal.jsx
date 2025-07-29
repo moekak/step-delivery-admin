@@ -23,10 +23,20 @@ function TagEditModal() {
       
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-lg max-w-md w-full p-6 relative">
-                        <h3 className="text-lg font-medium text-gray-900 mb-4">タグ編集</h3>
+                  <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-hidden shadow-xl">
+                        <div className="p-4 border-b flex items-center justify-between bg-gray-50">
+                              <h2 className="text-lg font-semibold">タグ編集</h2>
+                              <button className="text-gray-400 hover:text-gray-600" disabled={isPending} 
+                                    onClick={()=> {
+                                          setShowTagEditModal(false)
+                                          setErrors([])
+                                    }}>
+                                    <i className="fas fa-times text-lg"></i>
+                              </button>
+                        </div>
+
                         {errors.length > 0 && (
-                              <div className="mt-2 rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 shadow-sm">
+                              <div className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 shadow-sm mx-6 mt-6">
                                     <ul className="list-disc pl-5 space-y-1">
                                           {errors.map((error, index) => (
                                                 <li key={index} className="text-left">
@@ -39,7 +49,7 @@ function TagEditModal() {
                         )}
 
                         
-                        <div className="space-y-4 mt-4">
+                        <div className="space-y-4  p-6">
                               {/* タグ名フィールド */}
                               <div>
                                     {isPending ? (
@@ -138,7 +148,7 @@ function TagEditModal() {
                                           </>
                                     ) : (
                                           <>
-                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">フォルダ</label>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left">フォルダ <span className="text-red-500">*</span></label>
                                                 <div className="space-y-2">
                                                       <select
                                                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
@@ -175,7 +185,7 @@ function TagEditModal() {
                                           </>
                                     ) : (
                                           <>
-                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明</label>
+                                                <label className="block text-sm font-medium text-gray-700 mb-1 text-left"> 説明 <span className="text-red-500">*</span></label>
                                                 <textarea
                                                       rows={3}
                                                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
@@ -197,8 +207,8 @@ function TagEditModal() {
                                     )}
                               </div>
                         </div>
-
-                        <div className="mt-6 flex gap-3">
+                        {/* フッター */}
+                        <div className="p-4 border-t bg-gray-50 flex justify-end gap-3">
                               {isPending ? (
                                     <>
                                           <Skeleton variant="rectangular" width="50%" height={40} />
@@ -207,25 +217,26 @@ function TagEditModal() {
                               ) : (
                                     <>
                                           <button 
-                                                onClick={handleSubmit}
+                                                onClick={(e)=> handleSubmit(e)}
                                                 disabled={isEditing}
                                                 className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                                           >
-                                                <div className="flex items-center justify-center">
-                                                      {isEditing&&(
-                                                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
-                                                      )}
-                                                      
-                                                      {isEditing ? '更新中...' : '編集'}
-                                                </div>
-                                          </button>
-                                          <button disabled={isEditing} className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" onClick={()=>{
+                                          <div className="flex items-center justify-center">
+                                                {isEditing&&(
+                                                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
+                                                )}
+                                                
+                                                {isEditing ? '更新中...' : '編集'}
+                                          </div>
+                                    </button>
+                                    <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isEditing} 
+                                          onClick={()=> {
                                                 setShowTagEditModal(false)
                                                 setErrors([]);    
                                                 setSendingTagData([]) 
                                           }}>
-                                                キャンセル
-                                          </button>
+                                          キャンセル
+                                    </button>
                                     </>
                               )}
                         </div>

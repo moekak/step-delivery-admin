@@ -3,6 +3,7 @@ import { useTagCommonContext } from '../context/TagCommonContext';
 
 function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
       const {setShowFolderDeleteModal, setShowTagEditModal, setShowTagDeleteModal, setSelectedFolderName, setSelectedTagId} = useTagCommonContext()
+
       return (
             
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 overflow-hidden">
@@ -66,7 +67,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                       {tag.description || '-'}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                      220人
+                                                      {tag["tag_user"]?.length}人
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                       {tag.created_at_formatted}

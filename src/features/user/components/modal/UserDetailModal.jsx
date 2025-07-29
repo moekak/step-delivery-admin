@@ -1,49 +1,37 @@
 import React, { useState } from 'react'
+import { useUserContext } from '../../context/UserContext';
 
 // ユーザー詳細モーダル
 function UserDetailModal({ user, onClose }) {
-      const userData = user || {
-            name: '田中太郎',
-            userId: 'U0001',
-            lineId: '@tanaka_taro',
-            email: 'tanaka@example.com',
-            registeredDate: '2024-01-15',
-            lastActive: '2024-03-14 10:15',
-            tags: [
-                  { name: 'VIP', backgroundColor: '#7c3aed' },
-                  { name: '優良顧客', backgroundColor: '#2563eb' },
-                  { name: '東京', backgroundColor: '#06b6d4' }
-            ],
-            notes: 'テキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキストテキスト'
-      }
+      const {setSelectedUser, setAction} = useUserContext()
 
-      console.log(userData);
+      console.log(user);
       
 
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                   <div className="bg-white rounded-lg w-full max-w-md shadow-lg overflow-hidden">
                         {/* ヘッダー */}
-                        <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-4">
+                        <div className="bg-primary text-white p-4">
                               <div className="flex items-center justify-between mb-3">
-                                    <h2 className="text-xl font-semibold">{userData.name}</h2>
-                                    <button onClick={onClose} className="text-white/80 hover:text-white">
+                                    <h2 className="text-[25px] font-semibold">{user.line_name}</h2>
+                                    <button className="text-white/80 hover:text-white" onClick={()=> setSelectedUser(null)}>
                                           <i className="fas fa-times text-lg"></i>
                                     </button>
                               </div>
                         
                               {/* 日付情報 */}
-                              <div className="flex items-center gap-6 text-sm">
-                                    <div className="flex items-center gap-2">
+                              <div className="gap-6 text-sm">
+                                    <div className="flex items-center gap-2 mb-2">
                                           <i className="fas fa-calendar-plus opacity-70"></i>
                                           <div>
-                                                <p className="text-xs text-blue-100">登録日: {userData.registeredDate}</p>
+                                                <p className="text-small text-blue-100">登録日: {user.created_at_formatted}</p>
                                           </div>
                                     </div>
                                     <div className="flex items-center gap-2">
                                           <i className="fas fa-clock opacity-70"></i>
                                           <div>
-                                                <p className="text-xs text-blue-100">最終アクティブ: {userData.lastActive}</p>
+                                                <p className="text-small text-blue-100">最終アクティブ: {user.chat_user_details?.last_accessed_at_formatted}</p>
                                           </div>
                                     </div>
                               </div>
@@ -67,13 +55,13 @@ function UserDetailModal({ user, onClose }) {
                               <div className="mb-4">
                                     <p className="text-sm font-medium mb-2 text-left">タグ</p>
                                     <div className="flex flex-wrap gap-2">
-                                          {userData.tags.map((tag, idx) => (
+                                          {user.tag_users.map((tag, idx) => (
                                                 <span key={idx} className="inline-flex items-center px-2 py-1 bg-gray-100 rounded text-sm">
                                                       <div 
                                                             className="w-2 h-2 rounded-full mr-1.5"
-                                                            style={{ backgroundColor: tag.backgroundColor }}
+                                                            style={{ backgroundColor: tag.tag.tag_color }}
                                                       />
-                                                      {tag.name}
+                                                      {tag.tag.tag_name}
                                                 </span>
                                           ))}
                                     </div>
@@ -85,13 +73,16 @@ function UserDetailModal({ user, onClose }) {
                                     <textarea 
                                           className="w-full p-2 border border-gray-200 rounded text-sm focus:border-blue-400 focus:outline-none"
                                           rows="3" 
-                                          defaultValue={userData.notes}
+                                          defaultValue={user.chat_user_details?.notes}
                                     />
                               </div>
 
                               {/* ボタン */}
-                              <button className="w-full py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors">
-                                    {/* <i className="fas fa-comment mr-2"></i> */}
+                              <button className="w-full py-2 bg-primary text-white rounded hover:bg-primary-600 transition-colors"
+                                    onClick={()=>{
+                                          setAction("edit")
+                                    }}
+                              >
                                     編集
                               </button>
                         </div>

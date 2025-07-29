@@ -1,17 +1,13 @@
 
 import { useTagCommonContext } from '../context/TagCommonContext'
-import { useEffect, useState } from 'react'
-import TagEditModal from './modal/TagEditModal'
-import TagDeleteModal from './modal/TagDeleteModal'
-import TagFolderDelete from './modal/TagFolderDelete'
+import { useState } from 'react'
 import TagFolderBlock from './TagFolderBlock'
 
 
 // メインコンポーネント
-function TagList() {
-      const {tags, setSelectedTagId, setShowTagEditModal, setShowFolderDeleteModal, setShowTagDeleteModal, setSelectedFolderName, setShowTagCreateModal, searchedTags } = useTagCommonContext()
-
-            // 折りたたみ用のstateを追加
+function TagList({tags}) {
+      const {setShowTagCreateModal} = useTagCommonContext()
+      // 折りたたみ用のstateを追加
       const [collapsedFolders, setCollapsedFolders] = useState({})
 
       // フォルダの折りたたみ状態をトグル
@@ -25,8 +21,8 @@ function TagList() {
       return (
             
             <div className="space-y-6">
-                  {Object.entries(searchedTags).length > 0 ? (
-                        Object.entries(searchedTags).map(([folderName, tagList]) => {
+                  {Object.entries(tags).length > 0 ? (
+                        Object.entries(tags).map(([folderName, tagList]) => {
                               const isCollapsed = collapsedFolders[folderName] || false
                               return (
                                     <TagFolderBlock folderName={folderName} tagList={tagList} isCollapsed={isCollapsed} toggleFolder={toggleFolder}/>

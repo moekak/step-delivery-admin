@@ -5,12 +5,17 @@ import UserDetailModal from './modal/UserDetailModal'
 import { useUserContext } from '../context/UserContext'
 import UserEditModal from "./modal/UserEditModal"
 import { useUserFetch } from '../hook/useUserFetch'
-import { Skeleton } from '@mui/material'
+import { Alert, Autocomplete, Skeleton, Snackbar, TextField } from '@mui/material'
+import SearchFilterUI from './SearchFilterUI'
 
 // メインコンポーネント
 function UserManagement() {
-      const {users, searchQuery, activeTab,selectedTags,sortBy, showFilters,selectedUser, filteredUsers, setActiveTab, action} = useUserContext()
+      const {users, searchQuery, activeTab,selectedTags,sortBy, showFilters,selectedUser,setActiveTab, action, isSuccess, successMessage } = useUserContext()
       const {isPending, mutate} = useUserFetch()
+      const options = [
+            { label: 'The Godfather', id: 1 },
+            { label: 'Pulp Fiction', id: 2 },
+      ];
 
       useEffect(()=>{
             mutate()
@@ -23,6 +28,13 @@ function UserManagement() {
                   
                   {/* メインコンテンツ */}
                   <div className="flex-1 flex flex-col overflow-hidden">
+                        {(isSuccess) && (
+                              <Snackbar open={open} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
+                                    <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
+                                          {successMessage}
+                                    </Alert>
+                              </Snackbar>
+                        )}
                         {/* ヘッダー */}
                         <div className="bg-white border-b border-gray-200">
                               <div className="px-6 py-4">
@@ -67,82 +79,10 @@ function UserManagement() {
                         <div className="flex-1 overflow-y-auto">
                               <div className="px-6 py-6">
                                     {/* 検索・フィルター */}
-                                    <div className="bg-white rounded-lg border border-gray-200 p-4 mb-6">
-                                          <div className="flex items-center gap-4">
-                                                {isPending ? (
-                                                      <>
-                                                            <div className="flex-1">
-                                                                  <Skeleton variant="rectangular" width="100%" height={40} />
-                                                            </div>
-                                                            <Skeleton variant="rectangular" width={100} height={40} />
-                                                            <Skeleton variant="rectangular" width={150} height={40} />
-                                                      </>
-                                                ) : (
-                                                      <>
-                                                            <div className="flex-1 relative">
-                                                                  <i className="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                                                                  <input
-                                                                        type="text"
-                                                                        placeholder="名前、ID、LINE IDで検索..."
-                                                                        value={searchQuery}
-                                                                        onChange={(e) => setSearchQuery(e.target.value)}
-                                                                        className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                                                  />
-                                                            </div>
-                                                            <button
-                                                                  onClick={() => setShowFilters(!showFilters)}
-                                                                  className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 flex items-center gap-2"
-                                                            >
-                                                                  <i className="fas fa-filter"></i>
-                                                                  フィルター
-                                                                  {selectedTags.length > 0 && (
-                                                                        <span className="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">{selectedTags.length}</span>
-                                                                  )}
-                                                            </button>
-                                                            <select
-                                                                  value={sortBy}
-                                                                  onChange={(e) => setSortBy(e.target.value)}
-                                                                  className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                                            >
-                                                                  <option value="lastActive">最終アクセス順</option>
-                                                                  <option value="score">スコア順</option>
-                                                                  <option value="purchase">購入金額順</option>
-                                                                  <option value="messages">メッセージ数順</option>
-                                                            </select>
-                                                      </>
-                                                )}
-                                          </div>
-
-                                          {/* フィルターパネル */}
-                                          {showFilters && !isPending && (
-                                                <div className="mt-4 pt-4 border-t border-gray-200">
-                                                      <div className="flex flex-wrap gap-2">
-                                                            {['VIP', '優良顧客', '新規顧客', 'リピーター', '休眠顧客', '東京', '大阪'].map(tag => (
-                                                                  <button
-                                                                        key={tag}
-                                                                        onClick={() => {
-                                                                              setSelectedTags(prev => 
-                                                                                    prev.includes(tag) 
-                                                                                          ? prev.filter(t => t !== tag)
-                                                                                          : [...prev, tag]
-                                                                              )
-                                                                        }}
-                                                                        className={`px-3 py-1 rounded-full text-sm transition-colors ${
-                                                                              selectedTags.includes(tag)
-                                                                                    ? 'bg-blue-500 text-white'
-                                                                                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                                                        }`}
-                                                                  >
-                                                                        {tag}
-                                                                  </button>
-                                                            ))}
-                                                      </div>
-                                                </div>
-                                          )}
-                                    </div>
+                                    <SearchFilterUI/>
 
                                     {/* ユーザーテーブル */}
-                                    <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+                                    <div className="bg-white rounded-lg border border-gray-200">
                                           <div className="overflow-x-auto">
                                                 <table className="min-w-full">
                                                       <thead className="bg-gray-50">

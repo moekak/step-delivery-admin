@@ -2,6 +2,8 @@ import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { useParams } from "react-router-dom";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
 
 export function useDeleteTag(setShowTagDeleteModal){
@@ -10,19 +12,10 @@ export function useDeleteTag(setShowTagDeleteModal){
       const newErrors = [] 
       const id = useParams()
       const data = {"account_id": id}
+      const {fetch} = apiClient()
 
       const destroyTag = async() =>{
-            const response = await axios.post(
-                  `https://step-api.tokyo/api/delete/tag/${selectedTagId}`,
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG}/${selectedTagId}`, data)
             return response.data
       }
 
@@ -46,9 +39,6 @@ export function useDeleteTag(setShowTagDeleteModal){
                   }, [])
 
                   const targetTag = formattedTags.find((tag)=> tag.id == data.data)
-                  console.log(targetTag);
-                  
-
                   setTags(prev => {
                         const updated = { ...prev };
                         const targetFolder = targetTag["tag_folder_name"]

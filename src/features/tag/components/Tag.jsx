@@ -12,20 +12,9 @@ import TagDeleteModal from './modal/TagDeleteModal'
 import TagFolderDelete from './modal/TagFolderDelete'
 
 function Tag() {
-      const {isPending, mutate} = useTagFetch()
-      const {tags, isTagEditSuccess, successMsg, isTagDeleteSuccess, isTagFolderDeleteSuccess, showTagEditModal, showTagDeleteModal, showFolderDeleteModal, totalTagsCount, setTotalTagsCount} = useTagCommonContext()
+      const {isPending, mutate} = useTagFetch("byFolder")
+      const {tags, isTagEditSuccess, successMessage, isTagDeleteSuccess, isTagFolderDeleteSuccess, showTagEditModal, showTagDeleteModal, showFolderDeleteModal, totalTagsCount, setTotalTagsCount, originalTags} = useTagCommonContext()
 
-      useEffect(()=>{
-            mutate()
-      }, [])
-
-      useEffect(()=>{
-            setTotalTagsCount(()=>{
-                  return Object.entries(tags).reduce((accumulator, currentValue)=>{
-                        return accumulator + currentValue[1].length
-                  }, 0)
-            })
-      }, [tags])
 
       // タグデータ
       // const [tags, setTags] = useState([
@@ -48,7 +37,7 @@ function Tag() {
       const [activeTab] = useState('tags')
       const [searchQuery, setSearchQuery] = useState('')
       const {fetchTagFolder } = useCreateTagFolder()
-      const {setShowTagCreateModal, showTagCreateModal, setTags,setSearchedTags, searchedTags} = useTagCommonContext()
+      const {setShowTagCreateModal, showTagCreateModal, setTags} = useTagCommonContext()
       const {id} = useParams()
 
       useEffect(()=>{
@@ -57,12 +46,12 @@ function Tag() {
 
       useEffect(()=>{
             if(searchQuery.length === 0){
-                  setSearchedTags([])
+                  setTags(originalTags)
                   return
             }
             const results = {}
 
-            const formattedTags = Object.entries(tags).reduce((accumulator, current)=>{
+            const formattedTags = Object.entries(originalTags).reduce((accumulator, current)=>{
                   accumulator.push(...current[1])
                   return accumulator
             }, [])
@@ -78,9 +67,24 @@ function Tag() {
                         results[tag.tag_folder_name] = [tag]
                   }
             })
-            setSearchedTags(results)
+            setTags(results)
 
       },[searchQuery])
+
+      useEffect(()=>{
+            mutate()
+      }, [])
+
+      useEffect(()=>{
+            console.log(tags);
+            
+            setTotalTagsCount(tags.length)
+            setTotalTagsCount(()=>{
+                  return Object.entries(tags).reduce((accumulator, currentValue)=>{
+                        return accumulator + currentValue[1].length
+                  }, 0)
+            })
+      }, [tags])
 
 
 return (
@@ -120,7 +124,7 @@ return (
                               {(isTagEditSuccess || isTagDeleteSuccess || isTagFolderDeleteSuccess) && (
                                     <Snackbar open={open} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
                                           <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
-                                                {successMsg}
+                                                {successMessage}
                                           </Alert>
                                     </Snackbar>
                               )}
@@ -243,7 +247,7 @@ return (
                                                             </div>
                                                       </div>
                                                 ) : (
-                                                      <TagList/>
+                                                      <TagList tags={tags}/>
                                                 )}
                                           </>
                                     )}

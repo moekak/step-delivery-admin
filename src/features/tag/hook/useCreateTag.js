@@ -1,27 +1,20 @@
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
 export function useCreateTag(){
       const token = localStorage.getItem('token');
       const {setCreateSuccessMsg, setErrors, setTotalTagsCount,totalTagsCount} = useTagCommonContext()
       const {setSendingTagData, setTags, tags} = useTagCommonContext()
       const newErrors = []
+      const {fetch} = apiClient()
 
       // 新規タグを作成する
       const submitTag= async(data) =>{
             setErrors([])
-            const response = await axios.post(
-                  "https://step-api.tokyo/api/create/tag",
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(API_ENDPOINTS.CREATE_TAG, data)
             return response.data
       }
 
@@ -39,9 +32,6 @@ export function useCreateTag(){
 
             },
             onSuccess: (data)=>{
-
-                  console.log(data);
-                  console.log(tags);
                   
                   const newTag = data.data
                   const folderName = newTag["tag_folder_name"]; 
@@ -63,8 +53,7 @@ export function useCreateTag(){
                         return updated;
                   });
                   
-                  console.log(tags);
-                  
+
                   setCreateSuccessMsg(data.message)
                   setSendingTagData([])
                   setTotalTagsCount(totalTagsCount + 1)

@@ -2,6 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
+import { API_ENDPOINTS } from '../../../config/config';
 
 function Login() {
 
@@ -12,7 +13,7 @@ function Login() {
       const {id} = useParams()
 
       const login = async(loginData) =>{
-            const response = await axios.post("https://step-api.tokyo/api/login", loginData)
+            const response = await axios.post(API_ENDPOINTS.LOGIN, loginData)
             return response.data
       }
 

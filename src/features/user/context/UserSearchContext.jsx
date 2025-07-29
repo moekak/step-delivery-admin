@@ -1,0 +1,119 @@
+import { createContext, useContext, useState } from "react";
+import { useUserContext } from "./UserContext";
+
+export const UserSearchContext = createContext()
+
+export const useUserSearchContext = () =>{
+      const context = useContext(UserSearchContext);
+      if (context === undefined) {
+            throw new Error('UserSearchContext must be used within an UserSearchProvider');
+      }
+      return context;
+}
+
+export const UserSearchProvider =({children}) =>{
+
+      const [searchQuery, setSearchQuery] = useState('');
+      const [showFilters, setShowFilters] = useState(false);
+      const [sortBy, setSortBy] = useState('lastActive');
+      const [selectedTags, setSelectedTags] = useState([]);
+      const [dateRange, setDateRange] = useState('all');
+      const [activityStatus, setActivityStatus] = useState('all');
+      const [adCode, setAdcode] = useState('all');
+      const {users, setUsers, originalUsers} = useUserContext()
+      const [resultsCount, setResultsCount] = useState(0)
+      
+      const oneDayInMs = 24 * 60 * 60 * 1000; //     1日のミリ秒
+      const oneWeekInMs = 7 * 24 * 60 * 60 * 1000; // 1週間のミリ秒
+      const oneMonthInMs = 30 * 24 * 60 * 60 * 1000; // 1ヶ月のミリ秒(約30日)
+      const threeMonthsInMs = 3 * oneMonthInMs;       // 3か月のミリ秒(約90日分)
+      const oneYearInMs = 365 * 24 * 60 * 60 * 1000;    // 1年のミリ秒(約365日分)
+
+
+      const filterUser = () => {
+            let filtered = [...originalUsers];
+
+            // 名前でフィルター
+            if (searchQuery !== "") {
+                  filtered = filtered.filter(user =>
+                        user.line_name.toLowerCase().includes(searchQuery.toLowerCase())
+                  );
+            }
+
+            // タグでフィルター
+            if (selectedTags.length > 0) {
+                  filtered = filtered.filter(user =>
+                        user.tag_users.some(tag => selectedTags.includes(tag.tag_id))
+                  );
+            }
+
+            // 広告コードでフィルター
+            if(adCode !== "all"){
+                  filtered = filtered.filter(user => user.chat_user_details?.ad_code?.toLowerCase().includes(adCode.toLowerCase()));
+            }
+
+            // アクティブ状況でフィルター
+            if(activityStatus !== "all"){
+
+                  filtered = filtered.filter((user)=>{
+                        const lastAccess = new Date(user.chat_user_details?.last_accessed_at);
+                        const isWithinOneWeek = Date.now() - lastAccess.getTime() <= oneWeekInMs;
+                        const isWithinOneMonth = Date.now() - lastAccess.getTime() <= oneMonthInMs;
+
+                        // 一週間以内にアクセスあり
+                        if (activityStatus === "active") return isWithinOneWeek;
+                        if (activityStatus === "inactive_week") return !isWithinOneWeek;
+                        if (activityStatus === "inactive_month") return !isWithinOneWeek && isWithinOneMonth;
+                        if (activityStatus === "inactive_long") return !isWithinOneMonth;
+                        
+                        return true;
+                        
+                  })
+            
+            }
+
+            // 登録期間でフィルター
+            if(dateRange !== "all"){
+                  filtered = filtered.filter((user)=>{
+                        const createdAt = new Date(user.created_at);
+                        const isWithinToday = Date.now() - createdAt.getTime()  <= oneDayInMs
+                        const isWithinOneWeek = Date.now() - createdAt.getTime() <= oneWeekInMs;
+                        const isWithinOneMonth = Date.now() - createdAt.getTime() <= oneMonthInMs;
+                        const isWithinThreeMonths = Date.now() - createdAt.getTime() <= threeMonthsInMs;
+                        const isWithinOneYear = Date.now() - createdAt.getTime() <= oneYearInMs;
+
+                        if (dateRange === "today") return isWithinToday;
+                        if (dateRange === "week") return isWithinOneWeek;
+                        if (dateRange === "month") return isWithinOneMonth;
+                        if (dateRange === "3months") return isWithinThreeMonths;
+                        if (dateRange === "year") return isWithinOneYear;
+                        
+                        return true;
+                        
+                  })
+            }
+
+            setResultsCount(filtered.length)
+            setUsers(filtered);
+      };
+
+
+      const clearAllFilters = () => {
+            setSearchQuery('');
+            setSelectedTags([]);
+            setDateRange('all');
+            setActivityStatus('all');
+            setMessageCountRange('all');
+            setSortBy('lastActive');
+      };
+
+
+      const value = {
+            resultsCount,clearAllFilters, searchQuery, setSearchQuery, showFilters, setShowFilters,sortBy,setSortBy, selectedTags,setSelectedTags,dateRange,setDateRange,activityStatus,setActivityStatus,adCode, setAdcode, filterUser
+      }
+      return (
+            <UserSearchContext.Provider value={value}>
+                  {children}
+            </UserSearchContext.Provider>
+      )
+}

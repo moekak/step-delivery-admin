@@ -1,9 +1,24 @@
+import { useRef, useState } from "react";
 import { useUserContext } from "../context/UserContext"
+
 
 // ユーザー行コンポーネント
 function UserRow({ user }) {
       const {setOpenMenu, openMenu, menuId, setMenuId, setAction, setSelectedUser} = useUserContext()
+      const timeoutRef = useRef(null);
+      const handleMouseEnter = () => {
+            clearTimeout(timeoutRef.current); // 早めに戻ってきたらキャンセル
+            setOpenMenu(true);
+            setMenuId(user.id);
+            
+      };
 
+      const handleMouseLeave = () => {
+            timeoutRef.current = setTimeout(() => {
+                  setOpenMenu(false);
+                  setMenuId(null);
+            }, 100); // 1秒後に閉じる
+      };
 
       return (
             <tr className="hover:bg-gray-50">
@@ -41,34 +56,42 @@ function UserRow({ user }) {
                         <p className="text-sm text-gray-900 font-medium">{user.chat_user_details?.last_accessed_at_formatted}</p>
                   </td>
                   <td className="px-6 py-4">
-                        <div className="relative action-menu">
-                              <button  className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors" title="メニュー" 
-                                    onClick={() => {
-                                          setOpenMenu(true);
-                                          setMenuId(user.id);
-                                    }}>
+                        <div
+                              className="relative action-menu inline-block"
+                              onClick={()=>{
+                                    setOpenMenu(true)
+                                    setMenuId(user.id);
+                              }}
+                        >
+                              <button className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors" title="メニュー">
                                     <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
                                           <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                                     </svg>
                               </button>
 
-                              {openMenu && menuId === user.id &&(
-                                    <div className="absolute  right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
+                              {openMenu && menuId === user.id && (
+                                    <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50" 
+                                          onMouseEnter={handleMouseEnter}
+                                          onMouseLeave={handleMouseLeave}
+                                          >
                                           <div className="py-1">
-                                                <button className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                onClick={()=>{
+                                                <button
+                                                      className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                                                      onClick={() => {
                                                             setAction("edit");
-                                                            setSelectedUser(user)
+                                                            setSelectedUser(user);
                                                       }}
                                                 >
                                                       <i className="fas fa-edit mr-3 text-blue-600"></i>
                                                       編集
                                                 </button>
-                                                <button className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left" 
-                                                      onClick={()=>{
+                                                <button
+                                                      className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                                                      onClick={() => {
                                                             setAction("detail");
-                                                            setSelectedUser(user)
-                                                      }}>
+                                                            setSelectedUser(user);
+                                                      }}
+                                                >
                                                       <i className="fas fa-chart-bar mr-3 text-green-600"></i>
                                                       詳細
                                                 </button>

@@ -3,27 +3,19 @@ import axios from "axios";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { useUserContext } from "../context/UserContext";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
-export function useUserFetch(type){
+export function useUserFetch(){
       const id = useParams()
       const data = {"account_id": id}
-      const token  = localStorage.getItem("token")
-      const {setUsers} = useUserContext()
+      const {fetch} = apiClient()
+      const {setUsers, setOriginalUsers} = useUserContext()
 
 
       // タグデータを取得する
       const fetchSpecificTag = async() =>{
-            const response = await axios.post(
-                  `https://step-api.tokyo/api/get/users`,
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(API_ENDPOINTS.GET_USERS, data)
             return response.data
       }
 
@@ -34,11 +26,8 @@ export function useUserFetch(type){
                   console.log(error);
             },
             onSuccess: (data)=>{
-                  setUsers(data.data)
-                  console.log(data);
-
-
-                  
+                  setOriginalUsers(data.data)
+                  setUsers(data.data)    
             }
       })
 

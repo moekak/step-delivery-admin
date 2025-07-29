@@ -1,26 +1,18 @@
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
 export function useEditTag(setShowTagEditModal){
-      const token = localStorage.getItem('token');
+      const {fetch} = apiClient8
       const {sendingTagData, setSendingTagData, setErrors, setSuccessMsg, selectedTagId, setTags, tags, setIsTagEditSuccess } = useTagCommonContext()
       const newErrors = [] 
 
       // 新規タグを作成する
       const submitTag= async() =>{
             setErrors([])
-            const response = await axios.post(
-                  `https://step-api.tokyo/api/update/tag/${selectedTagId}`,
-                  sendingTagData,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(`${API_ENDPOINTS.UPDATE_TAG}/${selectedTagId}`, sendingTagData)
             return response.data
       }
 

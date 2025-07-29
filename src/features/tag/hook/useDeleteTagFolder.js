@@ -3,6 +3,8 @@ import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { useParams } from "react-router-dom";
 import { useEffect } from "react";
+import { API_ENDPOINTS } from "../../../config/config";
+import { apiClient } from "../../../services/ApiClient";
 
 
 export function useDeleteTagFolder(setShowFolderDeleteModal){
@@ -11,19 +13,10 @@ export function useDeleteTagFolder(setShowFolderDeleteModal){
       const newErrors = [] 
       const id = useParams()
       const data = {"account_id": id}
+      const {fetch} = apiClient()
 
       const destroyTag = async() =>{
-            const response = await axios.post(
-                  `https://step-api.tokyo/api/delete/tag/folder/${selectedTagId}`,
-                  data,
-                  {
-                        headers: {
-                        Authorization: token ? `Bearer ${token}` : '',
-                        'Content-Type': 'application/json',
-                        },
-                  }
-            );
-
+            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG_FOLDER}/${selectedTagId}`, data)
             return response.data
       }
 

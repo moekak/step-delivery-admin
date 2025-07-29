@@ -16,7 +16,7 @@ export const TagCommonProvider = ({children}) =>{
       const [sendingTagData, setSendingTagData] = useState([]) //作成または編集するタグデータ
       const [deleteTag, setDeleteTag] = useState([]) //削除するタグデータ
       const [errors, setErrors] = useState([]) //タグ作成または編集エラー
-      const [successMsg, setSuccessMsg] = useState("") //タグ削除または編集成功
+      const [successMessage, setSuccessMsg] = useState("") //タグ削除または編集成功
       const [createSuccessMsg, setCreateSuccessMsg] = useState("") //タグ作成または編集成功
       const [tags, setTags] = useState([]) //APIで取得したタグ一覧
       const [tagLength, setTagLength] = useState(0) //タグの文字数カウント
@@ -30,10 +30,11 @@ export const TagCommonProvider = ({children}) =>{
       const [showTagDeleteModal, setShowTagDeleteModal] = useState(false)
       const [showFolderDeleteModal, setShowFolderDeleteModal] = useState(false)
       const [selectedFolderName, setSelectedFolderName] = useState(false)
+      const [originalTags, setOriginalTags] = useState([])
 
 
       const [totalTagsCount, setTotalTagsCount] = useState(0)
-      const [searchedTags, setSearchedTags] = useState([])
+
 
       const colorOptions = [
             '#059669', // 緑 - 成功・新規
@@ -45,10 +46,11 @@ export const TagCommonProvider = ({children}) =>{
       ]
 
       const value = {
-            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,errors, setErrors, successMsg, setSuccessMsg, tags, setTags,selectedTagId, setSelectedTagId, deleteTag, setDeleteTag,
+            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,errors, setErrors, successMessage, setSuccessMsg, tags, setTags,selectedTagId, setSelectedTagId, deleteTag, setDeleteTag,
             tagLength, setTagLength, descriptionLength, setDescriptionLength, isTagEditSuccess, setIsTagEditSuccess,isTagDeleteSuccess, setIsTagDeleteSuccess,
             isTagFolderDeleteSuccess, setIsTagFolderDeleteSuccess, createSuccessMsg, setCreateSuccessMsg,showTagEditModal, setShowTagEditModal, showTagDeleteModal,showFolderDeleteModal,
-            setShowFolderDeleteModal, setShowTagDeleteModal, selectedFolderName,setSelectedFolderName, showTagCreateModal, setShowTagCreateModal,totalTagsCount, setTotalTagsCount, searchedTags, setSearchedTags
+            setShowFolderDeleteModal, setShowTagDeleteModal, selectedFolderName,setSelectedFolderName, showTagCreateModal, setShowTagCreateModal,totalTagsCount, setTotalTagsCount,
+            originalTags, setOriginalTags
       }
 
       return (

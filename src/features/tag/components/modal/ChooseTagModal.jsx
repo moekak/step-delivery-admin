@@ -2,32 +2,24 @@ import React, { useEffect, useState } from 'react'
 import { useTagFetch } from '../../hook/useTagFetch'
 import { useTagCommonContext } from '../../context/TagCommonContext'
 import { Skeleton } from '@mui/material'
-import { useUserContext } from '../../../user/context/UserContext'
 
 function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
       const {mutate, isPending} = useTagFetch()
-      const {tags} = useTagCommonContext()
-      const [allTags, setAllTags] = useState([])
-      const {selectedUser} = useUserContext()
-
-      // tagsが更新されたときにallTagsを更新
-      useEffect(() => {
-            if (tags && Object.keys(tags).length > 0) {
-                  const flatTags = Object.entries(tags).reduce((accumulator, [folderName, tagList]) => {
-                        accumulator.push(...tagList)
-                        return accumulator
-                  }, [])
-                  setAllTags(flatTags)
-            }
-      }, [tags])
-
-      console.log(editedUser["tags"]);
-      
+      const {tags, originalTags, setTags} = useTagCommonContext()
+      const [searchQuery, setSearchQuery] = useState("")
 
 
       useEffect(()=>{
             mutate()
       }, [])
+
+      console.log(tags);
+      
+
+      useEffect(()=>{
+            const results = originalTags.filter(t => t.tag_name.toLowerCase().includes(searchQuery.toLowerCase()))
+            searchQuery.length == 0 ? setTags(originalTags) : setTags(results)
+      }, [searchQuery])
 
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[60]">
@@ -54,7 +46,9 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                 <input
                                                       type="text"
                                                       placeholder="タグを検索..."
+                                                      value={searchQuery}
                                                       className="w-full px-3 py-2 pr-10 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                      onChange={(e) => setSearchQuery(e.target.value)}
                                                 />
                                                 <i className="fas fa-search absolute right-3 top-2.5 text-gray-400"></i>
                                           </>
@@ -84,18 +78,33 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                     ) : (
                                           <>
                                                 <div className="flex items-center justify-between mb-2">
-                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({selectedUser.tag_users.length}個)</span>
-                                                      <button className="text-xs text-red-600 hover:text-red-800">全て削除</button>
+                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({editedUser["tags"].length}個)</span>
+                                                      <button className="text-xs text-red-600 hover:text-red-800"
+                                                      onClick={() => {
+                                                            setEditedUser(prev => ({
+                                                                  ...prev,
+                                                                  tags: []
+                                                            }))
+                                                      }}>全て削除</button>
                                                 </div>
                                                 <div className="flex flex-wrap gap-1">
-                                                      {editedUser["tags"].map((tag)=>{
-                                                            console.log(tag);
-                                                            
+                                                      {editedUser["tags"].map((tag) => {
                                                             return (
                                                                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white border" style={{ borderColor: tag.tag_color, color: tag.tag_color}}>
                                                                         <div className="w-2 h-2 rounded-full mr-1" style={{ backgroundColor: tag.tag_color }}/>
                                                                               {tag.tag_name}
-                                                                        <button className="ml-1 text-gray-400 hover:text-gray-600">×</button>
+                                                                        <button className="ml-1 text-gray-400 hover:text-gray-600"
+                                                                              onClick={() => {
+                                                                                    setEditedUser((prev) => {
+                                                                                          const prevTags = prev.tags
+                                                                                          const updatedTags = prevTags.filter(t => t.id !== tag.id)
+
+                                                                                          return {
+                                                                                                ...prev,
+                                                                                                tags: updatedTags
+                                                                                          }
+                                                                                    })
+                                                                              }}>×</button>
                                                                   </span>
                                                             )
                                                       })}
@@ -120,30 +129,64 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                       </div>
                                                 ))
                                           ) : (
-                                                // 実際のタグリスト
-                                                allTags.map(tag => (
-                                                      <label key={tag.id} className="flex items-center p-2 hover:bg-gray-50 rounded cursor-pointer">
-                                                            <input type="checkbox" className="mr-3" defaultChecked={selectedUser.tag_users.map(tag=> tag.tag_id).includes(tag.id)} 
-                                                                  onChange={(e) => {
-                                                                        const isChecked = e.target.checked;
-                                                                        setEditedUser(prev => {
-                                                                              const prevTags = prev.tags || [];
-                                                                              const updatedTags = isChecked ? [...prevTags, tag.id] : prevTags.filter(t => t !== tag.id); 
+                                                (() => {
+                                                      // 検索フィルタリング
+                                                      const filteredTags = tags.filter(tag => 
+                                                            tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase())
+                                                      );
 
-                                                                              return {
-                                                                                    ...prev,
-                                                                                    tags: updatedTags
-                                                                              };
-                                                                        });
-                                                                  }}
-                                                            />
-                                                            <div className="flex items-center flex-1">
-                                                                  <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.tag_color}} />
-                                                                  <span className="text-sm">{tag.tag_name}</span>
-                                                            </div>
-                                                            <span className="text-xs text-gray-500">{tag.tag_user.length ?? 0}人</span>
-                                                      </label>
-                                                ))
+                                                      // 検索結果が空の場合
+                                                      if (filteredTags.length === 0) {
+                                                            return (
+                                                                  <div className="flex flex-col items-center justify-center py-8 text-gray-500">
+                                                                        <i className="fas fa-search text-3xl mb-3 text-gray-300"></i>
+                                                                        <p className="text-sm font-medium mb-1">検索結果が見つかりません</p>
+                                                                        <p className="text-xs text-gray-400 text-center">
+                                                                              {searchQuery ? `「${searchQuery}」に一致するタグがありません` : 'タグが登録されていません'}
+                                                                        </p>
+                                                                        {searchQuery && (
+                                                                              <button 
+                                                                                    className="mt-3 text-xs text-blue-600 hover:text-blue-800"
+                                                                                    onClick={() => setSearchQuery('')}
+                                                                              >
+                                                                                    検索をクリア
+                                                                              </button>
+                                                                        )}
+                                                                  </div>
+                                                            );
+                                                      }
+
+                                                      // 実際のタグリスト
+                                                      return filteredTags.map(tag => (
+                                                            <label key={tag.id} className="flex items-center p-2 hover:bg-gray-50 rounded cursor-pointer">
+                                                                  <input 
+                                                                        type="checkbox" 
+                                                                        className="mr-3" 
+                                                                        defaultChecked={editedUser.tags.map(tag => tag.id).includes(tag.id)} 
+                                                                        checked={editedUser.tags.map(tag => tag.id).includes(tag.id)} 
+                                                                        onChange={(e) => {
+                                                                              const isChecked = e.target.checked;
+                                                                              setEditedUser(prev => {
+                                                                                    const prevTags = prev.tags || [];
+                                                                                    const updatedTags = isChecked 
+                                                                                          ? [...prevTags, {"id": tag.id, "tag_name": tag.tag_name, "tag_color": tag.tag_color}] 
+                                                                                          : prevTags.filter(t => t.id !== tag.id); 
+
+                                                                                    return {
+                                                                                          ...prev,
+                                                                                          tags: updatedTags
+                                                                                    };
+                                                                              });
+                                                                        }}
+                                                                  />
+                                                                  <div className="flex items-center flex-1">
+                                                                        <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.tag_color}} />
+                                                                        <span className="text-sm">{tag.tag_name}</span>
+                                                                  </div>
+                                                                  <span className="text-xs text-gray-500">{tag.tag_user.length ?? 0}人</span>
+                                                            </label>
+                                                      ));
+                                                })()
                                           )}
                                     </div>
                               </div>
@@ -159,12 +202,15 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                               ) : (
                                     <>
                                           <button 
-                                                onClick={() => setShowTagModal(false)}
+                                                onClick={()=>{
+                                                      setShowTagModal(false)
+                                                }}
                                                 className="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition-colors"
                                           >
                                                 キャンセル
                                           </button>
                                           <button 
+                                                onClick={() => setShowTagModal(false)}
                                                 className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
                                           >
                                                 選択を確定

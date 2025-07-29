@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_ENDPOINTS } from "../config/config";
 
 function useCheckToken() {
       const [user, setUser] = useState(null);
@@ -12,7 +13,7 @@ function useCheckToken() {
 
             const fetchUser = async () => {
                   try {
-                        const response = await axios.get("https://step-api.tokyo/api/user", {
+                        const response = await axios.get(API_ENDPOINTS.AUTH_USER, {
                               headers: {
                                     Authorization: `Bearer ${getToken()}`,
                               },

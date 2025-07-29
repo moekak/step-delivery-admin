@@ -1,10 +1,11 @@
 import axios from "axios"
+import { API_ENDPOINTS } from "../config/config";
 
 
 export const checkAuth = async () =>{
       try{
             const token = localStorage.getItem('token');
-            const response = await axios.get('https://step-api.tokyo/api/user', {
+            const response = await axios.get(API_ENDPOINTS.AUTH_USER, {
                   headers: {
                         Authorization: `Bearer ${token}`
                   }

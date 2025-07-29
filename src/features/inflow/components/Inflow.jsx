@@ -26,7 +26,6 @@ function Inflow() {
                         <div className="flex-1 overflow-y-auto bg-gray-50">
                               <div className="max-w-7xl mx-auto px-6 py-6">
                                     {/* 検索バー */}
-                                    {console.log(activeTab)}
                                     {activeTab !== 'detail' && (
                                           <div className="mb-6">
                                                 <div className="relative">

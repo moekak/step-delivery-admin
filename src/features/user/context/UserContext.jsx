@@ -14,66 +14,31 @@ export const UserProvider =({children}) =>{
 
       
       const [users, setUsers] = useState([])
+      const [originalUsers, setOriginalUsers] = useState([])
       const [selectedUser, setSelectedUser] = useState(null)
-
-
-
-
-      const [action, setAction] = useState("")
       const [openMenu, setOpenMenu] = useState(false)
+      const [action, setAction] = useState("")
       const [menuId, setMenuId] = useState("")
-      const [activeTab, setActiveTab] = useState('all')
-      const [searchQuery, setSearchQuery] = useState('')
-      const [selectedTags, setSelectedTags] = useState([])
-      const [sortBy, setSortBy] = useState('lastActive')
-      const [showFilters, setShowFilters] = useState(false)
-
-
-      // const getFilteredUsers = () => {
-      //       return users.filter(user => {
-      //             const matchesSearch = 
-      //                   user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      //                   user.userId.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      //                   user.lineId.toLowerCase().includes(searchQuery.toLowerCase())
-
-      //             let matchesTab = true
-      //             if (activeTab === 'active') matchesTab = user.status === 'active'
-      //             else if (activeTab === 'inactive') matchesTab = user.status === 'inactive'
-      //             else if (activeTab === 'blocked') matchesTab = user.status === 'blocked'
-      //             else if (activeTab === 'vip') matchesTab = user.tags.includes('VIP')
-
-      //             const matchesTags = selectedTags.length === 0 || 
-      //             selectedTags.some(tag => user.tags.includes(tag))
-
-      //             return matchesSearch && matchesTab && matchesTags
-      //       })
-      // }
-
-      // const filteredUsers = getFilteredUsers()
+      const [isSuccess, setIsSuccess] = useState(false) //処理成功かどうか
+      const [successMessage, setSuccessMessage] = useState("") //処理成功時のメッセージ格納
 
 
       const value = {
+            users,
+            setUsers, 
+            selectedUser, 
+            setSelectedUser, 
+            openMenu,
+            setOpenMenu,
             action,
             setAction,
             menuId,
             setMenuId,
-            openMenu,
-            setOpenMenu,
-            // filteredUsers,
-            users, 
-            setUsers,
-            activeTab,
-            setActiveTab,
-            searchQuery,
-            setSearchQuery, 
-            selectedTags,
-            setSelectedTags,
-            sortBy,
-            setSortBy,
-            showFilters,
-            setShowFilters,
-            selectedUser, 
-            setSelectedUser
+            isSuccess, 
+            setIsSuccess,
+            successMessage,
+            setSuccessMessage,
+            setOriginalUsers, originalUsers
       }
       
             return (

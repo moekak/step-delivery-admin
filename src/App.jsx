@@ -15,6 +15,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import StepDeliveryDetail from './features/stepMessage/StepDeliveryDetail'
 import PrivateRoute from './components/common/PrivateRoute'
 import { TagCommonProvider } from './features/tag/context/TagCommonContext'
+import { UserSearchProvider } from './features/user/context/UserSearchContext'
+
 
 const queryClient = new QueryClient();
 
@@ -26,6 +28,7 @@ function App() {
                   <InflowActionProvider>
                   <UserProvider>
                   <TagCommonProvider>
+                  <UserSearchProvider>
                         <Routes>
                               <Route path="/login/:id" element={<Login/>}/>
                               <Route path="/:id" element={<Dashboard/>}/>
@@ -42,7 +45,8 @@ function App() {
                               <Route path="/create/stepMessage/:id" element={<CreateScenario/>}/>  
                               <Route path="/edit/stepMessage/:id" element={<EditScenario/>}/>  
                               <Route path="/show/stepMessage/:id" element={<StepDeliveryDetail/>}/>  
-                        </Routes>  
+                        </Routes> 
+                  </UserSearchProvider> 
                   </TagCommonProvider>
                   </UserProvider>
                   </InflowActionProvider>
