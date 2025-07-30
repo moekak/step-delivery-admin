@@ -7,21 +7,27 @@ import ColorPicker from '../../../../components/ui/ColorPicker'
 import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
 import { useCreateTag } from '../../hook/useCreateTag'
 import { useTagCommonContext } from '../../context/TagCommonContext'
+import { useCommonContext } from '../../../../context/CommonContext'
 
 
 function TagCreateModal() {
-      const {sendingTagData,setSendingTagData, tagFolder, errors, createSuccessMsg, tagLength, setTagLength, descriptionLength, setDescriptionLength, setErrors,setShowTagCreateModal} = useTagCommonContext()
+      const { errors, successMessage} = useCommonContext()
+      const {sendingTagData,setSendingTagData, tagFolder, tagLength, setTagLength, descriptionLength, setDescriptionLength, resetTagModal } = useTagCommonContext()
       const {colorOptions} = useTagCommonContext()
       const {mutate, isPending} = useCreateTag()
       
       const id = useParams()
-      const accountId = {"account_id":id}
+      const accountId = {"account_id": id}
       const {fetchTagFolder, isFetchingData} = useCreateTagFolder()
 
 
       const handleSubmit = (e) =>{
-            e.preventDefault()
-            mutate(sendingTagData)
+            const finalData = {
+                  ...sendingTagData,
+                  account_id: id,
+            };
+
+            mutate(finalData);
       }
 
       useEffect(() => {
@@ -36,10 +42,10 @@ function TagCreateModal() {
                         <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                               <h2 className="text-lg font-semibold">新規タグ作成</h2>
                               <button className="text-gray-400 hover:text-gray-600" disabled={isPending} 
-                                    onClick={()=> {
-                                          setShowTagCreateModal(false)
-                                          setErrors([])
-                                    }}>
+                                    onClick={()=>{
+                                          resetTagModal()
+                                    }}
+                              >
                                     <i className="fas fa-times text-lg"></i>
                               </button>
                         </div>
@@ -55,10 +61,10 @@ function TagCreateModal() {
                               </div>
 
                         )}
-                        {(createSuccessMsg !== "") && (
+                        {(successMessage !== "") && (
                               <div className="rounded-md border border-green-300 bg-green-50 p-4 text-sm text-green-800 shadow-sm mx-6 mt-6">
                                     <ul className="list-disc pl-5 space-y-1">
-                                          <li className="text-left">{createSuccessMsg}</li>
+                                          <li className="text-left">{successMessage}</li>
                                     </ul>
                               </div>
                         )}
@@ -247,10 +253,10 @@ function TagCreateModal() {
                                           </div>
                                     </button>
                                     <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isPending} 
-                                          onClick={()=> {
-                                                setShowTagCreateModal(false)
-                                                setErrors([])
-                                                }}>
+                                          onClick={()=>{
+                                                resetTagModal()
+                                          }}
+                                    >
                                           キャンセル
                                     </button>
                                     </>

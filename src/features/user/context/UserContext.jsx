@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { useCommonContext } from "../../../context/CommonContext";
 
 export const UserContext = createContext()
 
@@ -19,8 +20,6 @@ export const UserProvider =({children}) =>{
       const [openMenu, setOpenMenu] = useState(false)
       const [action, setAction] = useState("")
       const [menuId, setMenuId] = useState("")
-      const [isSuccess, setIsSuccess] = useState(false) //処理成功かどうか
-      const [successMessage, setSuccessMessage] = useState("") //処理成功時のメッセージ格納
 
 
       const value = {
@@ -34,10 +33,6 @@ export const UserProvider =({children}) =>{
             setAction,
             menuId,
             setMenuId,
-            isSuccess, 
-            setIsSuccess,
-            successMessage,
-            setSuccessMessage,
             setOriginalUsers, originalUsers
       }
       

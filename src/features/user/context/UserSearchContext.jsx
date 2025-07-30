@@ -15,7 +15,7 @@ export const UserSearchProvider =({children}) =>{
 
       const [searchQuery, setSearchQuery] = useState('');
       const [showFilters, setShowFilters] = useState(false);
-      const [sortBy, setSortBy] = useState('lastActive');
+      const [sortBy, setSortBy] = useState('created');
       const [selectedTags, setSelectedTags] = useState([]);
       const [dateRange, setDateRange] = useState('all');
       const [activityStatus, setActivityStatus] = useState('all');
@@ -93,6 +93,26 @@ export const UserSearchProvider =({children}) =>{
                   })
             }
 
+            // 最新アクセス順番でソート
+            if(sortBy === "lastActive"){
+                  filtered = filtered.sort((a, b)=> new Date(b.chat_user_details?.last_accessed_at || 0) - new Date(a.chat_user_details?.last_accessed_at || 0))
+            }
+            if(sortBy === "access"){
+                  filtered = filtered.sort((a, b)=> new Date(b.chat_user_details?.access_count || 0) - new Date(a.chat_user_details?.access_count || 0))
+            }
+
+            if(sortBy === "created"){
+                  filtered = filtered.sort((a, b)=>new Date(b.created_at) - new Date(a.created_at))
+            }
+
+            if(sortBy === "name"){
+                  filtered = filtered.sort((a, b) => a.line_name.localeCompare(b.line_name))
+            }
+            if(sortBy === "tags"){
+                  filtered = filtered.sort((a, b) => b.tag_users.length - a.tag_users.length)
+            }
+
+
             setResultsCount(filtered.length)
             setUsers(filtered);
       };
@@ -103,8 +123,8 @@ export const UserSearchProvider =({children}) =>{
             setSelectedTags([]);
             setDateRange('all');
             setActivityStatus('all');
-            setMessageCountRange('all');
-            setSortBy('lastActive');
+            setSortBy('created');
+            setShowFilters(false)
       };
 
 

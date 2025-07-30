@@ -5,12 +5,12 @@ import { useParams } from "react-router-dom";
 import { useEffect } from "react";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
 
-export function useDeleteTagFolder(setShowFolderDeleteModal){
-      const token = localStorage.getItem('token');
-      const {setErrors, selectedTagId, setSuccessMsg, setTags, setSelectedTagId, setIsTagFolderDeleteSuccess, tags,setTotalTagsCount } = useTagCommonContext()
-      const newErrors = [] 
+export function useDeleteTagFolder(){
+      const {setErrors, setSuccessMessage,setOpenModal, errorProcess} = useCommonContext()
+      const {selectedTagId,setTags, setSelectedTagId, setIsTagFolderDeleteSuccess, setOriginalTags} = useTagCommonContext()
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
@@ -24,31 +24,23 @@ export function useDeleteTagFolder(setShowFolderDeleteModal){
             mutationFn: destroyTag,
 
             onError: (error)=>{
-                  console.log(error);
-                  const errorMessages= error["response"]["data"]["errors"]
-                  for(const errorMessage in errorMessages){
-                        newErrors.push(errorMessages[errorMessage][0])
-                  }
-                  
-                  setErrors(newErrors)
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
+                  const newTags = data.data
                   setIsTagFolderDeleteSuccess(true)
-                  setShowFolderDeleteModal(false)
-                  const deletedTagFolder = data.data
-                  setTags(prev => {
-                        const updated = { ...prev };
-                        delete updated[deletedTagFolder]
-                        return updated;
-                  });
+                  setOpenModal(false)
+
+                  setTags(newTags)
+                  setOriginalTags(newTags)
                   
 
-                  setSuccessMsg(data.message)
+                  setSuccessMessage(data.message)
                   setSelectedTagId("")
 
                   setTimeout(() => {
                         setIsTagFolderDeleteSuccess(false)
-                        setSuccessMsg("")
+                        setSuccessMessage("")
                   }, 3000);
             }
       })

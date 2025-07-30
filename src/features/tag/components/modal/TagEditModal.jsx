@@ -1,20 +1,29 @@
-import React, { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { useTagCommonContext } from '../../context/TagCommonContext';
 import { useEditTag } from '../../hook/useEditTag';
 import ColorPicker from '../../../../components/ui/ColorPicker';
 import TagFolderCreate from './TagFolderCreate';
 import { Skeleton } from '@mui/material';
 import { useSpecificTagFetch } from '../../hook/useSpecificTagFetch';
+import { useCommonContext } from '../../../../context/CommonContext';
+import { useParams } from 'react-router-dom';
 
 function TagEditModal() {
-      const {colorOptions, tagFolder, sendingTagData, setSendingTagData, errors, tagLength, setTagLength, descriptionLength, setDescriptionLength, setErrors, setShowTagEditModal} = useTagCommonContext()
+      const {errors} = useCommonContext()
+      const {colorOptions, tagFolder, sendingTagData, setSendingTagData, tagLength, setTagLength, descriptionLength, setDescriptionLength, resetTagModal} = useTagCommonContext()
       const {mutate, isPending} = useSpecificTagFetch("edit")
-      const {editTag, isEditing} = useEditTag(setShowTagEditModal)
+      const {editTag, isEditing} = useEditTag()
+      const {id} = useParams()
 
       const handleSubmit = (e) =>{
-            e.preventDefault()
-            editTag()
+            const finalData = {
+                  ...sendingTagData,
+                  account_id: id,
+            };
+
+            editTag(finalData);
       }
+
       
         // タグの取得
       useEffect(() => {
@@ -27,10 +36,7 @@ function TagEditModal() {
                         <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                               <h2 className="text-lg font-semibold">タグ編集</h2>
                               <button className="text-gray-400 hover:text-gray-600" disabled={isPending} 
-                                    onClick={()=> {
-                                          setShowTagEditModal(false)
-                                          setErrors([])
-                                    }}>
+                                    onClick={()=>  resetTagModal()}>
                                     <i className="fas fa-times text-lg"></i>
                               </button>
                         </div>
@@ -230,11 +236,7 @@ function TagEditModal() {
                                           </div>
                                     </button>
                                     <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isEditing} 
-                                          onClick={()=> {
-                                                setShowTagEditModal(false)
-                                                setErrors([]);    
-                                                setSendingTagData([]) 
-                                          }}>
+                                          onClick={()=> resetTagModal()}>
                                           キャンセル
                                     </button>
                                     </>

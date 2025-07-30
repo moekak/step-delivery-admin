@@ -1,13 +1,11 @@
-import React, { useState } from 'react'
+
+import { useCommonContext } from '../../../../context/CommonContext';
 import { useUserContext } from '../../context/UserContext';
 
 // ユーザー詳細モーダル
-function UserDetailModal({ user, onClose }) {
+function UserDetailModal({ user }) {
       const {setSelectedUser, setAction} = useUserContext()
-
-      console.log(user);
-      
-
+      const {setOpenModal, setModalMenu} = useCommonContext()
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
                   <div className="bg-white rounded-lg w-full max-w-md shadow-lg overflow-hidden">
@@ -15,7 +13,10 @@ function UserDetailModal({ user, onClose }) {
                         <div className="bg-primary text-white p-4">
                               <div className="flex items-center justify-between mb-3">
                                     <h2 className="text-[25px] font-semibold">{user.line_name}</h2>
-                                    <button className="text-white/80 hover:text-white" onClick={()=> setSelectedUser(null)}>
+                                    <button className="text-white/80 hover:text-white" onClick={()=> {
+                                          setOpenModal(false)
+                                          setModalMenu("")
+                                    }}>
                                           <i className="fas fa-times text-lg"></i>
                                     </button>
                               </div>
@@ -38,19 +39,7 @@ function UserDetailModal({ user, onClose }) {
                         </div>
 
                         {/* コンテンツ */}
-                        <div className="p-4">
-                              {/* 基本情報
-                              <div className="text-sm text-gray-600 mb-4">
-                                    <div className="flex items-center gap-2 mb-1">
-                                          <i className="fab fa-line text-gray-400"></i>
-                                          <span>{userData.lineId}</span>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                          <i className="fas fa-envelope text-gray-400"></i>
-                                          <span>{userData.email}</span>
-                                    </div>
-                              </div> */}
-
+                        <div className="p-4 max-h-[600px] overflow-auto">
                               {/* タグ */}
                               <div className="mb-4">
                                     <p className="text-sm font-medium mb-2 text-left">タグ</p>
@@ -80,7 +69,7 @@ function UserDetailModal({ user, onClose }) {
                               {/* ボタン */}
                               <button className="w-full py-2 bg-primary text-white rounded hover:bg-primary-600 transition-colors"
                                     onClick={()=>{
-                                          setAction("edit")
+                                          setModalMenu("userEdit")
                                     }}
                               >
                                     編集

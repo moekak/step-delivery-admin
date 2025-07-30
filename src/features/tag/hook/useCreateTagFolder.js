@@ -1,18 +1,17 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useState } from "react";
 
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
 export function useCreateTagFolder(){
-      const [errorMsg, setErrorMsg] = useState("")
-      const [successMessage, setSuccessrMsg] = useState("")
-      const token = localStorage.getItem('token');
       const [isFetchingData, setIsFetchingData] = useState(true)
+      const {setErrors, setSuccessMessage, errorProcess} = useCommonContext()
       const { setTagFolder } = useTagCommonContext()
       const {fetch} = apiClient()
+  
 
       // 新規タグフォルダを作成する
       const submitTagFolder = async(data) =>{
@@ -31,22 +30,17 @@ export function useCreateTagFolder(){
             mutationFn: submitTagFolder,
 
             onError: (error)=>{
-                  const errorMsg = error.response.data.message
-                  setErrorMsg(errorMsg)
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
-                  setSuccessrMsg(data.message)
-                  const newTagFolder = data.data
-                  setTagFolder(prev => [
-                        ...prev,
-                        {
-                              id: newTagFolder.id,
-                              tag_folder: newTagFolder.tag_folder,
-                        }
-                        ]);
-                  setErrorMsg("")
+                  console.log(data);
+                  const newTagFolders = data.data
+                  
+                  setSuccessMessage(data.message)
+                  setTagFolder(newTagFolders)
+                  setErrors([])
                   setTimeout(()=>{
-                        setSuccessrMsg("")
+                        setSuccessMessage("")
                   }, 3000)
             }
       })
@@ -56,21 +50,15 @@ export function useCreateTagFolder(){
             mutationFn: fetchTagFoldersByAccount,
 
             onError: (error)=>{
-                  const errorMsg = error.response.data.message
-                  setErrorMsg(errorMsg)
-                  
+                  console.log(error);  
             },
             onSuccess: (data)=>{
 
                   const folders = data.data
                   setTagFolder(folders)
-
                   setIsFetchingData(false)
-                  setSuccessrMsg(data.message)
-                  setErrorMsg("")
-                  setTimeout(()=>{
-                        setSuccessrMsg("")
-                  }, 3000)
+                  setErrors([])
+
             }
       })
 
@@ -81,8 +69,6 @@ export function useCreateTagFolder(){
             createTagFolder,
             isCreating,
             isFetching,
-            errorMsg,
             fetchTagFolder,
-            successMessage,
       }
 }

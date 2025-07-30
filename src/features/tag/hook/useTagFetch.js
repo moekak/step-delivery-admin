@@ -3,12 +3,14 @@ import { useParams } from "react-router-dom";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
 export function useTagFetch(type = null){
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
       const {setTags, setOriginalTags} = useTagCommonContext()
+      const {setIsFetchError} = useCommonContext()
       const URL = type === "byFolder" ? API_ENDPOINTS.GET_TAGS_BY_FOLDER : API_ENDPOINTS.GET_TAGS
 
       
@@ -23,11 +25,13 @@ export function useTagFetch(type = null){
 
             onError: (error)=>{
                   console.log(error);
+                  setIsFetchError(true)
             },
             onSuccess: (data)=>{
                   console.log(data);
                   
                   const tags = data.data
+                  setIsFetchError(false)
                   setOriginalTags(tags)
                   setTags(tags)   
             }

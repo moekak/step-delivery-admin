@@ -5,47 +5,42 @@ import { useState } from "react"
 import axios from "axios"
 import { API_ENDPOINTS } from "../../../config/config"
 import { apiClient } from "../../../services/ApiClient"
+import { useCommonContext } from "../../../context/CommonContext"
+import { useUserSearchContext } from "../context/UserSearchContext"
 
 export function useUserEditFetch(){
       const {fetch} = apiClient()
-      const {setUsers, selectedUser, setIsSuccess, setSuccessMessage, setOpenMenu, setSelectedUser} = useUserContext()
-      const [errors, setErrors] = useState([])
-      const newErrors = []
+      const {setUsers, selectedUser,  setSelectedUser, setOriginalUsers} = useUserContext()
+      const {errorProcess, setSuccessMessage, setOpenModal} = useCommonContext()
+      const {clearAllFilters} = useUserSearchContext()
 
-
-      // タグデータを取得する
-      const fetchSpecificTag = async(data) =>{
+      // ユーザーデータを更新する
+      const submitUser = async(data) =>{
             const response = await fetch(`${API_ENDPOINTS.UPDATE_USER}/${selectedUser.id}`, data)
             return response.data
       }
 
       const {isPending, mutate} = useMutation({
-            mutationFn: fetchSpecificTag,
+            mutationFn: submitUser,
 
             onError: (error)=>{
-                  console.log(error);
-                  const errorMessages= error["response"]["data"]["error"]["details"]
-                  for(const errorMessage in errorMessages){
-                        newErrors.push(errorMessages[errorMessage][0])
-                  }
-                  setErrors(newErrors)
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
-                  setIsSuccess(true)
+                  clearAllFilters()
+                  setUsers(data.data)
+                  setOriginalUsers(data.data)
                   setSuccessMessage(data.message)
-                  setOpenMenu(false)
+                  setOpenModal(false)
                   setSelectedUser(null)
                   setTimeout(() => {
-                        setIsSuccess(false)
                         setSuccessMessage("")
                   }, 3000);
-                  setUsers(data.data)
             }
       })
 
       return {
             isPending,
             mutate,
-            errors
       }
 }

@@ -4,12 +4,12 @@ import { useTagCommonContext } from "../context/TagCommonContext";
 import { useParams } from "react-router-dom";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
 
-export function useDeleteTag(setShowTagDeleteModal){
-      const token = localStorage.getItem('token');
-      const {setErrors, setDeleteTag, selectedTagId, setSuccessMsg, tags, setTags, setIsTagDeleteSuccess, setTotalTagsCount, totalTagsCount} = useTagCommonContext()
-      const newErrors = [] 
+export function useDeleteTag(){
+      const {setErrors, setSuccessMessage, setOpenModal, errorProcess} = useCommonContext()
+      const {setDeleteTag, selectedTagId,  tags, setTags, setIsTagDeleteSuccess,setOriginalTags } = useTagCommonContext()
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
@@ -23,43 +23,22 @@ export function useDeleteTag(setShowTagDeleteModal){
             mutationFn: destroyTag,
 
             onError: (error)=>{
-                  console.log(error);
-                  const errorMessages= error["response"]["data"]["errors"]
-                  for(const errorMessage in errorMessages){
-                        newErrors.push(errorMessages[errorMessage][0])
-                  }
-                  
-                  setErrors(newErrors)
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
-                  setIsTagDeleteSuccess(true)
-                  const formattedTags = Object.entries(tags).reduce((accumulator, current)=>{
-                        accumulator.push(...current[1])
-                        return accumulator
-                  }, [])
 
-                  const targetTag = formattedTags.find((tag)=> tag.id == data.data)
-                  setTags(prev => {
-                        const updated = { ...prev };
-                        const targetFolder = targetTag["tag_folder_name"]
-                        updated[targetFolder] = updated[targetFolder].filter(tag=> tag.id !== targetTag["id"]);
-
-                        if(updated[targetFolder].length === 0){
-                              delete updated[targetFolder] 
-                        }
-                        
-
-                        return updated;
-                  });
+                  console.log(data.data);
+                  const newTags = data.data
+                  setTags(newTags)
+                  setOriginalTags(newTags)
                   
-
-                  setSuccessMsg(data.message)
-                  setDeleteTag(data.data)
-                  setShowTagDeleteModal(false)
+                  setIsTagDeleteSuccess(true)
+                  setSuccessMessage(data.message)
+                  setOpenModal(false)
 
                   setTimeout(() => {
                         setIsTagDeleteSuccess(false)
-                        setSuccessMsg("")
+                        setSuccessMessage("")
                   }, 3000);
             }
       })

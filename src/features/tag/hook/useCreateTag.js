@@ -3,12 +3,12 @@ import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
 export function useCreateTag(){
-      const token = localStorage.getItem('token');
-      const {setCreateSuccessMsg, setErrors, setTotalTagsCount,totalTagsCount} = useTagCommonContext()
-      const {setSendingTagData, setTags, tags} = useTagCommonContext()
-      const newErrors = []
+      const {setErrors, setSuccessMessage, errorProcess} = useCommonContext()
+      const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess} = useTagCommonContext()
+      const {setSendingTagData, setTags} = useTagCommonContext()
       const {fetch} = apiClient()
 
       // 新規タグを作成する
@@ -22,43 +22,20 @@ export function useCreateTag(){
             mutationFn: submitTag,
 
             onError: (error)=>{
-                  console.log(error);
-                  const errorMessages= error["response"]["data"]["error"]["details"]
-
-                  for(const errorMessage in errorMessages){
-                        newErrors.push(errorMessages[errorMessage][0])
-                  }
-                  setErrors(newErrors)
-
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
+                  const newTags = data.data
+                  setTags(newTags)
+                  setOriginalTags(newTags)
+                  setIsTagCreateSuccess(true)
                   
-                  const newTag = data.data
-                  const folderName = newTag["tag_folder_name"]; 
-
-                  setTags(prev => {
-                        const updated = { ...prev };
-
-                        if (Array.isArray(updated[folderName])) {
-                              // 既にフォルダがある場合は重複チェックして追加
-                                    const exists = updated[folderName].some(t => t.id === newTag.id);
-                              if (!exists) {
-                                    updated[folderName] = [...updated[folderName], newTag];
-                              }
-                        } else {
-                              // フォルダがなければ新規作成
-                              updated[folderName] = [newTag];
-                        }
-
-                        return updated;
-                  });
-                  
-
-                  setCreateSuccessMsg(data.message)
+                  setSuccessMessage(data.message)
                   setSendingTagData([])
                   setTotalTagsCount(totalTagsCount + 1)
                   setTimeout(() => {
-                        setCreateSuccessMsg("")
+                        setSuccessMessage("")
+                        setIsTagCreateSuccess(false)
                   }, 3000);
                   setErrors([])  
             }

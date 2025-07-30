@@ -7,17 +7,19 @@ import UserEditModal from "./modal/UserEditModal"
 import { useUserFetch } from '../hook/useUserFetch'
 import { Alert, Autocomplete, Skeleton, Snackbar, TextField } from '@mui/material'
 import SearchFilterUI from './SearchFilterUI'
+import { useCommonContext } from '../../../context/CommonContext'
+import { useUserSearchContext } from '../context/UserSearchContext'
+import ErrorDialog from '../../../components/ui/ErrorDialog'
 
 // メインコンポーネント
 function UserManagement() {
-      const {users, searchQuery, activeTab,selectedTags,sortBy, showFilters,selectedUser,setActiveTab, action, isSuccess, successMessage } = useUserContext()
+      const {successMessage, openModal, modalMenu, isFetchError} = useCommonContext()
+      const {users,selectedUser} = useUserContext()
+      const {clearAllFilters} = useUserSearchContext()
       const {isPending, mutate} = useUserFetch()
-      const options = [
-            { label: 'The Godfather', id: 1 },
-            { label: 'Pulp Fiction', id: 2 },
-      ];
 
       useEffect(()=>{
+            clearAllFilters()
             mutate()
       }, [])
 
@@ -28,7 +30,10 @@ function UserManagement() {
                   
                   {/* メインコンテンツ */}
                   <div className="flex-1 flex flex-col overflow-hidden">
-                        {(isSuccess) && (
+                        {isFetchError && !isPending && (
+                                    <ErrorDialog  mutate={mutate}/>
+                              )}
+                        {successMessage !== "" && (
                               <Snackbar open={open} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
                                     <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
                                           {successMessage}
@@ -42,37 +47,33 @@ function UserManagement() {
                                           <div>
                                                 <h1 className="text-2xl font-semibold text-gray-900 text-left">ユーザー管理</h1>
                                           </div>
+                                           {/* 右側のアクションボタン */}
+                                          <div className="flex items-center gap-3">
+                                                {isPending ? (
+                                                      // ローディング中のスケルトン
+                                                      <>
+                                                            <div className="w-24 h-9 bg-gray-200 rounded-lg animate-pulse"></div>
+                                                      </>
+                                                ) : (
+                                                      <>
+                                                            {/* 更新ボタン */}
+                                                            <button
+                                                                  onClick={() => {
+                                                                        mutate()
+                                                                        clearAllFilters()
+                                                                  }}
+                                                                  className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                                                                  title="データを更新"
+                                                            >
+                                                                  <i className="fas fa-sync-alt text-sm"></i>
+                                                                  <span className="hidden sm:inline">更新</span>
+                                                            </button>
+                                                      </>
+                                                )}
+                                          </div>
                                     </div>
                               </div>
 
-                              {/* タブ */}
-                              <div className="px-6 pt-3">
-                                    <div className="flex space-x-8 border-b border-gray-200">
-                                          {isPending ? (
-                                                // タブのスケルトン
-                                                <div className="flex space-x-8">
-                                                      {[...Array(4)].map((_, index) => (
-                                                            <Skeleton key={index} variant="text" width={80} height={32} />
-                                                      ))}
-                                                </div>
-                                          ) : (
-                                                <>
-                                                      <button onClick={() => setActiveTab('all')} className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === 'all' ? 'border-primary text-primary'  : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
-                                                            全ユーザー 
-                                                      </button>
-                                                      <button onClick={() => setActiveTab('active')} className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${activeTab === 'active' ? 'border-primary text-primary'  : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
-                                                            アクティブ 
-                                                      </button>
-                                                      <button onClick={() => setActiveTab('blocked')} className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${ activeTab === 'blocked'  ? 'border-primary text-primary'  : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
-                                                            ブロック
-                                                      </button>
-                                                      <button onClick={() => setActiveTab('vip')} className={`pb-2 px-1 border-b-2 font-medium text-sm transition-colors ${ activeTab === 'vip'  ? 'border-primary text-primary'  : 'border-transparent text-gray-500 hover:text-gray-700'}`}>
-                                                            VIP
-                                                      </button>
-                                                </>
-                                          )}
-                                    </div>
-                              </div>
                         </div>
 
                         {/* スクロール可能なコンテンツエリア */}
@@ -87,58 +88,66 @@ function UserManagement() {
                                                 <table className="min-w-full">
                                                       <thead className="bg-gray-50">
                                                             <tr>
-                                                                  <th className="w-10 px-6 py-3">
-                                                                        {isPending ? (
-                                                                              <Skeleton variant="rectangular" width={16} height={16} />
-                                                                        ) : (
-                                                                              <input type="checkbox" className="rounded" />
-                                                                        )}
-                                                                  </th>
                                                                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ユーザー</th>
                                                                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">広告コード</th>
                                                                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
                                                                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">アクセス</th>
                                                                   <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">最終アクセス</th>
+                                                                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">登録日</th>
                                                                   <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">アクション</th>
                                                             </tr>
                                                       </thead>
                                                       <tbody className="bg-white divide-y divide-gray-200">
                                                             {isPending ? (
-                                                                  // スケルトンユーザー行
+                                                                  // スケルトンユーザー行 - 実際のレイアウトに合わせて修正
                                                                   [...Array(10)].map((_, index) => (
                                                                         <tr key={index} className="hover:bg-gray-50">
-                                                                              <td className="px-6 py-4">
-                                                                                    <Skeleton variant="rectangular" width={16} height={16} />
-                                                                              </td>
-                                                                              <td className="px-6 py-4">
+                                                                              {/* ユーザー情報 */}
+                                                                              <td className="px-6 py-4 max-w-[200px]">
                                                                                     <div className="flex items-center">
-                                                                                          <Skeleton variant="circular" width={40} height={40} className="mr-3" />
+                                                                                          <Skeleton variant="circular" width={32} height={32} className="mr-3" />
                                                                                           <div>
-                                                                                                <Skeleton variant="text" width={120} height={16} className="mb-1" />
-                                                                                                <Skeleton variant="text" width={100} height={14} />
+                                                                                                <Skeleton variant="text" width={100} height={16} />
                                                                                           </div>
                                                                                     </div>
                                                                               </td>
-                                                                              <td className="px-6 py-4">
-                                                                                    <Skeleton variant="text" width={80} height={16} />
-                                                                              </td>
-                                                                              <td className="px-6 py-4">
-                                                                                    <div className="flex gap-1">
-                                                                                          <Skeleton variant="rectangular" width={60} height={20} style={{ borderRadius: '10px' }} />
-                                                                                          <Skeleton variant="rectangular" width={45} height={20} style={{ borderRadius: '10px' }} />
-                                                                                    </div>
-                                                                              </td>
+                                                                              
+                                                                              {/* 広告コード */}
                                                                               <td className="px-6 py-4">
                                                                                     <Skeleton variant="text" width={60} height={16} />
                                                                               </td>
-                                                                              <td className="px-6 py-4">
-                                                                                    <Skeleton variant="text" width={80} height={16} />
+                                                                              
+                                                                              {/* タグ */}
+                                                                              <td className="px-6 py-4 max-w-[500px]">
+                                                                                    <div className="flex gap-1 flex-wrap max-w-[300px]">
+                                                                                          <Skeleton variant="rectangular" width={70} height={24} style={{ borderRadius: '12px' }} />
+                                                                                          <Skeleton variant="rectangular" width={85} height={24} style={{ borderRadius: '12px' }} />
+                                                                                          {/* ランダムで3つ目のタグまたは"+〇件"を表示 */}
+                                                                                          {Math.random() > 0.5 && (
+                                                                                                <Skeleton variant="rectangular" width={45} height={24} style={{ borderRadius: '12px' }} />
+                                                                                          )}
+                                                                                    </div>
                                                                               </td>
-                                                                              <td className="px-6 py-4 text-center">
-                                                                                    <div className="flex justify-center gap-2">
-                                                                                          <Skeleton variant="rectangular" width={24} height={24} />
-                                                                                          <Skeleton variant="rectangular" width={24} height={24} />
-                                                                                          <Skeleton variant="rectangular" width={24} height={24} />
+                                                                              
+                                                                              {/* アクセス回数 */}
+                                                                              <td className="px-6 py-4">
+                                                                                    <Skeleton variant="text" width={40} height={16} />
+                                                                              </td>
+                                                                              
+                                                                              {/* 最終アクセス */}
+                                                                              <td className="px-6 py-4">
+                                                                                    <Skeleton variant="text" width={90} height={16} />
+                                                                              </td>
+                                                                              
+                                                                              {/* 登録日 */}
+                                                                              <td className="px-6 py-4">
+                                                                                    <Skeleton variant="text" width={90} height={16} />
+                                                                              </td>
+                                                                              
+                                                                              {/* アクション */}
+                                                                              <td className="px-6 py-4">
+                                                                                    <div className="flex justify-center">
+                                                                                          <Skeleton variant="circular" width={36} height={36} />
                                                                                     </div>
                                                                               </td>
                                                                         </tr>
@@ -146,7 +155,7 @@ function UserManagement() {
                                                             ) : (
                                                                   // 実際のユーザーデータ
                                                                   users.map(user => (
-                                                                        <UserRow key={user.id} user={user} onSelect={() => setSelectedUser(user)} />
+                                                                        <UserRow key={user.id} user={user}/>
                                                                   ))
                                                             )}
                                                       </tbody>
@@ -158,10 +167,10 @@ function UserManagement() {
                   </div>
 
                   {/* ユーザー詳細モーダル */}
-                  {selectedUser && action === "detail" && (
-                        <UserDetailModal user={selectedUser} onClose={() => setSelectedUser(null)} />
+                  {openModal && modalMenu === "userDetail" && (
+                        <UserDetailModal user={selectedUser} />
                   )}
-                  {selectedUser && action === "edit" && (
+                  {openModal && modalMenu === "userEdit" && (
                         <UserEditModal />
                   )}
             </div>

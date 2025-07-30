@@ -3,16 +3,17 @@ import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
+import { useCommonContext } from "../../../context/CommonContext";
 
-export function useEditTag(setShowTagEditModal){
+export function useEditTag(){
       const {fetch} = apiClient()
-      const {sendingTagData, setSendingTagData, setErrors, setSuccessMsg, selectedTagId, setTags, tags, setIsTagEditSuccess } = useTagCommonContext()
-      const newErrors = [] 
+      const {setErrors, setSuccessMessage, setOpenModal, errorProcess } = useCommonContext()
+      const {setSendingTagData, selectedTagId, setTags, setIsTagEditSuccess,setOriginalTags } = useTagCommonContext()
 
-      // 新規タグを作成する
-      const submitTag= async() =>{
+      // タグを編集する
+      const submitTag= async(data) =>{
             setErrors([])
-            const response = await fetch(`${API_ENDPOINTS.UPDATE_TAG}/${selectedTagId}`, sendingTagData)
+            const response = await fetch(`${API_ENDPOINTS.UPDATE_TAG}/${selectedTagId}`, data)
             return response.data
       }
 
@@ -20,41 +21,23 @@ export function useEditTag(setShowTagEditModal){
             mutationFn: submitTag,
 
             onError: (error)=>{
-                  console.log(error);
-                  const errorMessages= error["response"]["data"]["error"]["details"]
-
-                  for(const errorMessage in errorMessages){
-                        newErrors.push(errorMessages[errorMessage][0])
-                  }
-                  setErrors(newErrors)
+                  errorProcess(error)
 
             },
             onSuccess: (data)=>{
-                  setShowTagEditModal(false)
+
+                  console.log(data);
+                  const newTags = data.data
+                  
+                  setOpenModal(false)
                   setIsTagEditSuccess(true)
-                  const updatedTag = data.data
+                  setTags(newTags)
+                  setOriginalTags(newTags)
 
-                  const formattedTags = Object.entries(tags).reduce((accumulator, current)=>{
-                        accumulator.push(...current[1])
-                        return accumulator
-                  }, [])
-
-                  const targetTag = formattedTags.find((tag)=> tag.id == updatedTag.id)
-
-                  setTags(prev => {
-                        const updated = { ...prev };
-                        const previousTagFolder = sendingTagData.tag_folder_name
-                        const newTagFolder = updatedTag["tag_folder_name"]
-                        updated[previousTagFolder] = updated[previousTagFolder].filter(tag=> tag.id !== targetTag["id"]);
-                        updated[newTagFolder] = [...updated[newTagFolder], updatedTag];
-
-                        return updated;
-                  });
-
-                  setSuccessMsg(data.message)
+                  setSuccessMessage(data.message)
                   setSendingTagData([])
                   setTimeout(() => {
-                        setSuccessMsg("")
+                        setSuccessMessage("")
                         setIsTagEditSuccess(false)
                   }, 3000);
                   setErrors([])  

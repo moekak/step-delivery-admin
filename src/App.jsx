@@ -16,6 +16,7 @@ import StepDeliveryDetail from './features/stepMessage/StepDeliveryDetail'
 import PrivateRoute from './components/common/PrivateRoute'
 import { TagCommonProvider } from './features/tag/context/TagCommonContext'
 import { UserSearchProvider } from './features/user/context/UserSearchContext'
+import { CommonProvider } from './context/CommonContext'
 
 
 const queryClient = new QueryClient();
@@ -25,6 +26,7 @@ function App() {
 
       return (
             <QueryClientProvider client={queryClient}>
+                  <CommonProvider>
                   <InflowActionProvider>
                   <UserProvider>
                   <TagCommonProvider>
@@ -57,6 +59,8 @@ function App() {
                   </TagCommonProvider>
                   </UserProvider>
                   </InflowActionProvider>
+                  </CommonProvider>
+                  
             </QueryClientProvider>
 
       )

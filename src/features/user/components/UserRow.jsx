@@ -1,10 +1,12 @@
 import { useRef, useState } from "react";
 import { useUserContext } from "../context/UserContext"
+import { useCommonContext } from "../../../context/CommonContext";
 
 
 // ユーザー行コンポーネント
 function UserRow({ user }) {
-      const {setOpenMenu, openMenu, menuId, setMenuId, setAction, setSelectedUser} = useUserContext()
+      const {setOpenMenu, openMenu, menuId, setMenuId,setSelectedUser} = useUserContext()
+      const {setOpenModal, setModalMenu} = useCommonContext()
       const timeoutRef = useRef(null);
       const handleMouseEnter = () => {
             clearTimeout(timeoutRef.current); // 早めに戻ってきたらキャンセル
@@ -22,10 +24,7 @@ function UserRow({ user }) {
 
       return (
             <tr className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                        <input type="checkbox" className="rounded" />
-                  </td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 max-w-[200px]">
                         <div className="flex items-center">
                               <img src={user.user_picture} alt={user.name} className="w-8 h-8 rounded-full mr-3"/>
                               <div className="text-sm">
@@ -36,15 +35,25 @@ function UserRow({ user }) {
                   <td className="px-6 py-4">
                         <span className="text-sm text-gray-900 font-medium">{user.chat_user_details?.ad_code ?? "未定"}</span>
                   </td>
-                  <td className="px-6 py-4">
-                        <div className="flex flex-wrap gap-1">
-                              {user.tag_users.map((tag, idx) => (
-                                    
+                  <td className="px-6 py-4 max-w-[500px]">
+                        <div className="flex gap-1  flex-wrap max-w-[300px]">
+                              {user.tag_users.slice(0, 2).map((tag, idx) => (
                                     <span key={idx} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
-                                          <div className="w-2 h-2 rounded-full mr-1.5"  style={{ backgroundColor: tag.tag.tag_color }}/>
-                                          {tag["tag"]["tag_name"]}
+                                          <div className="w-2 h-2 rounded-full mr-1.5" style={{ backgroundColor: tag.tag.tag_color }} />
+                                          {tag.tag.tag_name}
                                     </span>
                               ))}
+
+                              {user.tag_users.length > 3 && (
+                                    <span className="inline-flex items-center px-2 py-1 text-xs bg-blue-50 text-blue-700 rounded-full font-medium cursor-pointer" onClick={()=>{
+                                          setModalMenu("userDetail")
+                                          setOpenModal(true)
+                                          setSelectedUser(user)
+                                          
+                                    }}>
+                                          +{user.tag_users.length - 2}件
+                                    </span>
+                              )}
                         </div>
                   </td>
                   <td className="px-6 py-4">
@@ -54,6 +63,9 @@ function UserRow({ user }) {
                   </td>
                   <td className="px-6 py-4">
                         <p className="text-sm text-gray-900 font-medium">{user.chat_user_details?.last_accessed_at_formatted}</p>
+                  </td>
+                  <td className="px-6 py-4">
+                        <p className="text-sm text-gray-900 font-medium">{user.created_at_formatted}</p>
                   </td>
                   <td className="px-6 py-4">
                         <div
@@ -78,7 +90,8 @@ function UserRow({ user }) {
                                                 <button
                                                       className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
                                                       onClick={() => {
-                                                            setAction("edit");
+                                                            setOpenModal(true)
+                                                            setModalMenu("userEdit")
                                                             setSelectedUser(user);
                                                       }}
                                                 >
@@ -88,7 +101,8 @@ function UserRow({ user }) {
                                                 <button
                                                       className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
                                                       onClick={() => {
-                                                            setAction("detail");
+                                                            setOpenModal(true)
+                                                            setModalMenu("userDetail")
                                                             setSelectedUser(user);
                                                       }}
                                                 >

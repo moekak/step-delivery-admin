@@ -5,11 +5,13 @@ import { Skeleton } from "@mui/material"
 
 import { useDeleteTag } from "../../hook/useDeleteTag"
 import { useSpecificTagFetch } from "../../hook/useSpecificTagFetch"
+import { useCommonContext } from "../../../../context/CommonContext"
 
 function TagDeleteModal() {
       const {mutate, isPending} = useSpecificTagFetch("delete")
-      const { errors, deleteTag, setShowTagDeleteModal } = useTagCommonContext()
-      const {mutateDestory, isDeleting } = useDeleteTag(setShowTagDeleteModal)
+      const {errors,  resetState} = useCommonContext()
+      const { deleteTag } = useTagCommonContext()
+      const {mutateDestory, isDeleting } = useDeleteTag()
       const [confirmText, setConfirmText] = useState('')
       const [isConfirmed, setIsConfirmed] = useState(true)
 
@@ -89,9 +91,6 @@ function TagDeleteModal() {
                                                             style={{ backgroundColor: deleteTag.tag_color }}
                                                       />
                                                       <span className="text-sm font-medium text-gray-900">{deleteTag.tag_name}</span>
-                                                      {deleteTag.description && (
-                                                            <span className="text-xs text-gray-500">- {deleteTag.description}</span>
-                                                      )}
                                                 </div>
                                           </>
                                     )}
@@ -148,7 +147,7 @@ function TagDeleteModal() {
                                           </button>
                                           <button 
                                                 className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" 
-                                                onClick={() => setShowTagDeleteModal(false)}
+                                                onClick={() => resetState()}
                                                 disabled={isDeleting}
                                           >
                                                 キャンセル

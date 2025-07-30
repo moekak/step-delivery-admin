@@ -3,6 +3,7 @@ import { useUserContext } from '../../context/UserContext'
 import ChooseTagModal from "./../../../tag/components/modal/ChooseTagModal"
 import { useUserEditFetch } from '../../hook/useUserEditFetch'
 import { useParams } from 'react-router-dom'
+import { useCommonContext } from '../../../../context/CommonContext'
 
 
 
@@ -10,11 +11,12 @@ import { useParams } from 'react-router-dom'
 function UserEditModal() {
       const id = useParams()
       const [showTagModal, setShowTagModal] = useState(false)
-      const {mutate, isPending, errors} = useUserEditFetch()
+      const {errors, setOpenModal, setModalMenu} = useCommonContext()
+      const {mutate, isPending} = useUserEditFetch()
       const {selectedUser, setSelectedUser} = useUserContext()
       const [editedUser, setEditedUser] = useState({
             "account_id" : id,
-            "id" : selectedUser.id ?? "",
+            "id" : selectedUser?.id ?? "",
             "line_name" : selectedUser.line_name ?? "",
             "notes" : selectedUser.chat_user_details?.notes ?? "",
             "tags": selectedUser.tag_users.map(tag => ({
@@ -29,9 +31,6 @@ function UserEditModal() {
             mutate(editedUser)
       }
 
-      console.log(selectedUser);
-      
-      
       return (
             <>
                   <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -39,14 +38,17 @@ function UserEditModal() {
                               {/* ヘッダー */}
                               <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                                     <h2 className="text-lg font-semibold">ユーザー情報を編集</h2>
-                                    <button className="text-gray-400 hover:text-gray-600" disabled={isPending} onClick={()=> setSelectedUser(null)}>
+                                    <button className="text-gray-400 hover:text-gray-600" disabled={isPending} onClick={()=> {
+                                          setOpenModal(false)
+                                          setModalMenu("")
+                                    }}>
                                           <i className="fas fa-times text-lg"></i>
                                     </button>
                               </div>
 
                               {/* コンテンツ */}
                               <div className="p-6 overflow-y-auto" style={{ maxHeight: 'calc(90vh - 140px)' }}>
-                                    {errors.length > 0 && (
+                                    {errors?.length > 0 && (
                                           <div className="mt-2 rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-800 shadow-sm">
                                                 <ul className="list-disc pl-5 space-y-1">
                                                       {errors.map((error, index) => (
@@ -56,7 +58,6 @@ function UserEditModal() {
                                                       ))}
                                                 </ul>
                                           </div>
-
                                     )}
                                     {/* 基本情報 */}
                                     <div className="mb-6 mt-6">
@@ -129,7 +130,10 @@ function UserEditModal() {
                                           </div>
                                     </button>
                                     <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isPending} 
-                                          onClick={()=> setSelectedUser(null)}>
+                                          onClick={()=> {
+                                                setOpenModal(false)
+                                                setModalMenu("")
+                                          }}>
                                           キャンセル
                                     </button>
                               </div>

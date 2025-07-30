@@ -5,7 +5,7 @@ import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
 
 function TagFolderCreate({isPending}) {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
-      const {errorMsg, createTagFolder, successMessage,  isCreating} = useCreateTagFolder()
+      const { createTagFolder, isCreating} = useCreateTagFolder()
       const [newTagFolder, setNewTagFolder] = useState("")
       const {id} = useParams()
 
@@ -55,16 +55,14 @@ function TagFolderCreate({isPending}) {
                               <button
                                     type="button"
                                     className="px-3 py-2 text-sm text-gray-600 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+                                    onClick={()=>{
+                                          setNewTagFolder("")
+                                          setIsCreatingFolder(false)
+                                    }}
                               >
                                     キャンセル
                               </button>
                         </div>
-                  )}
-                  {errorMsg && (
-                        <p className="mt-2 text-sm text-red-600 text-left">{errorMsg}</p>
-                  )}
-                  {successMessage && (
-                        <p className="mt-2 text-sm text-green-600 text-left">{successMessage}</p>
                   )}
             </>
       )     
