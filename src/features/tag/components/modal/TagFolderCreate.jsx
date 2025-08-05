@@ -39,7 +39,6 @@ function TagFolderCreate({isPending}) {
                                     disabled={isPending}
                                     maxLength={50}
                                     minLength={1}
-
                               />
                               <button
                                     type="button"

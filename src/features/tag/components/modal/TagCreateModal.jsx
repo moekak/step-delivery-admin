@@ -1,5 +1,4 @@
-import { useEffect, useState} from 'react'
-
+import { useEffect} from 'react'
 import TagFolderCreate from './TagFolderCreate'
 import { useParams } from 'react-router-dom'
 import { Skeleton } from '@mui/material'
@@ -188,7 +187,6 @@ function TagCreateModal() {
                                                                         </option>
                                                                   ))}
                                                       </select>
-                                                      
                                                       <TagFolderCreate isPending={isPending}/>
                                                 </div>
                                           </>

@@ -8,16 +8,14 @@ function Menu() {
       const location = useLocation();
       const navigate = useNavigate();
       const {id} = useParams()
-      const [selectedMenu, setSelectedMenu] = useState("")
-      const {setTags} = useTagCommonContext()
-      const {users} = useUserContext()
+      const {setTags, setOriginalTags} = useTagCommonContext()
 
       const menuItems = [
             {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
-            {icon: 'fa-users', label: '友だち管理',  link: '/user' },
+            {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
             {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
             {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage'  },
-            {icon: 'fa-tags', label: 'タグ管理', link: '/tag'  },
+            {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
       ];
 
       return (
@@ -48,9 +46,9 @@ function Menu() {
                               <a
                                     key={index}
                                     onClick={()=>{
-                                          navigate(`${item.link}/${id}`);
-                                          setSelectedMenu(item.name)
+                                          navigate(`${item.link}`);
                                           setTags([])
+                                          setOriginalTags([])
                                     }}
 
                                     className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 ${

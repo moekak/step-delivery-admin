@@ -1,21 +1,25 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTagFetch } from '../../hook/useTagFetch'
 import { useTagCommonContext } from '../../context/TagCommonContext'
 import { Skeleton } from '@mui/material'
+import { useNavigate, useParams } from 'react-router-dom'
+import { useCommonContext } from '../../../../context/CommonContext'
 
 function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
       const {mutate, isPending} = useTagFetch()
       const {tags, originalTags, setTags} = useTagCommonContext()
       const [searchQuery, setSearchQuery] = useState("")
+      const {setOpenModal, setModalMenu} = useCommonContext()
+      const navigate = useNavigate();
+      const {id} = useParams()
 
 
       useEffect(()=>{
             mutate()
       }, [])
 
-      console.log(tags);
-      
 
+      // 検索機能
       useEffect(()=>{
             const results = originalTags.filter(t => t.tag_name.toLowerCase().includes(searchQuery.toLowerCase()))
             searchQuery.length == 0 ? setTags(originalTags) : setTags(results)
@@ -104,7 +108,8 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                                                                 tags: updatedTags
                                                                                           }
                                                                                     })
-                                                                              }}>×</button>
+                                                                              }}>×
+                                                                        </button>
                                                                   </span>
                                                             )
                                                       })}
@@ -135,6 +140,31 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                             tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase())
                                                       );
 
+                                                      
+                                                      if(tags.length == 0 && searchQuery == ""){
+                                                            return (
+                                                                  <div className="flex flex-col items-center justify-center py-8 text-gray-500">
+                                                                        <i className="fas fa-search text-3xl mb-3 text-gray-300"></i>
+                                                                        <p className="text-sm font-medium mb-1">タグがまだありません</p>
+                                                                        <p className="text-xs text-gray-400 text-center">
+                                                                              最初のタグを作成して、ユーザーを整理しましょう。
+                                                                        </p>
+                                                                        <button 
+                                                                              className="mt-3 text-xs text-blue-600 hover:text-blue-800　inline-flex items-center"
+                                                                              onClick={() => {
+                                                                                    navigate(`/tag/${id}`);
+                                                                                    setOpenModal(true)
+                                                                                    setModalMenu("tagCreate")
+                                                                              }}
+                                                                        >
+                                                                              <i class="fas fa-plus mr-2"></i>
+                                                                              新規タグ作成
+                                                                        </button>
+
+                                                                  </div>
+                                                            );
+                                                      }
+
                                                       // 検索結果が空の場合
                                                       if (filteredTags.length === 0) {
                                                             return (
@@ -155,7 +185,6 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                                   </div>
                                                             );
                                                       }
-
                                                       // 実際のタグリスト
                                                       return filteredTags.map(tag => (
                                                             <label key={tag.id} className="flex items-center p-2 hover:bg-gray-50 rounded cursor-pointer">

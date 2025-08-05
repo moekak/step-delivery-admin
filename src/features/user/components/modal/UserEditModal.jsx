@@ -13,7 +13,7 @@ function UserEditModal() {
       const [showTagModal, setShowTagModal] = useState(false)
       const {errors, setOpenModal, setModalMenu} = useCommonContext()
       const {mutate, isPending} = useUserEditFetch()
-      const {selectedUser, setSelectedUser} = useUserContext()
+      const {selectedUser} = useUserContext()
       const [editedUser, setEditedUser] = useState({
             "account_id" : id,
             "id" : selectedUser?.id ?? "",

@@ -10,8 +10,8 @@ export function useSpecificTagFetch(type){
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
-      const {selectedTagId, setSendingTagData, setDeleteTag, setTagLength, setDescriptionLength} = useTagCommonContext()
-      const {setIsFetchError, setOpenModal} = useCommonContext()
+      const {selectedTagId, setSendingTagData, setDeleteTag, setTagLength, setDescriptionLength, setIsSearching } = useTagCommonContext()
+      const {setIsFetchError, setOpenModal,directToLogin} = useCommonContext()
 
 
       // タグデータを取得する
@@ -24,16 +24,15 @@ export function useSpecificTagFetch(type){
             mutationFn: fetchSpecificTag,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   setOpenModal(false)
-                  console.log(error);
                   setIsFetchError(true)
                   
             },
             onSuccess: (data)=>{
                   const tag = data.data
 
-                  console.log(tag);
-
+                  setIsSearching(false)
                   if(type === "edit"){
                         setSendingTagData(tag)
                         setTagLength(tag.tag_name.length)
@@ -41,9 +40,7 @@ export function useSpecificTagFetch(type){
                   }else if(type === "delete"){
                         setDeleteTag(tag)
                   }
-
-                  setIsFetchError(false)
-                  
+                  setIsFetchError(false) 
             }
       })
 

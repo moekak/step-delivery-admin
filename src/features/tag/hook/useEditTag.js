@@ -4,12 +4,14 @@ import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useParams } from "react-router-dom";
 
 export function useEditTag(){
       const {fetch} = apiClient()
-      const {setErrors, setSuccessMessage, setOpenModal, errorProcess } = useCommonContext()
-      const {setSendingTagData, selectedTagId, setTags, setIsTagEditSuccess,setOriginalTags } = useTagCommonContext()
-
+      const {setErrors, setSuccessMessage, setOpenModal, errorProcess, directToLogin } = useCommonContext()
+      const {setSendingTagData, selectedTagId, setTags, setIsTagEditSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
+      const {id} = useParams()
+      
       // タグを編集する
       const submitTag= async(data) =>{
             setErrors([])
@@ -21,14 +23,12 @@ export function useEditTag(){
             mutationFn: submitTag,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
-
             },
             onSuccess: (data)=>{
-
-                  console.log(data);
                   const newTags = data.data
-                  
+                  setIsSearching(false)
                   setOpenModal(false)
                   setIsTagEditSuccess(true)
                   setTags(newTags)

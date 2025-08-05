@@ -8,8 +8,8 @@ import { useCommonContext } from "../../../context/CommonContext";
 
 
 export function useDeleteTag(){
-      const {setErrors, setSuccessMessage, setOpenModal, errorProcess} = useCommonContext()
-      const {setDeleteTag, selectedTagId,  tags, setTags, setIsTagDeleteSuccess,setOriginalTags } = useTagCommonContext()
+      const {setSuccessMessage, setOpenModal, errorProcess, directToLogin} = useCommonContext()
+      const {selectedTagId, setTags, setIsTagDeleteSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
@@ -23,15 +23,14 @@ export function useDeleteTag(){
             mutationFn: destroyTag,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
             },
             onSuccess: (data)=>{
-
-                  console.log(data.data);
+                  setIsSearching(false)
                   const newTags = data.data
                   setTags(newTags)
                   setOriginalTags(newTags)
-                  
                   setIsTagDeleteSuccess(true)
                   setSuccessMessage(data.message)
                   setOpenModal(false)
@@ -42,8 +41,6 @@ export function useDeleteTag(){
                   }, 3000);
             }
       })
-
-
 
       return {
             mutateDestory,

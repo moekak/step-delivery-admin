@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
 import TagCreateModal from './modal/TagCreateModal'
 import TagList from './TagList'
 import { useCreateTagFolder } from '../hook/useCreateTagFolder'
 import { useParams } from 'react-router-dom'
 import { useTagFetch } from '../hook/useTagFetch'
-import { Alert, AlertTitle, Skeleton, Snackbar} from '@mui/material'
+import { Alert, Skeleton, Snackbar} from '@mui/material'
 import { useTagCommonContext } from '../context/TagCommonContext'
 import TagEditModal from './modal/TagEditModal'
 import TagDeleteModal from './modal/TagDeleteModal'
@@ -17,19 +17,7 @@ import ErrorDialog from '../../../components/ui/ErrorDialog'
 function Tag() {
       const {isPending, mutate} = useTagFetch("byFolder")
       const {successMessage, openModal, isFetchError} = useCommonContext()
-      const {tags, isTagEditSuccess, isTagDeleteSuccess, isTagFolderDeleteSuccess,setTotalTagsCount, originalTags} = useTagCommonContext()
-
-
-      // タグデータ
-      // const [tags, setTags] = useState([
-      //       { id: 1, name: '新規顧客', color: '#059669', count: 234, createdAt: '2024-01-15', description: '初めて購入したお客様' },
-      //       { id: 2, name: 'VIP会員', color: '#dc2626', count: 56, createdAt: '2024-01-10', description: '年間10万円以上購入' },
-      //       { id: 3, name: '休眠顧客', color: '#6b7280', count: 123, createdAt: '2024-01-08', description: '3ヶ月以上購入なし' },
-      //       { id: 4, name: 'アクティブユーザー', color: '#2563eb', count: 456, createdAt: '2024-01-05', description: '週1回以上アクセス' },
-      //       { id: 5, name: 'キャンペーン参加者', color: '#7c3aed', count: 89, createdAt: '2024-01-03', description: '最新キャンペーンに参加' },
-      // ])
-      
-
+      const {tags, isTagEditSuccess, isTagDeleteSuccess, isTagFolderDeleteSuccess} = useTagCommonContext()
       const [activeTab] = useState('tags')
       const {fetchTagFolder } = useCreateTagFolder()
       const {setOpenModal, setModalMenu, modalMenu} = useCommonContext()
@@ -89,7 +77,7 @@ return (
                                           </Alert>
                                     </Snackbar>
                               )}
-                              <div className="max-w-7xl mx-auto px-6 py-6">
+                              <div className="px-6 py-6">
                                     {/* 検索バー */}
                                     <TagSearch isPending={isPending}/>
 
@@ -135,13 +123,11 @@ return (
                   {/* タグ作成モーダル */}
                   {(openModal && modalMenu === "tagCreate") && <TagCreateModal/>}
                   {/* タグ編集モーダル */}
-                  {(openModal && modalMenu === "tagEdit") &&  <TagEditModal/>}
+                  {(openModal && modalMenu === "tagEdit") && <TagEditModal/>}
                   {/* タグ削除モーダル */}
-                  {(openModal && modalMenu == "tagDelete") &&  <TagDeleteModal/>}
+                  {(openModal && modalMenu == "tagDelete") && <TagDeleteModal/>}
                   {/* タグフォルダ削除モーダル */}
-                  {(openModal && modalMenu == "tagFolderDelete")  &&  <TagFolderDelete/>}
-
-
+                  {(openModal && modalMenu == "tagFolderDelete") && <TagFolderDelete/>}
             </div>
       </>
 )

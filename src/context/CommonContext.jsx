@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export const CommonContext = createContext()
 
@@ -12,20 +13,23 @@ export const useCommonContext = () =>{
 
 export const CommonProvider =({children}) =>{
 
-      const [errors, setErrors] = useState() // 処理失敗時のエラー
+      const [errors, setErrors] = useState([]) // 処理失敗時のエラー
       const [isFetchError, setIsFetchError] = useState(false)
       const [successMessage, setSuccessMessage] = useState("") //処理成功の成功メッセージ
       const [openModal, setOpenModal] = useState(false) // モーダルの表示非表示切り替え
       const [modalMenu, setModalMenu] = useState("") //モーダルのメニュー
       const [shouldShowModal, setShouldShowModal] = useState(false) //処理成功時にモーダルを表示すべきか消すべきか
+      const navigate = useNavigate()
 
 
       // 処理失敗時の処理
       const errorProcess = (error) =>{
-            console.log(error);
-            
             const newErrors = [] 
             const errorMessages= error["response"]["data"]["error"]["details"]
+
+            if(errorMessages.length === 0 && error["response"]["data"]["error"]["message"] !== ""){
+                  newErrors.push(error["response"]["data"]["error"]["message"])
+            }
 
             for(const errorMessage in errorMessages){
                   newErrors.push(errorMessages[errorMessage][0])
@@ -44,6 +48,11 @@ export const CommonProvider =({children}) =>{
             setSuccessMessage("")
       }
       
+      // 認証失敗時にログイン画面に飛ばす
+      const directToLogin = (error, id) =>{
+            const errorCode = error.response.data.error.code
+            if(errorCode === "UNAUTHENTICATED") navigate(`/login/${id}`)  
+      }
 
       const value = {
             errors,
@@ -59,7 +68,8 @@ export const CommonProvider =({children}) =>{
             resetState,
             errorProcess,
             isFetchError,
-            setIsFetchError
+            setIsFetchError,
+            directToLogin
       }
       
             return (

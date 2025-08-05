@@ -1,19 +1,20 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect} from 'react'
 import Menu from '../../../components/ui/Menu'
 import UserRow from './UserRow'
 import UserDetailModal from './modal/UserDetailModal'
 import { useUserContext } from '../context/UserContext'
 import UserEditModal from "./modal/UserEditModal"
 import { useUserFetch } from '../hook/useUserFetch'
-import { Alert, Autocomplete, Skeleton, Snackbar, TextField } from '@mui/material'
+import { Alert, Skeleton, Snackbar} from '@mui/material'
 import SearchFilterUI from './SearchFilterUI'
 import { useCommonContext } from '../../../context/CommonContext'
 import { useUserSearchContext } from '../context/UserSearchContext'
 import ErrorDialog from '../../../components/ui/ErrorDialog'
+import UserIdSettingModal from './modal/UserIdSettingModal'
 
 // メインコンポーネント
 function UserManagement() {
-      const {successMessage, openModal, modalMenu, isFetchError} = useCommonContext()
+      const {successMessage, openModal, modalMenu, isFetchError, setOpenModal,setModalMenu} = useCommonContext()
       const {users,selectedUser} = useUserContext()
       const {clearAllFilters} = useUserSearchContext()
       const {isPending, mutate} = useUserFetch()
@@ -49,27 +50,31 @@ function UserManagement() {
                                           </div>
                                            {/* 右側のアクションボタン */}
                                           <div className="flex items-center gap-3">
-                                                {isPending ? (
-                                                      // ローディング中のスケルトン
-                                                      <>
-                                                            <div className="w-24 h-9 bg-gray-200 rounded-lg animate-pulse"></div>
-                                                      </>
-                                                ) : (
-                                                      <>
-                                                            {/* 更新ボタン */}
-                                                            <button
-                                                                  onClick={() => {
-                                                                        mutate()
-                                                                        clearAllFilters()
-                                                                  }}
-                                                                  className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
-                                                                  title="データを更新"
-                                                            >
-                                                                  <i className="fas fa-sync-alt text-sm"></i>
-                                                                  <span className="hidden sm:inline">更新</span>
-                                                            </button>
-                                                      </>
-                                                )}
+                                                {/* 顧客コード設定ボタン */}
+                                                <button
+                                                      onClick={()=> {
+                                                            setOpenModal(true)
+                                                            setModalMenu("userId")
+                                                      }}
+                                                      className="flex items-center gap-2 px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
+                                                      title="顧客コード設定"
+                                                >
+                                                      <i className="fas fa-cog text-sm"></i>
+                                                      <span className="hidden sm:inline">顧客コード設定</span>
+                                                </button>
+                                                
+                                                {/* 更新ボタン */}
+                                                <button
+                                                      className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                                                      title="データを更新"
+                                                      onClick={()=> {
+                                                            mutate()
+                                                            clearAllFilters()
+                                                      }}
+                                                >
+                                                      <i className="fas fa-sync-alt text-sm"></i>
+                                                      <span className="hidden sm:inline">更新</span>
+                                                </button>
                                           </div>
                                     </div>
                               </div>
@@ -172,6 +177,9 @@ function UserManagement() {
                   )}
                   {openModal && modalMenu === "userEdit" && (
                         <UserEditModal />
+                  )}
+                  {openModal && modalMenu === "userId" && (
+                        <UserIdSettingModal/>
                   )}
             </div>
       )

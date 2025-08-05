@@ -9,11 +9,12 @@ import { useCommonContext } from "../../../context/CommonContext";
 
 
 export function useDeleteTagFolder(){
-      const {setErrors, setSuccessMessage,setOpenModal, errorProcess} = useCommonContext()
-      const {selectedTagId,setTags, setSelectedTagId, setIsTagFolderDeleteSuccess, setOriginalTags} = useTagCommonContext()
+      const {setSuccessMessage,setOpenModal, errorProcess, directToLogin} = useCommonContext()
+      const {selectedTagId,setTags, setSelectedTagId, setIsTagFolderDeleteSuccess, setOriginalTags, setIsSearching } = useTagCommonContext()
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
+
 
       const destroyTag = async() =>{
             const response = await fetch(`${API_ENDPOINTS.DELETE_TAG_FOLDER}/${selectedTagId}`, data)
@@ -24,17 +25,17 @@ export function useDeleteTagFolder(){
             mutationFn: destroyTag,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
             },
             onSuccess: (data)=>{
                   const newTags = data.data
+                  
+                  setIsSearching(false)
                   setIsTagFolderDeleteSuccess(true)
                   setOpenModal(false)
-
                   setTags(newTags)
                   setOriginalTags(newTags)
-                  
-
                   setSuccessMessage(data.message)
                   setSelectedTagId("")
 

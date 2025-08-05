@@ -10,8 +10,7 @@ export function useUserFetch(){
       const data = {"account_id": id}
       const {fetch} = apiClient()
       const {setUsers, setOriginalUsers} = useUserContext()
-      const {setIsFetchError} = useCommonContext()
-
+      const {setIsFetchError, directToLogin} = useCommonContext()
 
       // ユーザー一覧を取得する
       const fetchUsers = async() =>{
@@ -23,12 +22,10 @@ export function useUserFetch(){
             mutationFn: fetchUsers,
 
             onError: (error)=>{
-                  console.log(error);
+                  directToLogin(error, id)
                   setIsFetchError(true)
             },
             onSuccess: (data)=>{
-
-                  console.log(data);
                   setIsFetchError(false)
                   setOriginalUsers(data.data)
                   setUsers(data.data)    

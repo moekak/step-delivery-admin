@@ -1,15 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import axios from "axios";
 import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useParams } from "react-router-dom";
 
 export function useCreateTag(){
-      const {setErrors, setSuccessMessage, errorProcess} = useCommonContext()
-      const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess} = useTagCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess, directToLogin} = useCommonContext()
+      const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess, setIsSearching} = useTagCommonContext()
       const {setSendingTagData, setTags} = useTagCommonContext()
       const {fetch} = apiClient()
+      const {id} = useParams()
 
       // 新規タグを作成する
       const submitTag= async(data) =>{
@@ -22,10 +23,12 @@ export function useCreateTag(){
             mutationFn: submitTag,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
             },
             onSuccess: (data)=>{
                   const newTags = data.data
+                  setIsSearching(false)
                   setTags(newTags)
                   setOriginalTags(newTags)
                   setIsTagCreateSuccess(true)

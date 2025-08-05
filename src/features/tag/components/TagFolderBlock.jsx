@@ -6,9 +6,6 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
       const {setOpenModal,setModalMenu} = useCommonContext()
       const {setSelectedFolderName, setSelectedTagId} = useTagCommonContext()
 
-      console.log(tagList);
-      
-
       return (
             
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 overflow-auto">

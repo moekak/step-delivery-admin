@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import axios from 'axios';
-import React, { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
 import { API_ENDPOINTS } from '../../../config/config';
 
@@ -17,13 +17,10 @@ function Login() {
             return response.data
       }
 
-      const {mutate, data, isPending, error} = useMutation({
+      const {mutate, isPending} = useMutation({
             mutationFn: login,
             onError: (error)=>{
-                  console.log(error);
-                  
                   setAuthError(error.response.data.error.message)
-                  
             },
             onSuccess: (data)=>{
                   const token = data["token"]
@@ -104,14 +101,13 @@ function Login() {
                                                 className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
                                           >
                                                 
-                                                      <div className="flex items-center">
-                                                            {isPending&&(
-                                                                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
-                                                            )}
-                                                            
-                                                            ログイン
-                                                      </div>
-                                          
+                                                <div className="flex items-center">
+                                                      {isPending&&(
+                                                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
+                                                      )}
+                                                      
+                                                      ログイン
+                                                </div>
                                           </button>
                                     </div>
                               </div>

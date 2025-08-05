@@ -20,7 +20,7 @@ export const UserSearchProvider =({children}) =>{
       const [dateRange, setDateRange] = useState('all');
       const [activityStatus, setActivityStatus] = useState('all');
       const [adCode, setAdcode] = useState('all');
-      const {users, setUsers, originalUsers} = useUserContext()
+      const {setUsers, originalUsers} = useUserContext()
       const [resultsCount, setResultsCount] = useState(0)
       
       const oneDayInMs = 24 * 60 * 60 * 1000; //     1日のミリ秒
@@ -97,21 +97,26 @@ export const UserSearchProvider =({children}) =>{
             if(sortBy === "lastActive"){
                   filtered = filtered.sort((a, b)=> new Date(b.chat_user_details?.last_accessed_at || 0) - new Date(a.chat_user_details?.last_accessed_at || 0))
             }
+
+            // アクセス数でソート
             if(sortBy === "access"){
                   filtered = filtered.sort((a, b)=> new Date(b.chat_user_details?.access_count || 0) - new Date(a.chat_user_details?.access_count || 0))
             }
 
+            // 登録日でソート
             if(sortBy === "created"){
                   filtered = filtered.sort((a, b)=>new Date(b.created_at) - new Date(a.created_at))
             }
 
+            // 名前順でソート
             if(sortBy === "name"){
                   filtered = filtered.sort((a, b) => a.line_name.localeCompare(b.line_name))
             }
+
+            // タグの個数でソート
             if(sortBy === "tags"){
                   filtered = filtered.sort((a, b) => b.tag_users.length - a.tag_users.length)
             }
-
 
             setResultsCount(filtered.length)
             setUsers(filtered);
@@ -125,12 +130,14 @@ export const UserSearchProvider =({children}) =>{
             setActivityStatus('all');
             setSortBy('created');
             setShowFilters(false)
+            setAdcode("all")
       };
 
 
       const value = {
             resultsCount,clearAllFilters, searchQuery, setSearchQuery, showFilters, setShowFilters,sortBy,setSortBy, selectedTags,setSelectedTags,dateRange,setDateRange,activityStatus,setActivityStatus,adCode, setAdcode, filterUser
       }
+      
       return (
             <UserSearchContext.Provider value={value}>
                   {children}

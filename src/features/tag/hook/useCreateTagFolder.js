@@ -5,12 +5,14 @@ import { useTagCommonContext } from "../context/TagCommonContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useParams } from "react-router-dom";
 
 export function useCreateTagFolder(){
       const [isFetchingData, setIsFetchingData] = useState(true)
-      const {setErrors, setSuccessMessage, errorProcess} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess,directToLogin} = useCommonContext()
       const { setTagFolder } = useTagCommonContext()
       const {fetch} = apiClient()
+      const {id} = useParams()
   
 
       // 新規タグフォルダを作成する
@@ -30,11 +32,11 @@ export function useCreateTagFolder(){
             mutationFn: submitTagFolder,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
             },
             onSuccess: (data)=>{
-                  console.log(data);
-                  const newTagFolders = data.data
+                  const newTagFolders = data.data //新しく取得したタグフォルダデータ
                   
                   setSuccessMessage(data.message)
                   setTagFolder(newTagFolders)
@@ -48,17 +50,15 @@ export function useCreateTagFolder(){
 
       const {isPending: isFetching, mutate: fetchTagFolder} = useMutation({
             mutationFn: fetchTagFoldersByAccount,
-
             onError: (error)=>{
-                  console.log(error);  
+                  directToLogin(error, id)
+                  errorProcess(error)
             },
             onSuccess: (data)=>{
-
                   const folders = data.data
                   setTagFolder(folders)
                   setIsFetchingData(false)
                   setErrors([])
-
             }
       })
 

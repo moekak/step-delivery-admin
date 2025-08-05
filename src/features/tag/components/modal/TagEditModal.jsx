@@ -227,18 +227,18 @@ function TagEditModal() {
                                                 disabled={isEditing}
                                                 className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                                           >
-                                          <div className="flex items-center justify-center">
-                                                {isEditing&&(
-                                                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
-                                                )}
-                                                
-                                                {isEditing ? '更新中...' : '編集'}
-                                          </div>
-                                    </button>
-                                    <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isEditing} 
-                                          onClick={()=> resetTagModal()}>
-                                          キャンセル
-                                    </button>
+                                                <div className="flex items-center justify-center">
+                                                      {isEditing&&(
+                                                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
+                                                      )}
+                                                      
+                                                      {isEditing ? '更新中...' : '更新'}
+                                                </div>
+                                          </button>
+                                          <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isEditing} 
+                                                onClick={()=> resetTagModal()}>
+                                                キャンセル
+                                          </button>
                                     </>
                               )}
                         </div>

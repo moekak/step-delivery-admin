@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { Navigate, useParams } from "react-router-dom"
-
 import { checkAuth } from "../../services/AuthService"
 import PageLoading from "../ui/PageLoading"
 

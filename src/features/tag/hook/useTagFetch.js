@@ -9,8 +9,8 @@ export function useTagFetch(type = null){
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
-      const {setTags, setOriginalTags} = useTagCommonContext()
-      const {setIsFetchError} = useCommonContext()
+      const {setTags, setOriginalTags, setIsSearching } = useTagCommonContext()
+      const {setIsFetchError, directToLogin} = useCommonContext()
       const URL = type === "byFolder" ? API_ENDPOINTS.GET_TAGS_BY_FOLDER : API_ENDPOINTS.GET_TAGS
 
       
@@ -24,12 +24,12 @@ export function useTagFetch(type = null){
             mutationFn: fetchTagsByAccount,
 
             onError: (error)=>{
-                  console.log(error);
+                  directToLogin(error, id)
                   setIsFetchError(true)
             },
+            
             onSuccess: (data)=>{
-                  console.log(data);
-                  
+                  setIsSearching(false)
                   const tags = data.data
                   setIsFetchError(false)
                   setOriginalTags(tags)

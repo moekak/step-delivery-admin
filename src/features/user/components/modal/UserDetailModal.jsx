@@ -4,7 +4,6 @@ import { useUserContext } from '../../context/UserContext';
 
 // ユーザー詳細モーダル
 function UserDetailModal({ user }) {
-      const {setSelectedUser, setAction} = useUserContext()
       const {setOpenModal, setModalMenu} = useCommonContext()
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -22,7 +21,7 @@ function UserDetailModal({ user }) {
                               </div>
                         
                               {/* 日付情報 */}
-                              <div className="gap-6 text-sm">
+                                    <div className="gap-6 text-sm">
                                     <div className="flex items-center gap-2 mb-2">
                                           <i className="fas fa-calendar-plus opacity-70"></i>
                                           <div>
@@ -40,6 +39,25 @@ function UserDetailModal({ user }) {
 
                         {/* コンテンツ */}
                         <div className="p-4 max-h-[600px] overflow-auto">
+                              {/* 顧客コード・広告コード・アクセス回数 */}
+                              <div className="mb-4">
+                                    <p className="text-sm font-medium mb-2 text-left">基本情報</p>
+                                    <div className="space-y-2 bg-gray-50 p-3 rounded border">
+                                          <div className="flex items-center justify-between">
+                                                <span className="text-sm text-gray-600">顧客コード:</span>
+                                                <span className="text-sm font-mono font-medium">{user.chat_user_details?.client_code || 'なし'}</span>
+                                          </div>
+                                          <div className="flex items-center justify-between">
+                                                <span className="text-sm text-gray-600">広告コード:</span>
+                                                <span className="text-sm font-mono font-medium">{user.chat_user_details?.ad_code || 'なし'}</span>
+                                          </div>
+                                          <div className="flex items-center justify-between">
+                                                <span className="text-sm text-gray-600">アクセス回数:</span>
+                                                <span className="text-sm font-medium">{user.chat_user_details?.access_count || 0}回</span>
+                                          </div>
+                                    </div>
+                              </div>
+
                               {/* タグ */}
                               <div className="mb-4">
                                     <p className="text-sm font-medium mb-2 text-left">タグ</p>

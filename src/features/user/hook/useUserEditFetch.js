@@ -11,8 +11,9 @@ import { useUserSearchContext } from "../context/UserSearchContext"
 export function useUserEditFetch(){
       const {fetch} = apiClient()
       const {setUsers, selectedUser,  setSelectedUser, setOriginalUsers} = useUserContext()
-      const {errorProcess, setSuccessMessage, setOpenModal} = useCommonContext()
+      const {errorProcess, setSuccessMessage, setOpenModal, directToLogin} = useCommonContext()
       const {clearAllFilters} = useUserSearchContext()
+      const {id} = useParams()
 
       // ユーザーデータを更新する
       const submitUser = async(data) =>{
@@ -24,8 +25,10 @@ export function useUserEditFetch(){
             mutationFn: submitUser,
 
             onError: (error)=>{
+                  directToLogin(error, id)
                   errorProcess(error)
             },
+            
             onSuccess: (data)=>{
                   clearAllFilters()
                   setUsers(data.data)

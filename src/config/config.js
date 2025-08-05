@@ -13,6 +13,8 @@ export const API_ENDPOINTS = {
       GET_USERS: "https://step-api.tokyo/api/get/users",
       AUTH_USER: "https://step-api.tokyo/api/user",
       GET_TAGS_BY_SCROLL: "https://step-api.tokyo/api/get/tags",
-
+      CREATE_CUSTOMER_CODE: "https://step-api.tokyo/api/create/customer/code",
+      UPDATE_CUSTOMER_CODE: "https://step-api.tokyo/api/update/customer/code",
+      GET_PREFIX: "https://step-api.tokyo/api/get/customer/code",
 };
 

@@ -1,5 +1,6 @@
 import { createContext, useContext, useState } from "react";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useParams } from "react-router-dom";
 
 export const UserContext = createContext()
 
@@ -12,14 +13,15 @@ export const useUserContext = () =>{
 }
 
 export const UserProvider =({children}) =>{
-
-      
+      const id = useParams()
       const [users, setUsers] = useState([])
       const [originalUsers, setOriginalUsers] = useState([])
       const [selectedUser, setSelectedUser] = useState(null)
       const [openMenu, setOpenMenu] = useState(false)
       const [action, setAction] = useState("")
       const [menuId, setMenuId] = useState("")
+      const [prefix, setPrefix] = useState({account_id: id})
+      const [isNewPrefix, setIsNewPrefix] = useState(true)
 
 
       const value = {
@@ -33,7 +35,10 @@ export const UserProvider =({children}) =>{
             setAction,
             menuId,
             setMenuId,
-            setOriginalUsers, originalUsers
+            setOriginalUsers, originalUsers,
+            prefix, setPrefix,
+            isNewPrefix,
+            setIsNewPrefix
       }
       
             return (

@@ -24,6 +24,7 @@ export const TagCommonProvider = ({children}) =>{
       const [isTagDeleteSuccess, setIsTagDeleteSuccess] = useState(false) //タグ削除処理成功の有無
       const [isTagFolderDeleteSuccess, setIsTagFolderDeleteSuccess] = useState(false) //タグフォルダ削除処理成功の有無
       const [isTagCreateSuccess, setIsTagCreateSuccess] = useState(false) //タグフォルダ削除処理成功の有無
+      const [isSearching, setIsSearching] = useState(false)
 
 
       const resetTagModal = () =>{
@@ -37,8 +38,6 @@ export const TagCommonProvider = ({children}) =>{
 
       const [selectedFolderName, setSelectedFolderName] = useState(false)
       const [originalTags, setOriginalTags] = useState([])
-
-
       const [totalTagsCount, setTotalTagsCount] = useState(0)
 
 
@@ -55,7 +54,8 @@ export const TagCommonProvider = ({children}) =>{
             colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,tags, setTags,selectedTagId, setSelectedTagId, deleteTag, setDeleteTag,
             tagLength, setTagLength, descriptionLength, setDescriptionLength, isTagEditSuccess, setIsTagEditSuccess,isTagDeleteSuccess, setIsTagDeleteSuccess,
             isTagFolderDeleteSuccess, setIsTagFolderDeleteSuccess, selectedFolderName,setSelectedFolderName,totalTagsCount, setTotalTagsCount,
-            originalTags, setOriginalTags, resetTagModal, isTagCreateSuccess, setIsTagCreateSuccess
+            originalTags, setOriginalTags, resetTagModal, isTagCreateSuccess, setIsTagCreateSuccess,
+            isSearching, setIsSearching
       }
 
       return (

@@ -6,7 +6,7 @@ function TagSearch({isPending}) {
       const [searchQuery, setSearchQuery] = useState('') //タグ検索
       const [sortBy, setSortBy] = useState(null)
       const {setTags} = useTagCommonContext()
-      const {originalTags, isTagEditSuccess, isTagDeleteSuccess, isTagFolderDeleteSuccess, isTagCreateSuccess} = useTagCommonContext()
+      const {originalTags, isTagEditSuccess, isTagDeleteSuccess, isTagFolderDeleteSuccess, isTagCreateSuccess, setIsSearching,isSearching} = useTagCommonContext()
 
       useEffect(()=>{
             setSortBy("createdAt")
@@ -16,6 +16,7 @@ function TagSearch({isPending}) {
             let filtered = originalTags
 
             if(searchQuery !== ""){
+                  setIsSearching(true)
                   filtered =  Object.entries(originalTags).reduce((acc, [key, tags])=>{
                         acc[key] = tags.filter(tag => tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase()))
                         return acc
@@ -51,15 +52,11 @@ function TagSearch({isPending}) {
             }
 
             setTags(filtered)
-            
-
       }
 
       useEffect(()=>{
             filterTags()
       },[searchQuery,sortBy])
-
-      
 
       return (
             <div className="mb-6">
@@ -81,6 +78,11 @@ function TagSearch({isPending}) {
                                                       setSearchQuery(e.target.value)
                                                       setSortBy("")
                                                 }}
+                                                disabled={!isSearching && 
+                                                      Object.entries(originalTags).reduce((acc, [folderName, data])=>{
+                                                            if(data.length > 0) acc += data.length
+                                                            return acc
+                                                      },0) == 0} 
                                                 className="w-full pl-10 pr-4 py-2 h-10 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary text-sm"
                                           />
                                     </div>
@@ -90,6 +92,11 @@ function TagSearch({isPending}) {
                                           <select
                                                 value={sortBy}
                                                 onChange={(e) => setSortBy(e.target.value)}
+                                                disabled={!isSearching && 
+                                                      Object.entries(originalTags).reduce((acc, [folderName, data])=>{
+                                                            if(data.length > 0) acc += data.length
+                                                            return acc
+                                                      },0) == 0} 
                                                 className="w-full px-3 py-2 h-10 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 text-sm text-gray-700 bg-white"
                                           >
                                                 <option value="createdAt">登録順</option>
@@ -102,7 +109,6 @@ function TagSearch({isPending}) {
                   </div>
 
             </div>
-
       )
 }
 

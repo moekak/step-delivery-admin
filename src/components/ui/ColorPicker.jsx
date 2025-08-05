@@ -8,9 +8,6 @@ function ColorPicker({isPending}) {
       const [showColorPicker, setShowColorPicker] = useState(false)
       const {sendingTagData, setSendingTagData}= useTagCommonContext()
 
-
-      
-
       return (
             <div>
                   <button
@@ -49,7 +46,7 @@ function ColorPicker({isPending}) {
                                                       tag_color: color.hex
                                                 }));
                                           }}
-                              />
+                                    />
                               </div>
 
                         </div>
