@@ -5,7 +5,7 @@ import { Skeleton } from '@mui/material'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useCommonContext } from '../../../../context/CommonContext'
 
-function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
+function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = null}) {
       const {mutate, isPending} = useTagFetch()
       const {tags, originalTags, setTags} = useTagCommonContext()
       const [searchQuery, setSearchQuery] = useState("")
@@ -82,7 +82,7 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                     ) : (
                                           <>
                                                 <div className="flex items-center justify-between mb-2">
-                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({editedUser["tags"].length}個)</span>
+                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({editedUser ? editedUser["tags"].length : 0}個)</span>
                                                       <button className="text-xs text-red-600 hover:text-red-800"
                                                       onClick={() => {
                                                             setEditedUser(prev => ({
@@ -92,7 +92,7 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                       }}>全て削除</button>
                                                 </div>
                                                 <div className="flex flex-wrap gap-1">
-                                                      {editedUser["tags"].map((tag) => {
+                                                      {editedUser && editedUser["tags"].map((tag) => {
                                                             return (
                                                                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white border" style={{ borderColor: tag.tag_color, color: tag.tag_color}}>
                                                                         <div className="w-2 h-2 rounded-full mr-1" style={{ backgroundColor: tag.tag_color }}/>
@@ -191,8 +191,8 @@ function ChooseTagModal({setShowTagModal, setEditedUser, editedUser}) {
                                                                   <input 
                                                                         type="checkbox" 
                                                                         className="mr-3" 
-                                                                        defaultChecked={editedUser.tags.map(tag => tag.id).includes(tag.id)} 
-                                                                        checked={editedUser.tags.map(tag => tag.id).includes(tag.id)} 
+                                                                        defaultChecked={editedUser && editedUser.tags.map(tag => tag.id).includes(tag.id)} 
+                                                                        checked={editedUser && editedUser.tags.map(tag => tag.id).includes(tag.id)} 
                                                                         onChange={(e) => {
                                                                               const isChecked = e.target.checked;
                                                                               setEditedUser(prev => {

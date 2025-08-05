@@ -9,9 +9,11 @@ import InflowAnalysisMainContent from './inflowAnalysis/inflowAnalysisMainConten
 import InflowActionDetailMainContent from './infowAction/InflowActionDetailMainContent'
 import CreateInflowActionModal from './infowAction/modal/CreateInflowActionModal'
 import EditInflowActionModal from './infowAction/modal/EditInflowActionModal'
+import { useCommonContext } from '../../../context/CommonContext'
 
 function Inflow() {
-      const {selectedAction, setShowActionTagModal, searchQuery, setSearchQuery, activeTab,  showCreateModal, tags,  showActionTagModal} = useInflowActionContext()
+      const {openModal, modalMenu} = useCommonContext()
+      const {selectedAction, searchQuery, setSearchQuery, activeTab,  showCreateModal, tags,  showActionTagModal} = useInflowActionContext()
 
       return (
             <div className="flex h-screen bg-gray-50">
@@ -24,7 +26,7 @@ function Inflow() {
 
                         {/* メインコンテンツ */}
                         <div className="flex-1 overflow-y-auto bg-gray-50">
-                              <div className="max-w-7xl mx-auto px-6 py-6">
+                              <div className="px-6 py-6">
                                     {/* 検索バー */}
                                     {activeTab !== 'detail' && (
                                           <div className="mb-6">
@@ -57,7 +59,7 @@ function Inflow() {
                   {showActionTagModal && selectedAction && <EditInflowActionModal/>}
 
                   {/* アクション作成モーダル */}
-                  {showCreateModal && <CreateInflowActionModal/>}
+                  {openModal && modalMenu === "createInflowAction" && <CreateInflowActionModal/>}
             </div>
       )
 }
