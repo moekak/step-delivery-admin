@@ -40,8 +40,7 @@ export function useCreateInflowFolder(){
             },
             onSuccess: (data)=>{
 
-                  console.log(data);
-                  setInflowFolders(data.data)
+                  console.log(data.data);
                   // const newTagFolders = data.data //新しく取得したタグフォルダデータ
                   
                   setSuccessMessage(data.message)
@@ -62,10 +61,11 @@ export function useCreateInflowFolder(){
             },
             onSuccess: (data)=>{
                   console.log(data);
-                  
                   const folders = data.data
-                  setTagFolder(folders)
-                  setIsFetchingData(false)
+                  setInflowFolders(folders)
+                  
+                  // setTagFolder(folders)
+                  // setIsFetchingData(false)
                   setErrors([])
             }
       })

@@ -7,7 +7,7 @@ function InflowFolderCreate() {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const {id} = useParams()
       const [inflowTag, setInflowTag] = useState({account_id: id})
-      const {createInflowFolder,isCreating,fetchInflowFolder, isFetching} = useCreateInflowFolder()
+      const {createInflowFolder,isCreating,fetchInflowFolder} = useCreateInflowFolder()
       // const { createTagFolder, isCreating} = useCreateTagFolder()
       // const [newTagFolder, setNewTagFolder] = useState("")
       // const {id} = useParams()
@@ -24,23 +24,12 @@ function InflowFolderCreate() {
 
       return (
             <>
-                  {isFetching ? (
-                        // Skeleton表示
-                        <div className="w-full">
-                              <Skeleton 
-                                    variant="rounded" 
-                                    width="100%" 
-                                    height={40}
-                                    animation="wave"
-                                    sx={{ borderRadius: '6px' }}
-                              />
-                        </div>
-                  ) : !isCreatingFolder ? (
+                  {!isCreatingFolder ? (
                         <button
                               type="button"
                               className="w-full px-3 py-2 text-sm text-gray-600 border border-dashed border-gray-300 rounded-md hover:border-gray-400 hover:text-gray-700 transition-colors"
                               onClick={() => setIsCreatingFolder(true)}
-                              disabled={isFetching || isCreating}
+                              disabled={isCreating}
                         >
                               + 新しいフォルダを作成
                         </button>
@@ -57,7 +46,7 @@ function InflowFolderCreate() {
                                                 inflow_folder: e.target.value
                                           }));
                                     }}
-                                    disabled={isFetching || isCreating}
+                                    disabled={isCreating}
                                     maxLength={50}
                                     minLength={1}
                               />
@@ -65,7 +54,7 @@ function InflowFolderCreate() {
                                     type="button"
                                     className="flex items-center px-3 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300"
                                     onClick={handleSubmit}
-                                    disabled={isCreating || isFetching}
+                                    disabled={isCreating}
                               >
                                     {isCreating && (
                                           <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
