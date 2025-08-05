@@ -17,6 +17,8 @@ import PrivateRoute from './components/common/PrivateRoute'
 import { TagCommonProvider } from './features/tag/context/TagCommonContext'
 import { UserSearchProvider } from './features/user/context/UserSearchContext'
 import { CommonProvider } from './context/CommonContext'
+import NotFound from './components/ui/NotFound'
+import NotFoundPage from './components/ui/NotFound'
 
 
 const queryClient = new QueryClient();
@@ -33,7 +35,7 @@ function App() {
                   <UserSearchProvider>
                         <Routes>
                               <Route path="/login/:id" element={<Login/>}/>
-                              <Route path="/:id" element={<Dashboard/>}/>
+                              {/* <Route path="/:id" element={<Dashboard/>}/> */}
                               <Route path="/tag/:id" 
                                     element={
                                                 <PrivateRoute redirectTo="/login/:id">
@@ -48,12 +50,14 @@ function App() {
                                                 </PrivateRoute>
                                           }
                               />
-                              <Route path="/inflow/:id" element={<Inflow/>}/>  
+                              {/* <Route path="/inflow/:id" element={<Inflow/>}/>   */}
                               {/* <Route path="/user/:id" element={<UserManagement/>}/>   */}
-                              <Route path="/stepMessag/:ide" element={<StepDeliveryManagement/>}/>  
+                              {/* <Route path="/stepMessag/:id" element={<StepDeliveryManagement/>}/>  
                               <Route path="/create/stepMessage/:id" element={<CreateScenario/>}/>  
-                              <Route path="/edit/stepMessage/:id" element={<EditScenario/>}/>  
+                              <Route path="/edit/stepMessage/:id" element={<EditScenario/>}/>   */}
                               <Route path="/show/stepMessage/:id" element={<StepDeliveryDetail/>}/>  
+                               {/* 404 ページを追加 */}
+                              <Route path="*" element={<NotFoundPage />} />
                         </Routes> 
                   </UserSearchProvider> 
                   </TagCommonProvider>

@@ -25,7 +25,7 @@ function Login() {
             onSuccess: (data)=>{
                   const token = data["token"]
                   localStorage.setItem("token", token)
-                  navigate(`/${id}`)
+                  navigate(`/user/${id}`)
             }
       })
 
@@ -41,7 +41,6 @@ function Login() {
                   <div className="max-w-md w-full space-y-8">
                         <div>
                               <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">アカウントにログイン</h2>
-                              <p className="mt-2 text-center text-sm text-gray-600">ステップ配信管理システム</p>
                         </div>
                         
                         <div className="bg-white rounded-lg border border-gray-200 shadow-sm p-8">
@@ -87,10 +86,6 @@ function Login() {
                                                       className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
                                                 />
                                                 <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">ログイン状態を保持</label>
-                                          </div>
-
-                                          <div className="text-sm">
-                                                <span className="font-medium text-blue-600 hover:text-blue-500 cursor-pointer">パスワードを忘れた方</span>
                                           </div>
                                     </div>
 

@@ -11,11 +11,11 @@ function Menu() {
       const {setTags, setOriginalTags} = useTagCommonContext()
 
       const menuItems = [
-            {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
+            // {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
             {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
-            {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
-            {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage'  },
             {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
+            {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow', upcoming: true },
+            {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true  },
       ];
 
       return (
@@ -43,23 +43,31 @@ function Menu() {
 
                   <nav className="mt-8 px-4 cursor-pointer" >
                         {menuItems.map((item, index) => (
-                              <a
+                              <div
                                     key={index}
-                                    onClick={()=>{
+                                    onClick={!item.upcoming ? ()=>{
                                           navigate(`${item.link}`);
                                           setTags([])
                                           setOriginalTags([])
-                                    }}
-
+                                    } : undefined}
                                     className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 ${
-                                          item.link === location.pathname ? 'bg-primary text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white'
+                                          item.upcoming 
+                                                ? 'text-gray-500 bg-gray-800/50 cursor-not-allowed opacity-60' 
+                                                : item.link === location.pathname 
+                                                      ? 'bg-primary text-white cursor-pointer' 
+                                                      : 'text-gray-300 hover:bg-gray-800 hover:text-white cursor-pointer'
                                     }`}
                               >
                                     <div className="flex items-center space-x-3">
-                                          <i className={`fas ${item.icon} w-5`}></i>
-                                          <span>{item.label}</span>
+                                          <i className={`fas ${item.icon} w-5 ${item.upcoming ? 'opacity-50' : ''}`}></i>
+                                          <span className={item.upcoming ? 'opacity-70' : ''}>{item.label}</span>
+                                          {item.upcoming && (
+                                                <span className="text-xs bg-gray-600 text-gray-300 px-2 py-1 rounded-full ml-2">
+                                                      準備中
+                                                </span>
+                                          )}
                                     </div>
-                                    {item.badge && (
+                                    {item.badge && !item.upcoming && (
                                           <span className={`px-2 py-1 text-xs rounded-full ${
                                                 item.badge === 'NEW'
                                                       ? 'bg-red-500 text-white'
@@ -69,7 +77,7 @@ function Menu() {
                                                 {item.badge}
                                           </span>
                                     )}
-                              </a>
+                              </div>
                         ))}
                   </nav>
             </aside>
