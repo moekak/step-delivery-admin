@@ -36,7 +36,7 @@ function UserRow({ user }) {
                         <span className="text-sm text-gray-900 font-medium">{user.chat_user_details?.ad_code ?? "未定"}</span>
                   </td>
                   <td className="px-6 py-4 max-w-[500px]">
-                        <div className="flex gap-1  flex-wrap max-w-[300px]">
+                        <div className="flex gap-1  flex-wrap max-w-[250px]">
                               {user.tag_users.slice(0, 2).map((tag, idx) => (
                                     <span key={idx} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
                                           <div className="w-2 h-2 rounded-full mr-1.5" style={{ backgroundColor: tag.tag.tag_color }} />
