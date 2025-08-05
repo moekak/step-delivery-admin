@@ -23,7 +23,7 @@ function Menu() {
                         sidebarOpen
                               ? 'translate-x-0 w-64'
                               : '-translate-x-full lg:translate-x-0 lg:w-16 w-64'
-                  } min-[1400px]:w-64`}
+                  } min-[1600px]:w-64`}
             >
                   <div className={`flex items-center justify-between h-16 px-6 bg-gray-800 lg:px-4 lg:justify-center min-[1400px]:px-6 min-[1400px]:justify-between`}>
                         <div className="flex items-center space-x-3">
