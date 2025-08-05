@@ -17,21 +17,20 @@ function Menu() {
             {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow', upcoming: true },
             {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true  },
       ];
-
       return (
             <aside
-                  className={`fixed lg:static inset-y-0 left-0 z-50 w-64 bg-gray-900 text-white transform transition-transform duration-300 ease-in-out ${
+                  className={`fixed lg:static inset-y-0 left-0 z-50 bg-gray-900 text-white transform transition-all duration-300 ease-in-out ${
                         sidebarOpen
-                              ? 'translate-x-0'
-                              : '-translate-x-full lg:translate-x-0'
-                  }`}
+                              ? 'translate-x-0 w-64'
+                              : '-translate-x-full lg:translate-x-0 lg:w-16 w-64'
+                  } min-[1400px]:w-64`}
             >
-                  <div className="flex items-center justify-between h-16 px-6 bg-gray-800">
+                  <div className={`flex items-center justify-between h-16 px-6 bg-gray-800 lg:px-4 lg:justify-center min-[1400px]:px-6 min-[1400px]:justify-between`}>
                         <div className="flex items-center space-x-3">
                               <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
                                     <i className="fas fa-comment text-white text-sm"></i>
                               </div>
-                              <span className="text-xl font-bold">Next Message</span>
+                              <span className="text-xl font-bold lg:hidden min-[1400px]:block">Next Message</span>
                         </div>
                         <button
                               onClick={() => setSidebarOpen(false)}
@@ -41,42 +40,71 @@ function Menu() {
                         </button>
                   </div>
 
-                  <nav className="mt-8 px-4 cursor-pointer" >
+                  <nav className="mt-8 px-4 cursor-pointer lg:px-2 min-[1400px]:px-4">
                         {menuItems.map((item, index) => (
                               <div
                                     key={index}
-                                    onClick={!item.upcoming ? ()=>{
-                                          navigate(`${item.link}`);
-                                          setTags([])
-                                          setOriginalTags([])
-                                    } : undefined}
-                                    className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 ${
-                                          item.upcoming 
-                                                ? 'text-gray-500 bg-gray-800/50 cursor-not-allowed opacity-60' 
-                                                : item.link === location.pathname 
-                                                      ? 'bg-primary text-white cursor-pointer' 
-                                                      : 'text-gray-300 hover:bg-gray-800 hover:text-white cursor-pointer'
-                                    }`}
+                                    className="relative group"
                               >
-                                    <div className="flex items-center space-x-3">
-                                          <i className={`fas ${item.icon} w-5 ${item.upcoming ? 'opacity-50' : ''}`}></i>
-                                          <span className={item.upcoming ? 'opacity-70' : ''}>{item.label}</span>
+                                    <div
+                                          onClick={!item.upcoming ? ()=>{
+                                                navigate(`${item.link}`);
+                                                setTags([])
+                                                setOriginalTags([])
+                                          } : undefined}
+                                          className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 lg:px-3 lg:justify-center min-[1400px]:px-4 min-[1400px]:justify-between ${
+                                                item.upcoming 
+                                                      ? 'text-gray-500 bg-gray-800/50 cursor-not-allowed opacity-60' 
+                                                      : item.link === location.pathname 
+                                                            ? 'bg-primary text-white cursor-pointer' 
+                                                            : 'text-gray-300 hover:bg-gray-800 hover:text-white cursor-pointer'
+                                          }`}
+                                    >
+                                          <div className="flex items-center space-x-3 lg:justify-center min-[1400px]:justify-start">
+                                                <i className={`fas ${item.icon} w-5 ${item.upcoming ? 'opacity-50' : ''}`}></i>
+                                                <span className={`${item.upcoming ? 'opacity-70' : ''} lg:hidden min-[1400px]:block`}>
+                                                      {item.label}
+                                                </span>
+                                                {item.upcoming && (
+                                                      <span className="text-xs bg-gray-600 text-gray-300 px-2 py-1 rounded-full ml-2 lg:hidden min-[1400px]:block">
+                                                            準備中
+                                                      </span>
+                                                )}
+                                          </div>
+                                          {item.badge && !item.upcoming && (
+                                                <span className={`px-2 py-1 text-xs rounded-full lg:hidden min-[1400px]:block ${
+                                                      item.badge === 'NEW'
+                                                            ? 'bg-red-500 text-white'
+                                                            : 'bg-gray-700 text-gray-300'
+                                                }`}
+                                                >
+                                                      {item.badge}
+                                                </span>
+                                          )}
+                                    </div>
+                                    
+                                    {/* ホバー時のツールチップ（1400px未満でのみ表示） */}
+                                    <div className="absolute left-full top-0 ml-2 px-3 py-2 bg-gray-800 text-white text-sm rounded-lg shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 whitespace-nowrap hidden lg:block min-[1400px]:hidden">
+                                          <span>{item.label}</span>
                                           {item.upcoming && (
                                                 <span className="text-xs bg-gray-600 text-gray-300 px-2 py-1 rounded-full ml-2">
                                                       準備中
                                                 </span>
                                           )}
+                                          {item.badge && !item.upcoming && (
+                                                <span className={`px-2 py-1 text-xs rounded-full ml-2 ${
+                                                      item.badge === 'NEW'
+                                                            ? 'bg-red-500 text-white'
+                                                            : 'bg-gray-700 text-gray-300'
+                                                }`}>
+                                                      {item.badge}
+                                                </span>
+                                          )}
+                                          {/* ツールチップの矢印 */}
+                                          <div className="absolute top-1/2 left-0 transform -translate-y-1/2 -translate-x-full">
+                                                <div className="w-0 h-0 border-t-4 border-b-4 border-r-4 border-transparent border-r-gray-800"></div>
+                                          </div>
                                     </div>
-                                    {item.badge && !item.upcoming && (
-                                          <span className={`px-2 py-1 text-xs rounded-full ${
-                                                item.badge === 'NEW'
-                                                      ? 'bg-red-500 text-white'
-                                                      : 'bg-gray-700 text-gray-300'
-                                          }`}
-                                          >
-                                                {item.badge}
-                                          </span>
-                                    )}
                               </div>
                         ))}
                   </nav>
