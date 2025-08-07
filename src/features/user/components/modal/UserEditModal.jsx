@@ -141,7 +141,7 @@ function UserEditModal() {
                   </div>
 
                   {/* タグ選択モーダル */}
-                  {showTagModal && <ChooseTagModal setShowTagModal={setShowTagModal} setEditedUser={setEditedUser} editedUser={editedUser}/>}
+                  {showTagModal && <ChooseTagModal setShowTagModal={setShowTagModal} setData={setEditedUser} selectedTags={editedUser["tags"]}/>}
             </>
       )
 }

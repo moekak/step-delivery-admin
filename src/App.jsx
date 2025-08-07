@@ -20,6 +20,7 @@ import { CommonProvider } from './context/CommonContext'
 import NotFound from './components/ui/NotFound'
 import NotFoundPage from './components/ui/NotFound'
 import { InflowActionCreateProvider } from './features/inflow/context/InflowActionCreateContext'
+import { InflowActionEditProvider } from './features/inflow/context/InflowActionEditContext'
 
 
 const queryClient = new QueryClient();
@@ -30,11 +31,12 @@ function App() {
       return (
             <QueryClientProvider client={queryClient}>
                   <CommonProvider>
-                  <InflowActionProvider>
                   <UserProvider>
                   <TagCommonProvider>
                   <UserSearchProvider>
                   <InflowActionCreateProvider>
+                  <InflowActionProvider>
+                  <InflowActionEditProvider>
                         <Routes>
                               <Route path="/login/:id" element={<Login/>}/>
                               {/* <Route path="/:id" element={<Dashboard/>}/> */}
@@ -52,7 +54,13 @@ function App() {
                                                 </PrivateRoute>
                                           }
                               />
-                              <Route path="/inflow/:id" element={<Inflow/>}/>  
+                              <Route path="/inflow/:id" 
+                                    element={
+                                                <PrivateRoute redirectTo="/login/:id">
+                                                      <Inflow />
+                                                </PrivateRoute>
+                                          }
+                              />
                               {/* <Route path="/user/:id" element={<UserManagement/>}/>   */}
                               {/* <Route path="/stepMessag/:id" element={<StepDeliveryManagement/>}/>  
                               <Route path="/create/stepMessage/:id" element={<CreateScenario/>}/>  
@@ -61,11 +69,12 @@ function App() {
                                {/* 404 ページを追加 */}
                               <Route path="*" element={<NotFoundPage />} />
                         </Routes> 
+                  </InflowActionEditProvider>
+                  </InflowActionProvider>
                   </InflowActionCreateProvider>
                   </UserSearchProvider> 
                   </TagCommonProvider>
                   </UserProvider>
-                  </InflowActionProvider>
                   </CommonProvider>
                   
             </QueryClientProvider>

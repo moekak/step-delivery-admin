@@ -38,5 +38,8 @@ export const API_ENDPOINTS = {
       GET_PREFIX: "https://step-api.tokyo/api/get/customer/code",
       CREATE_INFLOW_FOLDER: "https://step-api.tokyo/api/create/inflow/folder",
       GET_INFLOW_FOLDERS: "https://step-api.tokyo/api/inflow/folders",
+      CREATE_INFLOW_ACTIONS: "https://step-api.tokyo/api/create/inflow/action",
+      GET_INFLOW_ACTIONS: "https://step-api.tokyo/api/get/inflow/actions",
+      UPDATE_INFLOW_ACTIONS: "https://step-api.tokyo/api/update/inflow/action",
 };
 

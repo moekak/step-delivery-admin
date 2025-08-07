@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useInflowActionContext } from '../../../context/InflowActionContext';
 import { Skeleton } from '@mui/material';
+import { useInflowActionCreateContext } from '../../../context/InflowActionCreateContext';
 
-function CreateBasicInformationModal({isFetching}) {
-      const { newAction } = useInflowActionContext();
+function CreateBasicInformationModal({setData, data, isFetching}) {
+
+      console.log(data);
+      
+
       return (
             <div className="space-y-4">
                   <div>
@@ -30,9 +34,15 @@ function CreateBasicInformationModal({isFetching}) {
                                     </label>
                                     <input
                                           type="text"
-                                          value={newAction.actionName}
+                                          value={data.action_name ?? ""}
                                           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                           placeholder="例: 春のキャンペーン2024"
+                                          onChange={(e)=>{
+                                                setData((prev)=>({
+                                                      ...prev,
+                                                      action_name: e.target.value
+                                                }))
+                                          }}
                                     />
                               </>
                         )}

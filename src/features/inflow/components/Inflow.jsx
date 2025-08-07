@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Menu from '../../../components/ui/Menu'
 import InflowActionHeader from './infowAction/InflowActionHeader'
 import InflowActionMainContent from './infowAction/inflowActionMainContent'
@@ -10,10 +10,22 @@ import InflowActionDetailMainContent from './infowAction/InflowActionDetailMainC
 import CreateInflowActionModal from './infowAction/modal/CreateInflowActionModal'
 import EditInflowActionModal from './infowAction/modal/EditInflowActionModal'
 import { useCommonContext } from '../../../context/CommonContext'
+import { useFetchInflowAction } from '../hook/useFetchInflowAction'
 
 function Inflow() {
       const {openModal, modalMenu} = useCommonContext()
       const {selectedAction, searchQuery, setSearchQuery, activeTab,  showCreateModal, tags,  showActionTagModal} = useInflowActionContext()
+      const {fetchInflowAction, isFetching} = useFetchInflowAction()
+      const {inflowActionsData} = useInflowActionContext()
+
+      useEffect(()=>{
+            fetchInflowAction()
+      },[])
+
+      useEffect(()=>{
+            console.log(inflowActionsData);
+            
+      },[inflowActionsData])
 
       return (
             <div className="flex h-screen bg-gray-50">
@@ -44,7 +56,7 @@ function Inflow() {
                                     )}
 
                                     {/* アクション一覧タブ */}
-                                    {activeTab === 'actions' && <InflowActionMainContent/>}
+                                    {activeTab === 'actions' && <InflowActionMainContent isFetching={isFetching}/>}
                                     {/* 流入分析タブ */}
                                     {activeTab === 'analytics' && <InflowAnalysisMainContent/>}
 
@@ -56,7 +68,7 @@ function Inflow() {
             
 
                   {/* タグ編集モーダル */}
-                  {showActionTagModal && selectedAction && <EditInflowActionModal/>}
+                  {openModal && modalMenu === "inflowActionEdit" && <EditInflowActionModal/>}
 
                   {/* アクション作成モーダル */}
                   {openModal && modalMenu === "createInflowAction" && <CreateInflowActionModal/>}

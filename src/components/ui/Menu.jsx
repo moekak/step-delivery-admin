@@ -14,7 +14,7 @@ function Menu() {
             // {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
             {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
             {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
-            {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow' },
+            {icon: 'fa-paper-plane', label: '流入アクション', link: `/inflow/${id}` },
             {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true  },
       ];
       return (

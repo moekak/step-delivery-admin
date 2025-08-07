@@ -19,6 +19,9 @@ export const CommonProvider =({children}) =>{
       const [openModal, setOpenModal] = useState(false) // モーダルの表示非表示切り替え
       const [modalMenu, setModalMenu] = useState("") //モーダルのメニュー
       const [shouldShowModal, setShouldShowModal] = useState(false) //処理成功時にモーダルを表示すべきか消すべきか
+      const [openMenu, setOpenMenu] = useState(false)
+      const [menuId, setMenuId] = useState("")
+      const [openMenuId, setOpenMenuId] = useState("")
       const navigate = useNavigate()
 
 
@@ -69,7 +72,14 @@ export const CommonProvider =({children}) =>{
             errorProcess,
             isFetchError,
             setIsFetchError,
-            directToLogin
+            directToLogin,
+            openMenu,
+            setOpenMenu,
+            menuId,
+            setMenuId,
+            openMenuId,
+            setOpenMenuId
+
       }
       
             return (

@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { useParams } from "react-router-dom";
 
 // Contextの作成
 export const InflowActionCreateContext = createContext();
@@ -15,10 +16,13 @@ export const useInflowActionCreateContext = () => {
 // Providerコンポーネントの作成
 export const InflowActionCreateProvider = ({ children }) => {
       const [inflowFolders, setInflowFolders] = useState([]);
+      const [inflowActions, setInflowActions] = useState({})
 
       const value = {
             inflowFolders,
             setInflowFolders,
+            inflowActions,
+            setInflowActions
       };
 
   // Providerを使用する際に、正しいコンテキストを使用する

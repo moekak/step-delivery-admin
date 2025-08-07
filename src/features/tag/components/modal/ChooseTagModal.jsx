@@ -5,7 +5,7 @@ import { Skeleton } from '@mui/material'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useCommonContext } from '../../../../context/CommonContext'
 
-function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = null}) {
+function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
       const {mutate, isPending} = useTagFetch()
       const {tags, originalTags, setTags} = useTagCommonContext()
       const [searchQuery, setSearchQuery] = useState("")
@@ -18,7 +18,9 @@ function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = nul
             mutate()
       }, [])
 
-
+      
+      console.log(selectedTags);
+      
       // 検索機能
       useEffect(()=>{
             const results = originalTags.filter(t => t.tag_name.toLowerCase().includes(searchQuery.toLowerCase()))
@@ -82,24 +84,24 @@ function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = nul
                                     ) : (
                                           <>
                                                 <div className="flex items-center justify-between mb-2">
-                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({editedUser ? editedUser["tags"].length : 0}個)</span>
+                                                      <span className="text-sm font-medium text-gray-700">選択済みタグ ({selectedTags ? selectedTags.length : 0}個)</span>
                                                       <button className="text-xs text-red-600 hover:text-red-800"
                                                       onClick={() => {
-                                                            setEditedUser(prev => ({
+                                                            setData(prev => ({
                                                                   ...prev,
                                                                   tags: []
                                                             }))
                                                       }}>全て削除</button>
                                                 </div>
                                                 <div className="flex flex-wrap gap-1">
-                                                      {editedUser && editedUser["tags"].map((tag) => {
+                                                      {selectedTags && selectedTags.map((tag) => {
                                                             return (
                                                                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white border" style={{ borderColor: tag.tag_color, color: tag.tag_color}}>
                                                                         <div className="w-2 h-2 rounded-full mr-1" style={{ backgroundColor: tag.tag_color }}/>
                                                                               {tag.tag_name}
                                                                         <button className="ml-1 text-gray-400 hover:text-gray-600"
                                                                               onClick={() => {
-                                                                                    setEditedUser((prev) => {
+                                                                                    setData((prev) => {
                                                                                           const prevTags = prev.tags
                                                                                           const updatedTags = prevTags.filter(t => t.id !== tag.id)
 
@@ -140,6 +142,9 @@ function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = nul
                                                             tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase())
                                                       );
 
+
+                                                      console.log(filteredTags);
+                                                      
                                                       
                                                       if(tags.length == 0 && searchQuery == ""){
                                                             return (
@@ -187,15 +192,16 @@ function ChooseTagModal({setShowTagModal, setEditedUser = null, editedUser = nul
                                                       }
                                                       // 実際のタグリスト
                                                       return filteredTags.map(tag => (
+                        
                                                             <label key={tag.id} className="flex items-center p-2 hover:bg-gray-50 rounded cursor-pointer">
                                                                   <input 
                                                                         type="checkbox" 
                                                                         className="mr-3" 
-                                                                        defaultChecked={editedUser && editedUser.tags.map(tag => tag.id).includes(tag.id)} 
-                                                                        checked={editedUser && editedUser.tags.map(tag => tag.id).includes(tag.id)} 
+                                                                        defaultChecked={selectedTags && selectedTags.map(tag => tag.id).includes(tag.id)} 
+                                                                        checked={selectedTags && selectedTags.map(tag => tag.id).includes(tag.id)} 
                                                                         onChange={(e) => {
                                                                               const isChecked = e.target.checked;
-                                                                              setEditedUser(prev => {
+                                                                              setData(prev => {
                                                                                     const prevTags = prev.tags || [];
                                                                                     const updatedTags = isChecked 
                                                                                           ? [...prevTags, {"id": tag.id, "tag_name": tag.tag_name, "tag_color": tag.tag_color}] 

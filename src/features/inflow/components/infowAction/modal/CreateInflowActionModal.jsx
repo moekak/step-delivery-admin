@@ -7,34 +7,34 @@ import { useInflowActionCreateContext } from "../../../context/InflowActionCreat
 import { useCreateInflowFolder } from "../../../hook/useCreateInflowFolder"
 import { useParams } from "react-router-dom"
 import { Skeleton } from "@mui/material"
+import { useCreateInflowAction } from "../../../hook/useCreateInflowAction"
 
 function CreateInflowActionModal() {
       const {setOpenModal, setModalMenu, errors, successMessage} = useCommonContext()
       const {fetchInflowFolder, isFetching} = useCreateInflowFolder()
-      const {inflowFolders} = useInflowActionCreateContext()
+      const {inflowFolders,inflowActions, setInflowActions} = useInflowActionCreateContext()
       const [showTagModal, setShowTagModal] = useState(false)
+      const {createInflowAction, isCreating} = useCreateInflowAction()
       const {id} = useParams()
-      const [newAction, setNewAction] = useState({
-            actionName: '',
-            actionCode: '',
-            selectedTags: [
-                  { id: 1, name: 'VIP', color: '#7c3aed' },
-                  { id: 3, name: '新規顧客', color: '#059669' }
-            ],
-            adCode: '',
-            folderId: '',
-            status: ''
-      })
-
       useEffect(()=>{
             fetchInflowFolder({"account_id": id})
       },[])
 
-      // const folders = [
-      //       { id: 1, name: '2024年春キャンペーン', color: '#7c3aed' },
-      //       { id: 2, name: 'SNS広告', color: '#2563eb' },
-      //       { id: 3, name: 'リターゲティング', color: '#059669' }
-      // ]
+      const handleSubmit = (e) =>{
+            e.preventDefault()
+            const finalData = {
+                  ...inflowActions,
+                  account_id: id,
+            };
+
+            createInflowAction(finalData)
+      }
+
+      useEffect(()=>{
+            console.log(inflowActions);
+            
+      },[inflowActions])
+
 
       return (
             <>
@@ -71,7 +71,7 @@ function CreateInflowActionModal() {
                   
                               <div className="space-y-6 p-6">
                                     {/* 基本情報 */}
-                                    <CreateBasicInformationModal isFetching={isFetching}/>
+                                    <CreateBasicInformationModal setData={setInflowActions} data={inflowActions} isFetching={isFetching}/>
                                     
                                     {isFetching ? (
                                           <>
@@ -98,32 +98,62 @@ function CreateInflowActionModal() {
                                     ) : (
                                           <>
                                                 {/* タグセクション */}
-                                                <div className="space-y-4">
+                                                {/* <div className="space-y-4">
                                                       <label className="block text-sm font-medium text-gray-700 text-left">
                                                             タグ選択 <span className="text-red-500">*</span>
                                                       </label>
                                                       <div onClick={() => setShowTagModal(true)}>
                                                             <div className="p-4 border border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all cursor-pointer w-full">
                                                                   <div className="flex flex-wrap gap-2">
-                                                                        {newAction.selectedTags.map((tag) => (
+                                                                        {inflowActions.tags?.map((tag) => (
                                                                               <span 
                                                                                     key={tag.id} 
                                                                                     className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100"
                                                                               >
                                                                               <div 
                                                                                     className="w-2.5 h-2.5 rounded-full mr-2"
-                                                                                    style={{ backgroundColor: tag.color }}
+                                                                                    style={{ backgroundColor: tag.tag_color}}
                                                                               />
-                                                                              {tag.name}
+                                                                              {tag.tag_name}
                                                                               </span>
                                                                         ))}
                                                                   </div>
                                                             </div>
                                                             <p className="text-xs text-gray-500 text-left mt-1">
-                                                                  {newAction.selectedTags.length > 0 ? "クリックして編集" :"リックしてタグを選択してください" }
+                                                                  {inflowActions.tags?.length > 0 ? "クリックして編集" :"リックしてタグを選択してください" }
                                                             </p>
                                                       </div>
+                                                </div> */}
+                                                {/* タグセクション */}
+                                                <div className="mb-6">
+                                                      <h3 className="text-sm font-semibold text-gray-700 mb-2 text-left">タグ</h3>
+                                                      <button 
+                                                            onClick={() => setShowTagModal(true)}
+                                                            disabled={isCreating}
+                                                            className="p-4 border border-gray-300 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all cursor-pointer w-full"
+                                                      >
+                                                      {inflowActions.tags?.length > 0 ? (
+                                                            <div className="flex flex-wrap gap-2">
+                                                                  {inflowActions.tags?.map((tag) => (
+                                                                              <span 
+                                                                              key={tag.id} 
+                                                                              className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100"
+                                                                        >
+                                                                        <div 
+                                                                              className="w-2.5 h-2.5 rounded-full mr-2"
+                                                                              style={{ backgroundColor: tag.tag_color}}
+                                                                        />
+                                                                        {tag.tag_name}
+                                                                        </span>
+                                                                  ))}
+                                                            </div>
+                                                      ) : (
+                                                            <p className="text-gray-500 text-sm text-left">クリックしてタグを選択</p>
+                                                      )}
+                                                      </button>
+                                                      <p className="text-xs text-gray-500 mt-1 text-left">タグをクリックして編集</p>
                                                 </div>
+                                                            
 
                                                 {/* 広告コード選択 */}
                                                 <div className="space-y-4">
@@ -133,9 +163,15 @@ function CreateInflowActionModal() {
                                                             </label>
                                                             <input
                                                                   type="text"
-                                                                  //     value={newAction.actionName}
+                                                                  value={inflowActions.ad_code ?? ""}
                                                                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                                                   placeholder="aa001"
+                                                                  onChange={(e)=>{
+                                                                        setInflowActions((prev)=>({
+                                                                              ...prev,
+                                                                              ad_code: e.target.value
+                                                                        }))
+                                                                  }}
                                                             />
                                                       </div>
                                                 </div>
@@ -145,9 +181,14 @@ function CreateInflowActionModal() {
                                                       <div>
                                                             <label className="block text-sm font-medium text-gray-700 mb-2 text-left">フォルダ選択</label>
                                                             <select
-                                                                  value={newAction.folderId}
-                                                                  onChange={(e) => setNewAction({...newAction, folderId: e.target.value})}
-                                                                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                                  value={inflowActions.inflow_folder_id ?? ""}
+                                                                  onChange={(e)=>{
+                                                                        setInflowActions((prev)=>({
+                                                                              ...prev,
+                                                                              inflow_folder_id: e.target.value
+                                                                        }))
+                                                                  }}
+                                                                  className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" style={{ maxHeight: '200px', overflowY: 'auto' }}
                                                             >
                                                                   <option value="">フォルダを選択してください（任意）</option>
                                                                   {inflowFolders.map(folder => (
@@ -158,20 +199,7 @@ function CreateInflowActionModal() {
                                                             </select>
                                                       </div>
                                                 
-                                                      {/* 選択中のフォルダ表示 */}
-                                                      {newAction.folderId && (
-                                                            <div className="mt-3">
-                                                                  {(() => {
-                                                                        const selectedFolder = inflowFolders.find(f => f.id === parseInt(newAction.folderId))
-                                                                        return selectedFolder ? (
-                                                                              <div className="flex items-center p-3 bg-gray-50 rounded-md">
-                                                                                    <div className="w-4 h-4 rounded-full mr-3" style={{ backgroundColor: selectedFolder.color }}/>
-                                                                                    <span className="text-sm font-medium text-gray-900">{selectedFolder.name}</span>
-                                                                              </div>
-                                                                        ) : null
-                                                                  })()}
-                                                            </div>
-                                                      )}
+   
                                                       <InflowFolderCreate/>
                                                 </div>
                                           </>
@@ -197,14 +225,14 @@ function CreateInflowActionModal() {
                                     ) : (
                                           <>
                                                 <button 
-                                                      // onClick={(e)=> handleSubmit(e)}
-                                                      // disabled={isPending}
+                                                      onClick={(e)=> handleSubmit(e)}
+                                                      disabled={isCreating}
                                                       className="flex-1 px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed"
                                                 >
                                                       <div className="flex items-center justify-center">
-                                                            {/* {isPending&&(
+                                                            {isCreating&&(
                                                                   <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>  
-                                                            )} */}
+                                                            )}
                                                             
                                                             作成
                                                       </div>
@@ -223,7 +251,7 @@ function CreateInflowActionModal() {
                   </div>
 
                   {/* タグ選択モーダル */}
-                  {showTagModal && <ChooseTagModal  setShowTagModal={setShowTagModal}/>}
+                  {showTagModal && <ChooseTagModal  setShowTagModal={setShowTagModal} setData={setInflowActions} selectedTags={inflowActions["tags"]}/>}
             </>
       )
 }

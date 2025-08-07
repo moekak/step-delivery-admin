@@ -42,7 +42,7 @@ export function useCreateInflowFolder(){
 
                   console.log(data.data);
                   // const newTagFolders = data.data //新しく取得したタグフォルダデータ
-                  
+                  setInflowFolders(data.data)
                   setSuccessMessage(data.message)
                   // setTagFolder(newTagFolders)
                   // setErrors([])

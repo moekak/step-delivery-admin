@@ -6,11 +6,8 @@ import { Skeleton } from '@mui/material'
 function InflowFolderCreate() {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const {id} = useParams()
-      const [inflowTag, setInflowTag] = useState({account_id: id})
+      const [inflowTag, setInflowTag] = useState({account_id: id, inflow_folder: ""})
       const {createInflowFolder,isCreating,fetchInflowFolder} = useCreateInflowFolder()
-      // const { createTagFolder, isCreating} = useCreateTagFolder()
-      // const [newTagFolder, setNewTagFolder] = useState("")
-      // const {id} = useParams()
 
       const handleSubmit = (e) =>{
             e.preventDefault()
@@ -46,6 +43,7 @@ function InflowFolderCreate() {
                                                 inflow_folder: e.target.value
                                           }));
                                     }}
+                                    value={inflowTag["inflow_folder"]}
                                     disabled={isCreating}
                                     maxLength={50}
                                     minLength={1}
@@ -53,7 +51,10 @@ function InflowFolderCreate() {
                               <button
                                     type="button"
                                     className="flex items-center px-3 py-2 text-sm bg-primary text-white rounded-md hover:bg-primary-600 transition-colors disabled:bg-gray-300"
-                                    onClick={handleSubmit}
+                                    onClick={(e)=>{
+                                          handleSubmit(e)
+                                          setInflowTag({account_id: id, inflow_folder: ""})
+                                    }}
                                     disabled={isCreating}
                               >
                                     {isCreating && (
@@ -67,6 +68,7 @@ function InflowFolderCreate() {
                                     onClick={()=>{
                                           // setNewTagFolder("")
                                           setIsCreatingFolder(false)
+                                          setInflowTag({account_id: id, inflow_folder: ""})
                                     }}
                               >
                                     キャンセル
