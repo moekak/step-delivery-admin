@@ -107,7 +107,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                             <div className="text-sm font-medium text-gray-900">{action.ad_code}</div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap">
-                                                            <div className="text-sm font-medium text-gray-900">{action.addedCount}人</div>
+                                                            <div className="text-sm font-medium text-gray-900">{action.chat_user_details.length}人</div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{action.created_at_formatted}</td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

@@ -13,16 +13,10 @@ export const useUserContext = () =>{
 }
 
 export const UserProvider =({children}) =>{
-      const id = useParams()
-
-      
       const [users, setUsers] = useState([])
       const [originalUsers, setOriginalUsers] = useState([])
       const [selectedUser, setSelectedUser] = useState(null)
       const [action, setAction] = useState("")
-      const [prefix, setPrefix] = useState({account_id: id})
-      const [isNewPrefix, setIsNewPrefix] = useState(true)
-
 
       const value = {
             users,
@@ -32,9 +26,6 @@ export const UserProvider =({children}) =>{
             action,
             setAction,
             setOriginalUsers, originalUsers,
-            prefix, setPrefix,
-            isNewPrefix,
-            setIsNewPrefix
       }
       
             return (

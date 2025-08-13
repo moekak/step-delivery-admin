@@ -1,14 +1,15 @@
-import { useUserContext } from "../context/UserContext"
+
 import { useMutation } from "@tanstack/react-query"
 import { API_ENDPOINTS } from "../../../config/config"
 import { apiClient } from "../../../services/ApiClient"
 import { useCommonContext } from "../../../context/CommonContext"
 import { useParams } from "react-router-dom"
+import { useAccountContext } from "../context/useAccount"
 
 export function useUserCodeSetting(){
       const {fetch} = apiClient()
       const {errorProcess, setSuccessMessage, setOpenModal, setErrors, directToLogin} = useCommonContext()
-      const {isNewPrefix} = useUserContext()
+      const {isNewPrefix} = useAccountContext()
       const {id} = useParams()
 
       // 顧客コードの先頭に文字を作成
@@ -28,6 +29,8 @@ export function useUserCodeSetting(){
                   errorProcess(error)
             },
             onSuccess: (data)=>{
+                  console.log(data);
+                  
                   setOpenModal(false)
                   setSuccessMessage(data.message)
                   setTimeout(() => {

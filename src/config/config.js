@@ -1,3 +1,5 @@
+
+// 本番
 // export const API_ENDPOINTS = {
 //       GET_TAGS_BY_FOLDER: "https://chat-api.tokyo/api/get/tags/folder",
 //       GET_TAGS: "https://chat-api.tokyo/api/get/tags",
@@ -18,6 +20,8 @@
 //       GET_PREFIX: "https://chat-api.tokyo/api/get/customer/code",
 //       CREATE_INFLOW_FOLDER: "https://chat-api.tokyo/api/create/infow/folder",
 // };
+
+// 開発
 export const API_ENDPOINTS = {
       GET_TAGS_BY_FOLDER: "https://step-api.tokyo/api/get/tags/folder",
       GET_TAGS: "https://step-api.tokyo/api/get/tags",
@@ -41,5 +45,8 @@ export const API_ENDPOINTS = {
       CREATE_INFLOW_ACTIONS: "https://step-api.tokyo/api/create/inflow/action",
       GET_INFLOW_ACTIONS: "https://step-api.tokyo/api/get/inflow/actions",
       UPDATE_INFLOW_ACTIONS: "https://step-api.tokyo/api/update/inflow/action",
+      CREATE_LIFF: "https://step-api.tokyo/api/create/liff",
+      UPDATE_LIFF: "https://step-api.tokyo/api/update/liff",
+      GET_LIFF: "https://step-api.tokyo/api/get/liff",
 };
 

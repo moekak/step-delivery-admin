@@ -10,7 +10,7 @@ import SearchFilterUI from './SearchFilterUI'
 import { useCommonContext } from '../../../context/CommonContext'
 import { useUserSearchContext } from '../context/UserSearchContext'
 import ErrorDialog from '../../../components/ui/ErrorDialog'
-import UserIdSettingModal from './modal/UserIdSettingModal'
+
 
 // メインコンポーネント
 function UserManagement() {
@@ -54,13 +54,26 @@ function UserManagement() {
                                                 <button
                                                       onClick={()=> {
                                                             setOpenModal(true)
-                                                            setModalMenu("userId")
+                                                            setModalMenu("prefix")
                                                       }}
                                                       className="flex items-center gap-2 px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
                                                       title="顧客コード設定"
                                                 >
-                                                      <i className="fas fa-cog text-sm"></i>
+                                                      <i className="fas fa-id-card text-sm"></i>
                                                       <span className="hidden sm:inline">顧客コード設定</span>
+                                                </button>
+
+                                                {/* LIFF設定ボタン */}
+                                                <button
+                                                      onClick={()=> {
+                                                            setOpenModal(true)
+                                                            setModalMenu("liff")
+                                                      }}
+                                                      className="flex items-center gap-2 px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors"
+                                                      title="LIFF ID設定"
+                                                >
+                                                      <i className="fas fa-mobile-alt text-sm"></i>
+                                                      <span className="hidden sm:inline">LIFF設定</span>
                                                 </button>
                                                 
                                                 {/* 更新ボタン */}
@@ -177,9 +190,6 @@ function UserManagement() {
                   )}
                   {openModal && modalMenu === "userEdit" && (
                         <UserEditModal />
-                  )}
-                  {openModal && modalMenu === "userId" && (
-                        <UserIdSettingModal/>
                   )}
             </div>
       )

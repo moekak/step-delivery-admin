@@ -1,48 +1,49 @@
 import { useMutation } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
-import { useUserContext } from "../context/UserContext";
+import { useUserContext } from "../../user/context/UserContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useAccountContext } from "../context/useAccount";
 
-export function useUserCodeFetch(){
+export function useLiffFetch(){
       const id = useParams()
       const data = {"account_id": id}
       const {fetch} = apiClient()
-      const {setPrefix, setIsNewPrefix} = useUserContext()
+      const {setLiff, setIsNewLiff} = useAccountContext()
       const {setIsFetchError, directToLogin} = useCommonContext()
 
 
       // ユーザー一覧を取得する
-      const fetchUsers = async() =>{
-            const response = await fetch(API_ENDPOINTS.GET_PREFIX, data)
+      const fetchLiff = async() =>{
+            const response = await fetch(API_ENDPOINTS.GET_LIFF, data)
             return response.data
       }
 
-      const {isPending: isFetching, mutate: fetchPrefix} = useMutation({
-            mutationFn: fetchUsers,
+      const {isPending: isLiffFetching, mutate: fetchLiffFn} = useMutation({
+            mutationFn: fetchLiff,
 
             onError: (error)=>{
                   directToLogin(error, id)
                   setIsFetchError(true)
             },
             onSuccess: (data)=>{
-                  setIsFetchError(false)
-                  if(!data.data){
-                        setIsNewPrefix(true)
+                  console.log(data);
+                  const liff = data.data.liff_id
+                  
+                  if(data.data.length == 0){
+                        setIsNewLiff(true)
                         return
                   }
                   
-                  const prefix = data.data.chat_user_code_prefix.prefix
-                  const prefixId = data.data.chat_users_code_prefix_id
-                  setIsNewPrefix(false)
-                  setPrefix({account_id: id, prefix: prefix, prefixId:prefixId})
+                  setIsNewLiff(false)
+                  setLiff({account_id: id, liff_id: liff})
             }
       })
 
       return {
-            isFetching,
-            fetchPrefix,
+            isLiffFetching,
+            fetchLiffFn,
       }
 
 }
