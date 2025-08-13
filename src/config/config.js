@@ -18,7 +18,14 @@
 //       CREATE_CUSTOMER_CODE: "https://chat-api.tokyo/api/create/customer/code",
 //       UPDATE_CUSTOMER_CODE: "https://chat-api.tokyo/api/update/customer/code",
 //       GET_PREFIX: "https://chat-api.tokyo/api/get/customer/code",
-//       CREATE_INFLOW_FOLDER: "https://chat-api.tokyo/api/create/infow/folder",
+//       CREATE_INFLOW_FOLDER: "https://chat-api.tokyo/api/create/inflow/folder",
+//       GET_INFLOW_FOLDERS: "https://chat-api.tokyo/api/inflow/folders",
+//       CREATE_INFLOW_ACTIONS: "https://chat-api.tokyo/api/create/inflow/action",
+//       GET_INFLOW_ACTIONS: "https://chat-api.tokyo/api/get/inflow/actions",
+//       UPDATE_INFLOW_ACTIONS: "https://chat-api.tokyo/api/update/inflow/action",
+//       CREATE_LIFF: "https://chat-api.tokyo/api/create/liff",
+//       UPDATE_LIFF: "https://chat-api.tokyo/api/update/liff",
+//       GET_LIFF: "https://chat-api.tokyo/api/get/liff",
 // };
 
 // 開発
