@@ -9,10 +9,9 @@ import { useParams } from "react-router-dom";
 import { useInflowActionCreateContext } from "../context/InflowActionCreateContext";
 
 export function useCreateInflowFolder(){
-      const [isFetchingData, setIsFetchingData] = useState(true)
-      const {setErrors, setSuccessMessage, errorProcess,directToLogin} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess,directToLogin, token} = useCommonContext()
       const {setInflowFolders} = useInflowActionCreateContext()
-      const {fetch} = apiClient()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
 
       // 新規タグフォルダを作成する
@@ -64,8 +63,6 @@ export function useCreateInflowFolder(){
                   const folders = data.data
                   setInflowFolders(folders)
                   
-                  // setTagFolder(folders)
-                  // setIsFetchingData(false)
                   setErrors([])
             }
       })
@@ -73,7 +70,6 @@ export function useCreateInflowFolder(){
 
 
       return {
-            isFetchingData,
             createInflowFolder,
             isCreating,
             isFetching,

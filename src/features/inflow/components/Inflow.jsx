@@ -35,7 +35,7 @@ function Inflow() {
             
                   <div className="flex-1 flex flex-col overflow-hidden">
                          {/* ヘッダー */}
-                        <InflowActionHeader/>
+                        <InflowActionHeader fetchInflowAction={fetchInflowAction} isFetching={isFetching}/>
 
                         {/* メインコンテンツ */}
                         <div className="flex-1 overflow-y-auto bg-gray-50">

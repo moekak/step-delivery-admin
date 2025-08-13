@@ -9,11 +9,11 @@ import { useCommonContext } from "../../../context/CommonContext";
 
 
 export function useDeleteTagFolder(){
-      const {setSuccessMessage,setOpenModal, errorProcess, directToLogin} = useCommonContext()
+      const {setSuccessMessage,setOpenModal, errorProcess, directToLogin, token} = useCommonContext()
       const {selectedTagId,setTags, setSelectedTagId, setIsTagFolderDeleteSuccess, setOriginalTags, setIsSearching } = useTagCommonContext()
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
+      const {fetch} = apiClient(token)
 
 
       const destroyTag = async() =>{

@@ -20,7 +20,6 @@ import { CommonProvider } from './context/CommonContext'
 import NotFound from './components/ui/NotFound'
 import NotFoundPage from './components/ui/NotFound'
 import { InflowActionCreateProvider } from './features/inflow/context/InflowActionCreateContext'
-import { InflowActionEditProvider } from './features/inflow/context/InflowActionEditContext'
 import Account from './features/account/components/Account'
 import { AccountProvider } from './features/account/context/useAccount'
 
@@ -38,7 +37,6 @@ function App() {
                   <UserSearchProvider>
                   <InflowActionCreateProvider>
                   <InflowActionProvider>
-                  <InflowActionEditProvider>
                   <AccountProvider>
                         <Routes>
                               <Route path="/login/:id" element={<Login/>}/>
@@ -80,7 +78,6 @@ function App() {
                               <Route path="*" element={<NotFoundPage />} />
                         </Routes> 
                   </AccountProvider>
-                  </InflowActionEditProvider>
                   </InflowActionProvider>
                   </InflowActionCreateProvider>
                   </UserSearchProvider> 

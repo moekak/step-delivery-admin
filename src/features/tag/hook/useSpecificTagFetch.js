@@ -7,12 +7,11 @@ import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
 
 export function useSpecificTagFetch(type){
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
       const {selectedTagId, setSendingTagData, setDeleteTag, setTagLength, setDescriptionLength, setIsSearching } = useTagCommonContext()
-      const {setIsFetchError, setOpenModal,directToLogin} = useCommonContext()
-
+      const {setIsFetchError, setOpenModal,directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
 
       // タグデータを取得する
       const fetchSpecificTag = async() =>{

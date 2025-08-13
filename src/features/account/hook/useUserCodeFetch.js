@@ -7,11 +7,11 @@ import { useCommonContext } from "../../../context/CommonContext";
 import { useAccountContext } from "../context/useAccount";
 
 export function useUserCodeFetch(){
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
+      const {setIsFetchError, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
       const {setPrefix, setIsNewPrefix} = useAccountContext()
-      const {setIsFetchError, directToLogin} = useCommonContext()
 
 
       // ユーザー一覧を取得する

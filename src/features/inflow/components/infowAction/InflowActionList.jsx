@@ -1,14 +1,11 @@
-import React, { useRef, useState } from 'react'
+import  { useRef } from 'react'
 import { useCommonContext } from '../../../../context/CommonContext';
 import { useInflowActionContext } from '../../context/InflowActionContext';
-import { useInflowActionEditContext } from '../../context/InflowActionEditContext';
 
 
 function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
       const {setOpenModal, setModalMenu, setOpenMenu, openMenu, menuId, setMenuId} = useCommonContext()
-      const {setSelectedInflowAction} = useInflowActionEditContext()
-      const [collapsedFolders, setCollapsedFolders] = useState(new Set());
-      const {setActiveTab } = useInflowActionContext()
+      const {setActiveTab,setSelectedInflowAction } = useInflowActionContext()
 
       const timeoutRef = useRef(null);
 
@@ -161,6 +158,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                                                                 setActiveTab("detail")
                                                                                                 setOpenMenu(false);
                                                                                                 setMenuId(null);
+                                                                                                setSelectedInflowAction(action)
                                                                                           }}
                                                                                           className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
                                                                                     >

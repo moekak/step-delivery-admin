@@ -1,26 +1,22 @@
 import { useMutation } from "@tanstack/react-query";
-import { useState } from "react";
-
-
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
 import { useParams } from "react-router-dom";
-import { useInflowActionCreateContext } from "../context/InflowActionCreateContext";
 import { useInflowActionContext } from "../context/InflowActionContext";
 
-export function useFetchInflowAction(){
-      const {setErrors, errorProcess,directToLogin} = useCommonContext()
-      const {setInflowActionsData} = useInflowActionContext()
-      const {fetch} = apiClient()
+export function useFetchInflowAction(type=null){
+      const {setErrors, errorProcess,directToLogin, token} = useCommonContext()
+      const {setInflowActionsData,setInflowActionDetail, selectedInflowAction} = useInflowActionContext()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
-      const data = {account_id: id}
 
-
+      const url = type === "byDate" ? API_ENDPOINTS.GET_INFLOW_ACTIONS_BY_DATE : API_ENDPOINTS.GET_INFLOW_ACTIONS_BY_FOLDER
+      const data = type === "byDate" ? {account_id: id, inflow_action_id:selectedInflowAction.id}: {account_id: id}
 
       // 流入アクションデータを取得する
       const fetchInflowActionsByAccount = async() =>{
-            const response = await fetch(API_ENDPOINTS.GET_INFLOW_ACTIONS_BY_FOLDER, data)
+            const response = await fetch(url, data)
             return response.data
       }
 
@@ -34,8 +30,13 @@ export function useFetchInflowAction(){
             onSuccess: (data)=>{
                   console.log(data);
                   const inflowActions = data.data
-                  setInflowActionsData(inflowActions)
-                  setInflowFolders(inflowActions)
+
+                  if(type === "byDate"){
+                        setInflowActionDetail(inflowActions) 
+                  }else{
+                        setInflowActionsData(inflowActions)
+                        setInflowFolders(inflowActions)
+                  }
             
                   setErrors([])
             }

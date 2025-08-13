@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react"
-import { Navigate, useParams } from "react-router-dom"
+import { Navigate, useParams, useSearchParams} from "react-router-dom"
 import { checkAuth } from "../../services/AuthService"
 import PageLoading from "../ui/PageLoading"
 
 const PrivateRoute = ({children,  redirectTo = "/login"}) =>{
       const [isAuthenticated, setIsAutenticated] = useState(null)
       const { id } = useParams();
-
+      const [searchParams] = useSearchParams();
+      const token = searchParams.get('token');
       useEffect(()=>{
-            checkAuth().then(user => setIsAutenticated(!!user))
+            checkAuth(token).then(user => setIsAutenticated(!!user))
       }, [])
 
       if (isAuthenticated === null) {

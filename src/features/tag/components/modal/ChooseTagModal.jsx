@@ -9,7 +9,7 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
       const {mutate, isPending} = useTagFetch()
       const {tags, originalTags, setTags} = useTagCommonContext()
       const [searchQuery, setSearchQuery] = useState("")
-      const {setOpenModal, setModalMenu} = useCommonContext()
+      const {setOpenModal, setModalMenu, token} = useCommonContext()
       const navigate = useNavigate();
       const {id} = useParams()
 
@@ -157,7 +157,7 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
                                                                         <button 
                                                                               className="mt-3 text-xs text-blue-600 hover:text-blue-800　inline-flex items-center"
                                                                               onClick={() => {
-                                                                                    navigate(`/tag/${id}`);
+                                                                                    navigate(`/tag/${id}?token=${token}`);
                                                                                     setOpenModal(true)
                                                                                     setModalMenu("tagCreate")
                                                                               }}

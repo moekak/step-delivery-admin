@@ -1,21 +1,33 @@
 import React, { useState } from 'react'
-import { useInflowActionEditContext } from '../../../context/InflowActionEditContext'
 import { useCommonContext } from '../../../../../context/CommonContext'
+import { useInflowActionContext } from '../../../context/InflowActionContext'
 
 function DisplayURL() {
-      const [isCopied, setIsCopied] = useState(false)
-      const {selectedInflowAction, setSelectedInflowAction} = useInflowActionEditContext()
+      const [isURLCopied, setIsURLCopied] = useState(false)
+      const [isAdCodeCopied, setIsAdCodeCopied] = useState(false)
+      const {selectedInflowAction, setSelectedInflowAction} = useInflowActionContext()
       const {setOpenModal, setModalMenu} = useCommonContext()
 
       const handleCopyURL = async () => {
             try {
-                  await navigator.clipboard.writeText(urlData.url)
-                  setIsCopied(true)
-                  setTimeout(() => setIsCopied(false), 2000)
+                  await navigator.clipboard.writeText(selectedInflowAction.url)
+                  setIsURLCopied(true)
+                  setTimeout(() => setIsURLCopied(false), 2000)
             } catch (err) {
                   console.error('URLのコピーに失敗しました:', err)
             }
       }
+      const handleCopyCode = async () => {
+            try {
+                  await navigator.clipboard.writeText(selectedInflowAction.ad_code)
+                  setIsAdCodeCopied(true)
+                  setTimeout(() => setIsAdCodeCopied(false), 2000)
+            } catch (err) {
+                  console.error('URLのコピーに失敗しました:', err)
+            }
+      }
+
+
 
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -50,14 +62,14 @@ function DisplayURL() {
                                                 value={selectedInflowAction.ad_code}
                                           />
                                           <button 
-                                                onClick={handleCopyURL}
+                                                onClick={handleCopyCode}
                                                 className={`absolute top-2 right-2 px-3 py-1 text-xs rounded-md transition-colors ${
-                                                isCopied 
+                                                isAdCodeCopied 
                                                       ? 'bg-green-100 text-green-700 border border-green-300' 
                                                       : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                                                 }`}
                                           >
-                                                {isCopied ? '✓ コピー済み' : 'コピー'}
+                                                {isAdCodeCopied ? '✓ コピー済み' : 'コピー'}
                                           </button>
                                     </div>
                               </div>
@@ -77,12 +89,12 @@ function DisplayURL() {
                                           <button 
                                                 onClick={handleCopyURL}
                                                 className={`absolute top-2 right-2 px-3 py-1 text-xs rounded-md transition-colors ${
-                                                isCopied 
+                                                isURLCopied 
                                                       ? 'bg-green-100 text-green-700 border border-green-300' 
                                                       : 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50'
                                                 }`}
                                           >
-                                                {isCopied ? '✓ コピー済み' : 'コピー'}
+                                                {isURLCopied ? '✓ コピー済み' : 'コピー'}
                                           </button>
                                     </div>
                               </div>

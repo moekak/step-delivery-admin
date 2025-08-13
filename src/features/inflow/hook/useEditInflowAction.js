@@ -7,9 +7,9 @@ import { useInflowActionCreateContext } from "../context/InflowActionCreateConte
 import { useInflowActionContext } from "../context/InflowActionContext";
 
 export function useEditInflowAction(){
-      const {setErrors, setSuccessMessage, errorProcess,directToLogin} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess,directToLogin, token} = useCommonContext()
       const {setInflowActions} = useInflowActionCreateContext()
-      const {fetch} = apiClient()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
       const {setInflowActionsData} = useInflowActionContext()
 

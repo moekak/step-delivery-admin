@@ -55,12 +55,12 @@ function UserManagement() {
                                                 <button
                                                       className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                                                       title="データを更新"
-                                                      onClick={()=> {
+                                                      onClick={() => {
                                                             mutate()
                                                             clearAllFilters()
                                                       }}
                                                 >
-                                                      <i className="fas fa-sync-alt text-sm"></i>
+                                                      <i className={`fas fa-sync-alt text-sm transition-transform duration-500 ${isPending ? 'animate-spin' : ''}`}></i>
                                                       <span className="hidden sm:inline">更新</span>
                                                 </button>
                                           </div>

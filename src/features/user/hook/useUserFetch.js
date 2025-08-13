@@ -6,11 +6,11 @@ import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
 
 export function useUserFetch(){
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
       const {setUsers, setOriginalUsers} = useUserContext()
-      const {setIsFetchError, directToLogin} = useCommonContext()
+      const {setIsFetchError, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
 
       // ユーザー一覧を取得する
       const fetchUsers = async() =>{

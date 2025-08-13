@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTagCommonContext } from '../../features/tag/context/TagCommonContext';
 import { useUserContext } from '../../features/user/context/UserContext';
+import { useCommonContext } from '../../context/CommonContext';
 
 function Menu() {
       const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -9,6 +10,7 @@ function Menu() {
       const navigate = useNavigate();
       const {id} = useParams()
       const {setTags, setOriginalTags} = useTagCommonContext()
+      const {token} = useCommonContext()
 
       const menuItems = [
             // {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
@@ -49,7 +51,7 @@ function Menu() {
                               >
                                     <div
                                           onClick={!item.upcoming ? ()=>{
-                                                navigate(`${item.link}`);
+                                                navigate(`${item.link}?token=${token}`);
                                                 setTags([])
                                                 setOriginalTags([])
                                           } : undefined}

@@ -22,6 +22,8 @@ function UserRow({ user }) {
             }, 100); // 1秒後に閉じる
       };
 
+      console.log(user.tag_users.length);
+      
       return (
             <tr className="hover:bg-gray-50">
                   <td className="px-6 py-4 max-w-[200px]">
@@ -44,7 +46,7 @@ function UserRow({ user }) {
                                     </span>
                               ))}
 
-                              {user.tag_users.length > 3 && (
+                              {user.tag_users.length >= 3 && (
                                     <span className="inline-flex items-center px-2 py-1 text-xs bg-blue-50 text-blue-700 rounded-full font-medium cursor-pointer" onClick={()=>{
                                           setModalMenu("userDetail")
                                           setOpenModal(true)

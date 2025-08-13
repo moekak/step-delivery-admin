@@ -7,8 +7,8 @@ import { useParams } from "react-router-dom"
 import { useAccountContext } from "../context/useAccount"
 
 export function useLiffSetting(){
-      const {fetch} = apiClient()
-      const {errorProcess, setSuccessMessage, setOpenModal, setErrors, directToLogin} = useCommonContext()
+      const {errorProcess, setSuccessMessage, setOpenModal, setErrors, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
       const {isNewLiff} = useAccountContext()
       const {id} = useParams()
 

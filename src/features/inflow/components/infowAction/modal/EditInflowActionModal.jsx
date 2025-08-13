@@ -1,19 +1,19 @@
 import { useState } from "react"
 import CreateBasicInformationModal from "./CreateBasicInformationModal"
 import ChooseTagModal from "../../../../tag/components/modal/ChooseTagModal"
-import { useInflowActionEditContext } from "../../../context/InflowActionEditContext"
 import { useCommonContext } from "../../../../../context/CommonContext"
 import { useParams } from "react-router-dom"
 import { useInflowActionCreateContext } from "../../../context/InflowActionCreateContext"
 import InflowFolderCreate from "./inflowFolderCreate"
 import { useEditInflowAction } from "../../../hook/useEditInflowAction"
+import { useInflowActionContext } from "../../../context/InflowActionContext"
 
 function EditInflowActionModal() {
       const {updateInflowAction, isUpdating} = useEditInflowAction()
       const [showTagModal, setShowTagModal] = useState(false)
       const {setOpenModal, setModalMenu, errors} = useCommonContext()
       const {id} = useParams()
-      const {selectedInflowAction, setSelectedInflowAction} = useInflowActionEditContext()
+      const {selectedInflowAction, setSelectedInflowAction} = useInflowActionContext()
       const {inflowFolders} = useInflowActionCreateContext()
       const [editInflowAction, setEditInflowAction] = useState({
             "action_name" : selectedInflowAction["action_name"],

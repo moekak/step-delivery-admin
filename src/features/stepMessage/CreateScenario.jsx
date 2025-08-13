@@ -1689,7 +1689,7 @@ function CreateScenario() {
           <div className="px-6 py-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
-                <button className="mr-4 text-gray-600 hover:text-gray-900" onClick={()=> navigate("/stepMessage")}>
+                <button className="mr-4 text-gray-600 hover:text-gray-900" onClick={()=> navigate(`/stepMessage?token=${token}`)}>
                   <i className="fas fa-arrow-left"></i>
                 </button>
                 <div>

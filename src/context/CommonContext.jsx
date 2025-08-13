@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 export const CommonContext = createContext()
 
@@ -23,7 +23,8 @@ export const CommonProvider =({children}) =>{
       const [menuId, setMenuId] = useState("")
       const [openMenuId, setOpenMenuId] = useState("")
       const navigate = useNavigate()
-
+      const [searchParams] = useSearchParams();
+      const token = searchParams.get('token');
 
       // 処理失敗時の処理
       const errorProcess = (error) =>{
@@ -53,6 +54,8 @@ export const CommonProvider =({children}) =>{
       
       // 認証失敗時にログイン画面に飛ばす
       const directToLogin = (error, id) =>{
+            console.log("ID" + id);
+            
             const errorCode = error.response.data.error.code
             if(errorCode === "UNAUTHENTICATED") navigate(`/login/${id}`)  
       }
@@ -78,7 +81,8 @@ export const CommonProvider =({children}) =>{
             menuId,
             setMenuId,
             openMenuId,
-            setOpenMenuId
+            setOpenMenuId,
+            token
 
       }
       

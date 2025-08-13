@@ -8,8 +8,8 @@ import { useParams } from "react-router-dom";
 export function useCreateTag(){
       const {setErrors, setSuccessMessage, errorProcess, directToLogin} = useCommonContext()
       const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess, setIsSearching} = useTagCommonContext()
-      const {setSendingTagData, setTags} = useTagCommonContext()
-      const {fetch} = apiClient()
+      const {setSendingTagData, setTags, token} = useTagCommonContext()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
 
       // 新規タグを作成する

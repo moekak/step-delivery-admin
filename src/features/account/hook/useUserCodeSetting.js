@@ -7,8 +7,8 @@ import { useParams } from "react-router-dom"
 import { useAccountContext } from "../context/useAccount"
 
 export function useUserCodeSetting(){
-      const {fetch} = apiClient()
-      const {errorProcess, setSuccessMessage, setOpenModal, setErrors, directToLogin} = useCommonContext()
+      const {errorProcess, setSuccessMessage, setOpenModal, setErrors, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
       const {isNewPrefix} = useAccountContext()
       const {id} = useParams()
 

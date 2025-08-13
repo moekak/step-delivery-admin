@@ -7,11 +7,11 @@ import { useCommonContext } from "../../../context/CommonContext";
 import { useAccountContext } from "../context/useAccount";
 
 export function useLiffFetch(){
-      const id = useParams()
+      const {id}= useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
       const {setLiff, setIsNewLiff} = useAccountContext()
-      const {setIsFetchError, directToLogin} = useCommonContext()
+      const {setIsFetchError, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
 
 
       // ユーザー一覧を取得する
