@@ -11,10 +11,11 @@ import CreateInflowActionModal from './infowAction/modal/CreateInflowActionModal
 import EditInflowActionModal from './infowAction/modal/EditInflowActionModal'
 import { useCommonContext } from '../../../context/CommonContext'
 import { useFetchInflowAction } from '../hook/useFetchInflowAction'
+import DisplayURL from './infowAction/modal/DisplayURL'
 
 function Inflow() {
       const {openModal, modalMenu} = useCommonContext()
-      const {selectedAction, searchQuery, setSearchQuery, activeTab,  showCreateModal, tags,  showActionTagModal} = useInflowActionContext()
+      const {selectedAction, searchQuery, setSearchQuery, activeTab} = useInflowActionContext()
       const {fetchInflowAction, isFetching} = useFetchInflowAction()
       const {inflowActionsData} = useInflowActionContext()
 
@@ -69,6 +70,9 @@ function Inflow() {
 
                   {/* タグ編集モーダル */}
                   {openModal && modalMenu === "inflowActionEdit" && <EditInflowActionModal/>}
+
+                  {/* URL表示モーダル */}
+                  {openModal && modalMenu === "inflowURL" && <DisplayURL/>}
 
                   {/* アクション作成モーダル */}
                   {openModal && modalMenu === "createInflowAction" && <CreateInflowActionModal/>}

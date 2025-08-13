@@ -50,31 +50,6 @@ function UserManagement() {
                                           </div>
                                            {/* 右側のアクションボタン */}
                                           <div className="flex items-center gap-3">
-                                                {/* 顧客コード設定ボタン */}
-                                                <button
-                                                      onClick={()=> {
-                                                            setOpenModal(true)
-                                                            setModalMenu("prefix")
-                                                      }}
-                                                      className="flex items-center gap-2 px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
-                                                      title="顧客コード設定"
-                                                >
-                                                      <i className="fas fa-id-card text-sm"></i>
-                                                      <span className="hidden sm:inline">顧客コード設定</span>
-                                                </button>
-
-                                                {/* LIFF設定ボタン */}
-                                                <button
-                                                      onClick={()=> {
-                                                            setOpenModal(true)
-                                                            setModalMenu("liff")
-                                                      }}
-                                                      className="flex items-center gap-2 px-4 py-2 text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors"
-                                                      title="LIFF ID設定"
-                                                >
-                                                      <i className="fas fa-mobile-alt text-sm"></i>
-                                                      <span className="hidden sm:inline">LIFF設定</span>
-                                                </button>
                                                 
                                                 {/* 更新ボタン */}
                                                 <button

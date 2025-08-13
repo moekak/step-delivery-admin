@@ -10,7 +10,7 @@ import { useInflowActionCreateContext } from "../context/InflowActionCreateConte
 import { useInflowActionContext } from "../context/InflowActionContext";
 
 export function useFetchInflowAction(){
-      const {setErrors, setSuccessMessage, errorProcess,directToLogin} = useCommonContext()
+      const {setErrors, errorProcess,directToLogin} = useCommonContext()
       const {setInflowActionsData} = useInflowActionContext()
       const {fetch} = apiClient()
       const {id} = useParams()
@@ -20,7 +20,7 @@ export function useFetchInflowAction(){
 
       // 流入アクションデータを取得する
       const fetchInflowActionsByAccount = async() =>{
-            const response = await fetch(API_ENDPOINTS.GET_INFLOW_ACTIONS, data)
+            const response = await fetch(API_ENDPOINTS.GET_INFLOW_ACTIONS_BY_FOLDER, data)
             return response.data
       }
 

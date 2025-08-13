@@ -7,6 +7,7 @@ function InflowActionMainContent({isFetching}) {
       const {inflowActionsData} = useInflowActionContext()
       const [collapsedFolders, setCollapsedFolders] = useState(new Set());
       const [count, setCount] = useState(0)
+      const [userCount, setUserCount] = useState(0)
 
       useEffect(()=>{
             console.log(inflowActionsData);
@@ -21,6 +22,20 @@ function InflowActionMainContent({isFetching}) {
             });
                         
       }, [inflowActionsData])
+
+      useEffect(() => {
+            setUserCount(() => {
+                  return Object.entries(inflowActionsData).reduce((acc, [, data]) => {
+                        // data は配列（例: [folder1, folder2...]）
+                        return acc + data.reduce((folderAcc, currentData) => {
+                              return folderAcc + currentData.inflow_actions.reduce((inflowAcc, inflowData) => {
+                                    return inflowAcc + (inflowData.chat_user_details?.length || 0);
+                              }, 0);
+                        }, 0);
+                  }, 0);
+            });
+      }, [inflowActionsData]);
+
 
       const toggleFolder = (folderName) => {
             const newCollapsed = new Set(collapsedFolders);
@@ -161,7 +176,7 @@ function InflowActionMainContent({isFetching}) {
                                           <div className="flex items-center justify-between">
                                                 <div>
                                                       <p className="text-sm text-gray-600">総追加ユーザー</p>
-                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">100人</p>
+                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">{userCount}人</p>
                                                 </div>
                                                 <i className="fas fa-users text-gray-400 text-xl"></i>
                                           </div>

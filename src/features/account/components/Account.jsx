@@ -142,7 +142,7 @@ function Account() {
                                                                         <Skeleton variant="rectangular" width="100%" height={48} className="rounded-lg" />
                                                                   </div>
                                                             ) : (
-                                                                  <form>
+                                                                  <div>
                                                                         <p className="text-sm text-gray-600 mb-6">顧客コード生成時に使用する番組別の頭文字（2文字）を設定してください。</p>
                                                                         
                                                                         {/* 顧客コード構成の説明 */}
@@ -182,7 +182,7 @@ function Account() {
                                                                                           className={`w-full px-4 py-3 border rounded-lg text-left text-sm font-mono tracking-widest uppercase transition-colors
                                                                                           ${prefixError ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-200'} focus:outline-none focus:ring-2`}
                                                                                           maxLength={2}
-                                                                                          disabled={isPrefixPending || isFetching || isLiffFetching}
+                                                                                          disabled={isPrefixPending || isFetching || isLiffFetching || isCreatingLiff}
                                                                                     />
                                                                                     
                                                                                     {prefixError && (
@@ -213,8 +213,8 @@ function Account() {
 
                                                                         <div className="flex justify-end">
                                                                               <button 
-                                                                                    onClick={()=> handlePrefixSubmit(e)}
-                                                                                    disabled={isPrefixPending || isFetching || isLiffFetching || !prefix["prefix"] || prefix["prefix"].length !== 2}
+                                                                                    onClick={(e)=> handlePrefixSubmit(e)}
+                                                                                    disabled={isPrefixPending || isFetching || isCreatingLiff|| isLiffFetching || !prefix["prefix"] || prefix["prefix"].length !== 2}
                                                                                     className="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
                                                                               >
                                                                                     {isPrefixPending && (
@@ -223,7 +223,7 @@ function Account() {
                                                                                     {isPrefixPending ? '設定中...' : '設定を保存'}
                                                                               </button>
                                                                         </div>
-                                                                  </form>
+                                                                  </div>
                                                             )}
                                                       </div>
                                                 </div>
@@ -318,6 +318,7 @@ function Account() {
                                                                                           className={`w-full px-4 py-3 border rounded-lg text-left text-sm font-mono tracking-wide transition-colors
                                                                                           ${liffError ? 'border-red-300 focus:border-red-500 focus:ring-red-200' : 'border-gray-300 focus:border-blue-500 focus:ring-blue-200'} focus:outline-none focus:ring-2`}
                                                                                           maxLength={19}
+                                                                                          disabled={isCreatingLiff || isPrefixPending}
                                                                                     />
                                                                                     
                                                                                     {liffError && (
@@ -361,10 +362,13 @@ function Account() {
                                                                               <button 
                                                                                     type="submit"
                                                                                     onClick={(e)=>handleLiffSubmit(e)}
-                                                                                    disabled={!liff["liff_id"] || liffError}
+                                                                                    disabled={!liff["liff_id"] || liffError || isCreatingLiff || isPrefixPending}
                                                                                     className="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors disabled:bg-gray-300 disabled:cursor-not-allowed flex items-center gap-2"
                                                                               >
-                                                                                    設定を保存
+                                                                                    {isCreatingLiff && (
+                                                                                          <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>  
+                                                                                    )}
+                                                                                    {isCreatingLiff ? '設定中...' : '設定を保存'}
                                                                               </button>
                                                                         </div>
                                                                   </form>

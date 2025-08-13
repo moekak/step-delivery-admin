@@ -29,6 +29,8 @@ export function useTagFetch(type = null){
             },
             
             onSuccess: (data)=>{
+                  console.log(data);
+                  
                   setIsSearching(false)
                   const tags = data.data
                   setIsFetchError(false)

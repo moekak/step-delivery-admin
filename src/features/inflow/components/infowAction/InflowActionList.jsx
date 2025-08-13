@@ -34,31 +34,31 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
       return (
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
                   {/* フォルダヘッダー */}
-                  <div className="bg-blue-50 border-b border-blue-100 px-6 py-4">
-                        <div className="flex items-center justify-between">
-                              <div className="flex items-center">
-                                    <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
-                                          <i className="fas fa-folder text-blue-600"></i>
-                                    </div>
-                                    <h3 className="text-lg font-semibold text-blue-900">{folderName}</h3>
-                                    <span className="ml-3 text-sm text-blue-600 bg-blue-100 px-3 py-1 rounded-full">
+                  <div className="bg-blue-50 border-b border-blue-100 px-6 py-3">
+                        <div className="flex items-center justify-between relative
+                        ">
+                              <div className="flex items-center sticky top-0">
+                                    <h3 className="text-sm font-semibold text-blue-900">{folderName}</h3>
+                                    <span className="ml-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">
                                           {actionList[0]["inflow_actions"].length}個のアクション
                                     </span>
                               </div>
                               <div className="flex items-center gap-2">
                                     <button 
-                                          className="text-blue-500 hover:text-red-600 text-sm transition-colors duration-200 p-2 rounded hover:bg-blue-100"
+                                          className="text-blue-500 hover:text-red-600 text-xs transition-colors duration-200 p-1 rounded hover:bg-blue-100"
                                           onClick={() => alert(`${folderName}フォルダを削除`)}
                                           title="フォルダを削除"
                                     >
                                           <i className="fas fa-trash"></i>
                                     </button>
+
+                                    {/* 折りたたみボタン */}
                                     <button 
-                                          className="text-blue-600 hover:text-blue-800 text-sm transition-transform duration-200 p-2 rounded hover:bg-blue-100"
+                                          className="text-blue-600 hover:text-blue-800 text-xs transition-transform duration-200 p-1 rounded hover:bg-blue-100"
                                           onClick={() => toggleFolder(folderName)}
                                           title={isCollapsed ? 'フォルダを展開' : 'フォルダを折りたたむ'}
                                     >
-                                          <i className={`fas fa-chevron-down transform transition-transform duration-300 ${isCollapsed ? '-rotate-90' : 'rotate-0'}`}></i>
+                                          <i className={`fas fa-chevron-down transform ${isCollapsed ? '-rotate-90' : 'rotate-0'}`}></i>
                                     </button>
                               </div>
                         </div>
@@ -131,7 +131,13 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                                         >
                                                                               <div className="py-1">
                                                                                     <button
-                                                                                          onClick={() => handleShowUrl(action)}
+                                                                                          onClick={() => {
+                                                                                                setModalMenu("inflowURL")
+                                                                                                setOpenModal(true)
+                                                                                                setSelectedInflowAction(action)
+                                                                                                setOpenMenu(false);
+                                                                                                setMenuId(null);
+                                                                                          }}
                                                                                           className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
                                                                                     >
                                                                                           <i className="fas fa-link mr-3 text-purple-600"></i>
