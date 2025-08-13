@@ -12,7 +12,7 @@ function Menu() {
 
       const menuItems = [
             // {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
-            {icon: 'fa-users', label: 'アカウント管理',  link: `/account/${id}` },
+            {icon: 'fa-user-cog', label: 'アカウント管理',  link: `/account/${id}` },
             {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
             {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
             {icon: 'fa-paper-plane', label: '流入アクション', link: `/inflow/${id}` },
