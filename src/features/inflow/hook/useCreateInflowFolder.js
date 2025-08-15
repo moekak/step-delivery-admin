@@ -7,12 +7,14 @@ import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
 import { useParams } from "react-router-dom";
 import { useInflowActionCreateContext } from "../context/InflowActionCreateContext";
+import { useInflowActionSearchContext } from "../context/InflowActionSearchContext";
 
 export function useCreateInflowFolder(){
       const {setErrors, setSuccessMessage, errorProcess,directToLogin, token} = useCommonContext()
       const {setInflowFolders} = useInflowActionCreateContext()
       const {fetch} = apiClient(token)
       const {id} = useParams()
+      const {setIsSearching} = useInflowActionSearchContext()
 
       // 新規タグフォルダを作成する
       const submitInflowFolder = async(data) =>{
@@ -33,7 +35,7 @@ export function useCreateInflowFolder(){
 
             onError: (error)=>{
                   console.log(error);
-                  
+                  setIsSearching(false)
                   directToLogin(error, id)
                   errorProcess(error)
             },
@@ -43,8 +45,7 @@ export function useCreateInflowFolder(){
                   // const newTagFolders = data.data //新しく取得したタグフォルダデータ
                   setInflowFolders(data.data)
                   setSuccessMessage(data.message)
-                  // setTagFolder(newTagFolders)
-                  // setErrors([])
+                  setIsSearching(false)
                   setTimeout(()=>{
                         setSuccessMessage("")
                   }, 3000)

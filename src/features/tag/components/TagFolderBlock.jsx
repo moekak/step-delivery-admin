@@ -76,7 +76,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                       {tag.description || '-'}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                      {tag["tag_user"]?.length || 0}人
+                                                      {tag.userCount || 0}人
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                       {tag.created_at_formatted}

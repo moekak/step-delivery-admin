@@ -54,8 +54,6 @@ export const CommonProvider =({children}) =>{
       
       // 認証失敗時にログイン画面に飛ばす
       const directToLogin = (error, id) =>{
-            console.log("ID" + id);
-            
             const errorCode = error.response.data.error.code
             if(errorCode === "UNAUTHENTICATED") navigate(`/login/${id}`)  
       }

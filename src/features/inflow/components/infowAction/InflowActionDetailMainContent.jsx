@@ -1,49 +1,22 @@
 
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { useFetchInflowAction } from '../../hook/useFetchInflowAction'
 import { useEffect, useState } from 'react';
 import { Skeleton } from '@mui/material';
 import { useInflowActionContext } from '../../context/InflowActionContext';
+import InflowActionUserDetailModal from './modal/InflowActionUserDetailModal';
+import { useCommonContext } from '../../../../context/CommonContext';
 
 
 function InflowActionDetailMainContent() {
-      const navigate = useNavigate()
-
       const {fetchInflowAction, isFetching} = useFetchInflowAction("byDate");
-      const [viewCount, setViewCount] = useState(0)
-      const {inflowActionDetail, selectedInflowAction} = useInflowActionContext()
+      const {inflowActionDetail, selectedInflowAction, setActiveTab} = useInflowActionContext()
+      const {setOpenModal, setModalMenu, modalMenu, openModal} = useCommonContext()
+      const [selectedUser, setSelectedUser] = useState()
       useEffect(()=>{
             fetchInflowAction()
       },[])
 
-      // ダミーのアクションデータ
-      const selectedAction = {
-            id: 1,
-            actionName: '新規ユーザー獲得キャンペーン',
-            status: 'active',
-            tags: [
-                  { id: 1, name: 'キャンペーン', color: '#3B82F6' },
-                  { id: 2, name: '重要', color: '#EF4444' }
-            ],
-            createdDate: '2024-01-15'
-      }
-
-      // ダミーの日別統計データ
-      useEffect(()=>{
-            const totalView = Object.entries(inflowActionDetail).map((data)=>{
-                        return data[1][0]["chat_user_details"].reduce((acc, current)=>{
-                              acc += current.access_count
-                              return acc
-                        },0)
-                  })
-            setViewCount(totalView)
-            
-      },[inflowActionDetail])
-
-      useEffect(()=>{
-            console.log(selectedInflowAction);
-            
-      },[selectedInflowAction])
 
       return (
             <div className="max-w-7xl mx-auto">
@@ -84,12 +57,12 @@ function InflowActionDetailMainContent() {
                                                             <td className="px-6 py-4 whitespace-nowrap text-left">
                                                                   <Skeleton variant="text" width={80} height={16} />
                                                             </td>
-                                                            <td className="px-6 py-4 whitespace-nowrap text-center">
+                                                            <td className="px-6 py-3 whitespace-nowrap text-center">
                                                                   <div className="flex justify-center">
                                                                         <Skeleton variant="text" width={64} height={16} />
                                                                   </div>
                                                             </td>
-                                                            <td className="px-6 py-4 whitespace-nowrap text-center">
+                                                            <td className="px-6 py-3 whitespace-nowrap text-center">
                                                                   <div className="flex justify-center">
                                                                         <Skeleton variant="text" width={48} height={16} />
                                                                   </div>
@@ -107,7 +80,7 @@ function InflowActionDetailMainContent() {
                               <div className="mb-8">
                                     <div className="flex items-center justify-between mb-4">
                                           <h1 className="text-2xl font-bold text-gray-900">{selectedInflowAction.action_name}</h1>
-                                          <button className="text-gray-500 hover:text-gray-700" onClick={() => navigate(-1)}>
+                                          <button className="text-gray-500 hover:text-gray-700" onClick={() => setActiveTab("actions")}>
                                                 <i className="fas fa-arrow-left mr-2"></i>
                                                 戻る
                                           </button>
@@ -140,11 +113,28 @@ function InflowActionDetailMainContent() {
                                                 </tr>
                                           </thead>
                                           <tbody className="bg-white divide-y divide-gray-200">
-                                                {Object.entries(inflowActionDetail).map((data) => (
-                                                      <tr className="bg-white">
-                                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 text-left">{data[0]}</td>
-                                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">{viewCount}回</td>
-                                                            <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">{data[1][0]["chat_user_details"]?.length}人</td>
+                                                {Object.entries(inflowActionDetail).map(([date, data], index) => (
+                                                      <tr key={index} className="bg-white hover:bg-gray-50">
+                                                            <td className="px-6 py-3 whitespace-nowrap text-sm font-medium text-gray-900 text-left">{date}</td>
+                                                            <td className="px-6 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
+                                                                  {data.reduce((acc, current)=>{
+                                                                        return acc += current.access_count
+                                                                  },0)}
+                                                            回</td>
+                                                            <td className="px-6 py-3 whitespace-nowrap text-center">
+                                                                  <button 
+                                                                        className="text-blue-600 hover:text-blue-800 hover:underline font-medium"
+                                                                        onClick={() => {
+                                                                              setSelectedUser(data)
+                                                                              // ここに新規追加ユーザー詳細表示のロジックを追加
+                                                                              setModalMenu("inflowActionUserDetail")
+                                                                              setOpenModal(true)
+                                                                        }}
+                                                                        title="新規追加ユーザーの詳細を表示"
+                                                                  >
+                                                                        {data?.length}人
+                                                                  </button>
+                                                            </td>
                                                       </tr>
                                                 ))}
                                           </tbody>
@@ -152,6 +142,7 @@ function InflowActionDetailMainContent() {
                               </div>
                         </>
                   )}
+                  {openModal && modalMenu === "inflowActionUserDetail" && <InflowActionUserDetailModal selectedUser={selectedUser}/>}
             </div>
       )
 }

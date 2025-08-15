@@ -10,9 +10,8 @@ function InflowActionMainContent({isFetching}) {
       const [userCount, setUserCount] = useState(0)
 
       useEffect(()=>{
-            console.log(inflowActionsData);
             setCount(() => {
-                  return Object.entries(inflowActionsData).reduce((acc, [inflowFolder, data]) => {
+                  return Object.entries(inflowActionsData).reduce((acc, [inflowFolder, data]) => {;
                         // 各データの長さを合計
                         acc += data.reduce((folderAcc, currentData) => {
                               return folderAcc + currentData.inflow_actions.length;  // 各要素のinflow_actionsの長さを加算
@@ -47,13 +46,16 @@ function InflowActionMainContent({isFetching}) {
             setCollapsedFolders(newCollapsed);
       };
 
+      console.log(inflowActionsData);
+      
 
       return (
             <>
+
                   {isFetching ? (
                         <>
                               {/* Stats Cards Skeleton */}
-                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                              {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                                     {[...Array(4)].map((_, index) => (
                                           <div key={index} className="bg-white p-6 rounded-lg border border-gray-200">
                                                 <div className="flex items-center justify-between">
@@ -65,7 +67,7 @@ function InflowActionMainContent({isFetching}) {
                                                 </div>
                                           </div>
                                     ))}
-                              </div>
+                              </div> */}
 
                               {/* Action Table Skeleton */}
                               <div className="space-y-6">
@@ -162,7 +164,7 @@ function InflowActionMainContent({isFetching}) {
                         </>
                   ) : (
                         <>
-                              <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                              {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
                                     <div className="bg-white p-6 rounded-lg border border-gray-200">
                                           <div className="flex items-center justify-between">
                                                 <div>
@@ -199,14 +201,14 @@ function InflowActionMainContent({isFetching}) {
                                                 <i className="fas fa-chart-line text-gray-400 text-xl"></i>
                                           </div>
                                     </div>
-                              </div>
+                              </div> */}
 
                               {/* アクションテーブル */}
                               <div className="space-y-6">
                                     {Object.entries(inflowActionsData).length > 0 && (
                                           Object.entries(inflowActionsData).map(([folderName, actionList]) => {
                                                 const isCollapsed = collapsedFolders.has(folderName);
-                                                if(actionList[0]["inflow_actions"].length > 0){
+                                                if(actionList[0] !== undefined &&  actionList[0]["inflow_actions"]?.length > 0){
                                                       return (
                                                             <InflowActionList 
                                                                   key={folderName}

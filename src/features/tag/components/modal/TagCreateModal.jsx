@@ -15,7 +15,7 @@ function TagCreateModal() {
       const {colorOptions} = useTagCommonContext()
       const {mutate, isPending} = useCreateTag()
       
-      const id = useParams()
+      const {id} = useParams()
       const accountId = {"account_id": id}
       const {fetchTagFolder, isFetchingData} = useCreateTagFolder()
 

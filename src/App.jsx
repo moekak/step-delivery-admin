@@ -22,6 +22,7 @@ import NotFoundPage from './components/ui/NotFound'
 import { InflowActionCreateProvider } from './features/inflow/context/InflowActionCreateContext'
 import Account from './features/account/components/Account'
 import { AccountProvider } from './features/account/context/useAccount'
+import { InflowActionSearchProvider } from './features/inflow/context/InflowActionSearchContext'
 
 
 const queryClient = new QueryClient();
@@ -38,7 +39,8 @@ function App() {
                   <InflowActionCreateProvider>
                   <InflowActionProvider>
                   <AccountProvider>
-                        <Routes>
+                  <InflowActionSearchProvider>
+                                                <Routes>
                               <Route path="/login/:id" element={<Login/>}/>
                               {/* <Route path="/:id" element={<Dashboard/>}/> */}
                               <Route path="/tag/:id" 
@@ -77,6 +79,7 @@ function App() {
                                {/* 404 ページを追加 */}
                               <Route path="*" element={<NotFoundPage />} />
                         </Routes> 
+                  </InflowActionSearchProvider>
                   </AccountProvider>
                   </InflowActionProvider>
                   </InflowActionCreateProvider>

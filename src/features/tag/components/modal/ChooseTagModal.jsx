@@ -19,7 +19,6 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
       }, [])
 
       
-      console.log(selectedTags);
       
       // 検索機能
       useEffect(()=>{
@@ -142,10 +141,6 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
                                                             tag.tag_name.toLowerCase().includes(searchQuery.toLowerCase())
                                                       );
 
-
-                                                      console.log(filteredTags);
-                                                      
-                                                      
                                                       if(tags.length == 0 && searchQuery == ""){
                                                             return (
                                                                   <div className="flex flex-col items-center justify-center py-8 text-gray-500">
@@ -218,7 +213,7 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
                                                                         <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.tag_color}} />
                                                                         <span className="text-sm">{tag.tag_name}</span>
                                                                   </div>
-                                                                  <span className="text-xs text-gray-500">{tag.tag_user.length ?? 0}人</span>
+                                                                  <span className="text-xs text-gray-500">{tag.userCount?? 0}人</span>
                                                             </label>
                                                       ));
                                                 })()

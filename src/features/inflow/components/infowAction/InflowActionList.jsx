@@ -22,12 +22,8 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
             }, 100); // 0.1秒後に閉じる
       };
 
-      const handleShowUrl = (action) => {
-            alert(`${action.action_name}のURLを表示`);
-            setOpenMenu(false);
-            setMenuId(null);
-      };
-
+      console.log(actionList.length);
+      
       return (
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
                   {/* フォルダヘッダー */}
@@ -61,7 +57,6 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                         </div>
                   </div>
                   
-                  {/* アクションテーブル */}
                   <div className={`transition-all duration-300 ease-in-out ${isCollapsed ? 'max-h-0 overflow-hidden' : 'max-h-full'}`}>
                         <div className="overflow-x-auto">
                               <table className="min-w-full">
@@ -71,6 +66,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">コード</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">追加数</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">友達追加率</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">作成日</th>
                                                 <th className="relative px-6 py-3"><span className="sr-only">アクション</span></th>
                                           </tr>
@@ -104,7 +100,13 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                             <div className="text-sm font-medium text-gray-900">{action.ad_code}</div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap">
-                                                            <div className="text-sm font-medium text-gray-900">{action.chat_user_details.length}人</div>
+                                                            <div className="text-sm font-medium text-gray-900">{action.addedFriendCount}人</div>
+                                                      </td>
+                                                      <td className="px-6 py-4 whitespace-nowrap">
+                                                            <div className="text-sm font-medium text-gray-900">
+                                                                  {/* 友達追加率の計算 (仮でpage_viewsプロパティがあると仮定) */}
+                                                                  {action.addedFriendPercent}%
+                                                            </div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{action.created_at_formatted}</td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -176,7 +178,9 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                               </table>
                         </div>
                   </div>
+      
             </div>
+            
       );
 }
 

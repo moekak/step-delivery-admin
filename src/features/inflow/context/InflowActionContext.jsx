@@ -14,6 +14,7 @@ export const useInflowActionContext = () =>{
 
 export const InflowActionProvider = ({children})=>{
       const [inflowActionsData, setInflowActionsData] = useState({})
+      const [originalInflowActionsData, setOriginalInflowActionsData] = useState({})
       const [inflowActionDetail, setInflowActionDetail] = useState({})
       const [selectedInflowAction, setSelectedInflowAction] = useState()
       const [activeTab, setActiveTab] = useState("actions")
@@ -52,7 +53,9 @@ export const InflowActionProvider = ({children})=>{
             setInflowActionDetail,
             inflowActionDetail,
             selectedInflowAction,
-            setSelectedInflowAction
+            setSelectedInflowAction,
+            originalInflowActionsData,
+            setOriginalInflowActionsData
       }
 
       return (

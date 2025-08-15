@@ -45,7 +45,7 @@ function InflowAnalysisMainContent() {
                                                             />
                                                             <span className="font-medium">{tag.tag_name}</span>
                                                       </div>
-                                                      <div className="text-2xl font-semibold text-gray-900">{tag.tag_user.length}人</div>
+                                                      <div className="text-2xl font-semibold text-gray-900">{tag.userCount}人</div>
                                                       <div className="text-sm text-gray-500">{tag.inflow_action_tags.length}アクション</div>
                                                 </div>
                                           )

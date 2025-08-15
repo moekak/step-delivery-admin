@@ -6,9 +6,9 @@ import { useCommonContext } from "../../../context/CommonContext";
 import { useParams } from "react-router-dom";
 
 export function useCreateTag(){
-      const {setErrors, setSuccessMessage, errorProcess, directToLogin} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess, directToLogin, token} = useCommonContext()
       const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess, setIsSearching} = useTagCommonContext()
-      const {setSendingTagData, setTags, token} = useTagCommonContext()
+      const {setSendingTagData, setTags} = useTagCommonContext()
       const {fetch} = apiClient(token)
       const {id} = useParams()
 

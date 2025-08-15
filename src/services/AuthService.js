@@ -9,11 +9,6 @@ export const checkAuth = async (token) =>{
                         Authorization: `Bearer ${token}`
                   }
             });
-
-            console.log(token);
-            
-            console.log(response.data);
-            
             return response.data
       }catch(error){
             console.log(error);
