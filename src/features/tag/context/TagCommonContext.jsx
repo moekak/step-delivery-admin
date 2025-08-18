@@ -35,7 +35,6 @@ export const TagCommonProvider = ({children}) =>{
       }
 
 
-
       const [selectedFolderName, setSelectedFolderName] = useState(false)
       const [originalTags, setOriginalTags] = useState([])
       const [totalTagsCount, setTotalTagsCount] = useState(0)

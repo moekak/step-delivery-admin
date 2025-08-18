@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Skeleton } from '@mui/material';
 import { useCommonContext } from '../../../../../context/CommonContext';
+import { useUserContext } from '../../../../user/context/UserContext';
 
 function InflowActionUserDetailModal({ selectedUser}) {
-      const {setOpenModal, setModalMenu, modalMenu, openModal} = useCommonContext()
+      const {setOpenModal, setModalMenu} = useCommonContext()
+      const {setSelectedUser} = useUserContext()
       
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
@@ -38,7 +40,6 @@ function InflowActionUserDetailModal({ selectedUser}) {
                                                 <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">追加日時</th>
                                                 <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">顧客コード</th>
                                                 <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">広告コード</th>
-                                                <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
                                           </tr>
                                     </thead>
                                     <tbody className="bg-white divide-y divide-gray-200">
@@ -69,15 +70,6 @@ function InflowActionUserDetailModal({ selectedUser}) {
                                                             </td>
                                                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-center">
                                                                   {user.ad_code || "なし"}
-                                                            </td>
-                                                            <td className="px-6 py-4 whitespace-nowrap text-center">
-                                                                  <button
-                                                                        onClick={() => onUserShow && onUserShow(user)}
-                                                                        className="inline-flex items-center px-3 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 transition-colors"
-                                                                  >
-                                                                        <i className="fas fa-eye mr-1"></i>
-                                                                        Show
-                                                                  </button>
                                                             </td>
                                                       </tr>
                                                 ))

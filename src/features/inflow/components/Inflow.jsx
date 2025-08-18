@@ -13,13 +13,17 @@ import { useCommonContext } from '../../../context/CommonContext'
 import { useFetchInflowAction } from '../hook/useFetchInflowAction'
 import DisplayURL from './infowAction/modal/DisplayURL'
 import InflowActionSearch from './infowAction/InflowActionSearch'
+import InflowActionDelete from './infowAction/modal/InflowActionDelete'
+import { Alert, Snackbar } from '@mui/material'
+import { useInflowActionSearchContext } from '../context/InflowActionSearchContext'
+import InflowActionFolderDelete from './infowAction/modal/InflowActionFolderDelete'
 
 function Inflow() {
-      const {openModal, modalMenu, setOpenModal, setModalMenu} = useCommonContext()
+      const {openModal, modalMenu, setOpenModal, setModalMenu, successMessage } = useCommonContext()
       const {activeTab} = useInflowActionContext()
       const {fetchInflowAction, isFetching} = useFetchInflowAction()
-      const {inflowActionsData} = useInflowActionContext()
-      const [isSearching, setIsSearching] = useState(false)
+      const {inflowActionsData, isInflowActionDeleteSuccess,isInflowActionFolderDeleteSuccess} = useInflowActionContext()
+      const {isSearching} = useInflowActionSearchContext()
 
       useEffect(()=>{
             fetchInflowAction()
@@ -63,6 +67,13 @@ function Inflow() {
 
                                     {/* メインコンテンツ */}
                                     <div className="flex-1 overflow-y-auto bg-gray-50">
+                                          {(isInflowActionDeleteSuccess || isInflowActionFolderDeleteSuccess) && (
+                                                <Snackbar open={open} autoHideDuration={6000} anchorOrigin={{ vertical: 'top', horizontal: 'right' }}>
+                                                      <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
+                                                            {successMessage}
+                                                      </Alert>
+                                                </Snackbar>
+                                          )}
                                           <div className="px-6 py-6">
                                                 {/* 検索バー */}
                                                 {activeTab == 'actions' && (
@@ -82,7 +93,7 @@ function Inflow() {
                               
                         
                         )}
-                        {/* タグ編集モーダル */}
+                        {/* アクション編集モーダル */}
                         {openModal && modalMenu === "inflowActionEdit" && <EditInflowActionModal/>}
 
                         {/* URL表示モーダル */}
@@ -90,6 +101,12 @@ function Inflow() {
 
                         {/* アクション作成モーダル */}
                         {openModal && modalMenu === "createInflowAction" && <CreateInflowActionModal/>}
+
+                        {/* アクション削除モーダル */}
+                        {openModal && modalMenu === "inflowActionDelete" && <InflowActionDelete/>}
+
+                        {/* アクションフォルダ削除モーダル */}
+                        {openModal && modalMenu === "inflowActionFolderDelete" && <InflowActionFolderDelete/>}
                         
                   </div>
 

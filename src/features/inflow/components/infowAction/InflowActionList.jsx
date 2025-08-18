@@ -5,7 +5,7 @@ import { useInflowActionContext } from '../../context/InflowActionContext';
 
 function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
       const {setOpenModal, setModalMenu, setOpenMenu, openMenu, menuId, setMenuId} = useCommonContext()
-      const {setActiveTab,setSelectedInflowAction } = useInflowActionContext()
+      const {setActiveTab,setSelectedInflowAction,setSelectedFolder } = useInflowActionContext()
 
       const timeoutRef = useRef(null);
 
@@ -22,7 +22,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
             }, 100); // 0.1秒後に閉じる
       };
 
-      console.log(actionList.length);
+      console.log(actionList);
       
       return (
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
@@ -39,7 +39,11 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                               <div className="flex items-center gap-2">
                                     <button 
                                           className="text-blue-500 hover:text-red-600 text-xs transition-colors duration-200 p-1 rounded hover:bg-blue-100"
-                                          onClick={() => alert(`${folderName}フォルダを削除`)}
+                                          onClick={()=>{
+                                                setOpenModal(true);
+                                                setModalMenu("inflowActionFolderDelete");
+                                                setSelectedFolder(actionList[0])
+                                          }}
                                           title="フォルダを削除"
                                     >
                                           <i className="fas fa-trash"></i>
@@ -166,6 +170,19 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                                                     >
                                                                                           <i className="fas fa-chart-bar mr-3 text-green-600"></i>
                                                                                           詳細
+                                                                                    </button>
+                                                                                    <button
+                                                                                          onClick={() => {
+                                                                                                setModalMenu("inflowActionDelete")
+                                                                                                setOpenModal(true)
+                                                                                                setSelectedInflowAction(action)
+                                                                                                setOpenMenu(false);
+                                                                                                setMenuId(null);
+                                                                                          }}
+                                                                                          className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                                                                                    >
+                                                                                          <i className="fas fa-trash mr-3 text-red-600"></i>
+                                                                                          削除
                                                                                     </button>
                                                                               </div>
                                                                         </div>

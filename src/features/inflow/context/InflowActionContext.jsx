@@ -13,11 +13,14 @@ export const useInflowActionContext = () =>{
 }
 
 export const InflowActionProvider = ({children})=>{
+      const [selectedFolder, setSelectedFolder] = useState("")
       const [inflowActionsData, setInflowActionsData] = useState({})
       const [originalInflowActionsData, setOriginalInflowActionsData] = useState({})
       const [inflowActionDetail, setInflowActionDetail] = useState({})
       const [selectedInflowAction, setSelectedInflowAction] = useState()
       const [activeTab, setActiveTab] = useState("actions")
+      const [isInflowActionDeleteSuccess, setIsInflowActionDeleteSuccess] = useState(false)
+      const [isInflowActionFolderDeleteSuccess, setIsInflowActionFolderDeleteSuccess] = useState(false)
             const [tags, setTags] = useState([
             { id: 1, name: 'SNS流入', color: '#059669', count: 45, createdAt: '2024-01-15', description: 'SNSからの流入' },
             { id: 2, name: '広告流入', color: '#dc2626', count: 78, createdAt: '2024-01-10', description: 'Web広告からの流入' },
@@ -55,7 +58,13 @@ export const InflowActionProvider = ({children})=>{
             selectedInflowAction,
             setSelectedInflowAction,
             originalInflowActionsData,
-            setOriginalInflowActionsData
+            setOriginalInflowActionsData,
+            isInflowActionDeleteSuccess,
+            setIsInflowActionDeleteSuccess,
+            selectedFolder,
+            setSelectedFolder,
+            isInflowActionFolderDeleteSuccess,
+            setIsInflowActionFolderDeleteSuccess
       }
 
       return (
