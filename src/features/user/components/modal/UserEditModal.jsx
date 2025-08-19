@@ -34,7 +34,7 @@ function UserEditModal() {
       return (
             <>
                   <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-                        <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-hidden shadow-xl">
+                        <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-auto shadow-xl">
                               {/* ヘッダー */}
                               <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                                     <h2 className="text-lg font-semibold">ユーザー情報を編集</h2>
