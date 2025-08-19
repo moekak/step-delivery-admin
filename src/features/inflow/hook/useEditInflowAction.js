@@ -8,11 +8,11 @@ import { useInflowActionContext } from "../context/InflowActionContext";
 import { useInflowActionSearchContext } from "../context/InflowActionSearchContext";
 
 export function useEditInflowAction(){
-      const {setErrors, setSuccessMessage, errorProcess,directToLogin, token} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess,directToLogin, token, setOpenModal} = useCommonContext()
       const {setInflowActions} = useInflowActionCreateContext()
       const {fetch} = apiClient(token)
       const {id} = useParams()
-      const {setInflowActionsData, setOriginalInflowActionsData} = useInflowActionContext()
+      const {setInflowActionsData, setOriginalInflowActionsData, setIsInflowActionEditSuccess} = useInflowActionContext()
       const {setIsSearching} = useInflowActionSearchContext()
 
       // 流入アクションを作成する
@@ -36,15 +36,13 @@ export function useEditInflowAction(){
                   setInflowActionsData(data.data)
                   setOriginalInflowActionsData(data.data)
                   setIsSearching(false)
-                  console.log(data);
-                  // const newTagFolders = data.data //新しく取得したタグフォルダデータ
-                  // setInflowFolders(data.data)
                   setSuccessMessage(data.message)
                   setInflowActions({})
-                  // setTagFolder(newTagFolders)
-                  // setErrors([])
+                  setIsInflowActionEditSuccess(true)
+                  setOpenModal(false)
                   setTimeout(()=>{
                         setSuccessMessage("")
+                        setIsInflowActionEditSuccess(false)
                   }, 3000)
             }
       })

@@ -104,11 +104,11 @@ function EditInflowActionModal() {
                                                 </label>
                                                 <input
                                                       type="text"
-                                                      value={selectedInflowAction.ad_code ?? ""}
+                                                      value={editInflowAction.ad_code ?? ""}
                                                       className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
                                                       placeholder="aa001"
                                                       onChange={(e)=>{
-                                                            setSelectedInflowAction((prev)=>({
+                                                            setEditInflowAction((prev)=>({
                                                                   ...prev,
                                                                   ad_code: e.target.value
                                                             }))
@@ -122,9 +122,9 @@ function EditInflowActionModal() {
                                           <div>
                                                 <label className="block text-sm font-medium text-gray-700 mb-2 text-left">フォルダ選択</label>
                                                 <select
-                                                      value={selectedInflowAction.inflow_folder_id ?? ""}
+                                                      value={editInflowAction.inflow_folder_id ?? ""}
                                                       onChange={(e)=>{
-                                                            setSelectedInflowAction((prev)=>({
+                                                            setEditInflowAction((prev)=>({
                                                                   ...prev,
                                                                   inflow_folder_id: e.target.value
                                                             }))
