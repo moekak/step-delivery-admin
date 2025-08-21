@@ -4,7 +4,7 @@ import { useCommonContext } from '../../../context/CommonContext';
 
 function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
       const {setOpenModal,setModalMenu} = useCommonContext()
-      const {setSelectedFolderName, setSelectedTagId} = useTagCommonContext()
+      const {setSelectedFolderName, setSelectedTags} = useTagCommonContext()
 
       return (
             
@@ -26,7 +26,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                 // フォルダ削除の処理
                                                 setModalMenu("tagFolderDelete")
                                                 setOpenModal(true);
-                                                setSelectedTagId(tagList[0]["tag_folder_id"]);
+                                                setSelectedTags(tagList[0]);
                                                 setSelectedFolderName(folderName);
                                           }}
                                           title="フォルダを削除"
@@ -76,7 +76,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                       {tag.description || '-'}
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                      {tag.userCount || 0}人
+                                                      {tag.user_count || 0}人
                                                 </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                       {tag.created_at_formatted}
@@ -85,7 +85,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                       <button className="text-gray-600 hover:text-gray-900 mr-3" 
                                                             onClick={()=>{
                                                                   setOpenModal(true);
-                                                                  setSelectedTagId(tag.id)
+                                                                  setSelectedTags(tag)
                                                                   setModalMenu("tagEdit")
                                                             }}>
                                                             編集
@@ -93,7 +93,7 @@ function TagFolderBlock({folderName, tagList, isCollapsed, toggleFolder}) {
                                                       <button className="text-red-600 hover:text-red-900"
                                                             onClick={()=>{
                                                                   setOpenModal(true);
-                                                                  setSelectedTagId(tag.id)
+                                                                  setSelectedTags(tag)
                                                                   setModalMenu("tagDelete")
                                                             }}>
                                                             削除

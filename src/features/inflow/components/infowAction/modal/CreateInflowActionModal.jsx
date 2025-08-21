@@ -10,7 +10,7 @@ import { Skeleton } from "@mui/material"
 import { useCreateInflowAction } from "../../../hook/useCreateInflowAction"
 
 function CreateInflowActionModal() {
-      const {setOpenModal, setModalMenu, errors, successMessage} = useCommonContext()
+      const {setOpenModal, setModalMenu, errors, successMessage, setErrors} = useCommonContext()
       const {fetchInflowFolder, isFetching} = useCreateInflowFolder()
       const {inflowFolders,inflowActions, setInflowActions} = useInflowActionCreateContext()
       const [showTagModal, setShowTagModal] = useState(false)
@@ -241,6 +241,7 @@ function CreateInflowActionModal() {
                                                       onClick={()=> {
                                                             setOpenModal(false)
                                                             setModalMenu("")
+                                                            setErrors([])
                                                       }}>
                                                       キャンセル
                                                 </button>

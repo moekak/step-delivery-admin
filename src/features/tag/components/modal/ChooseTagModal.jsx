@@ -61,7 +61,7 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
                               </div>
 
                               {/* 選択済みタグ */}
-                              <div className="mb-4 p-3 bg-blue-50 rounded-md">
+                              <div className="mb-4 p-3 bg-blue-50 rounded-md max-h-[100px] overflow-auto">
                                     {isPending ? (
                                           <>
                                                 <div className="flex items-center justify-between mb-2">
@@ -213,7 +213,7 @@ function ChooseTagModal({setShowTagModal, setData = null, selectedTags = []}) {
                                                                         <div className="w-3 h-3 rounded-full mr-2" style={{ backgroundColor: tag.tag_color}} />
                                                                         <span className="text-sm">{tag.tag_name}</span>
                                                                   </div>
-                                                                  <span className="text-xs text-gray-500">{tag.userCount?? 0}人</span>
+                                                                  <span className="text-xs text-gray-500">{tag.user_count?? 0}人</span>
                                                             </label>
                                                       ));
                                                 })()

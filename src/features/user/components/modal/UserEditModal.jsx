@@ -11,7 +11,7 @@ import { useCommonContext } from '../../../../context/CommonContext'
 function UserEditModal() {
       const id = useParams()
       const [showTagModal, setShowTagModal] = useState(false)
-      const {errors, setOpenModal, setModalMenu} = useCommonContext()
+      const {errors, setOpenModal, setModalMenu, setErrors} = useCommonContext()
       const {mutate, isPending} = useUserEditFetch()
       const {selectedUser} = useUserContext()
       const [editedUser, setEditedUser] = useState({
@@ -78,7 +78,7 @@ function UserEditModal() {
 
                                     {/* タグセクション */}
                                     <div className="mb-6">
-                                          <h3 className="text-sm font-semibold text-gray-700 mb-2 text-left">タグ</h3>
+                                          <h3 className="text-sm font-semibold text-gray-700 mb-2 text-left">タグ <span className="text-red-500">*</span></h3>
                                           <button 
                                                 onClick={() => setShowTagModal(true)}
                                                 disabled={isPending}
@@ -133,6 +133,7 @@ function UserEditModal() {
                                           onClick={()=> {
                                                 setOpenModal(false)
                                                 setModalMenu("")
+                                                setErrors([])
                                           }}>
                                           キャンセル
                                     </button>

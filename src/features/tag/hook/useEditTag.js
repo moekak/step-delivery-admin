@@ -8,13 +8,13 @@ import { useParams } from "react-router-dom";
 
 export function useEditTag(){
       const {setErrors, setSuccessMessage, setOpenModal, errorProcess, directToLogin, token } = useCommonContext()
-      const {setSendingTagData, selectedTagId, setTags, setIsTagEditSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
+      const {setSendingTagData, selectedTags, setTags, setIsTagEditSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
       const {id} = useParams()
       const {fetch} = apiClient(token)
       // タグを編集する
       const submitTag= async(data) =>{
             setErrors([])
-            const response = await fetch(`${API_ENDPOINTS.UPDATE_TAG}/${selectedTagId}`, data)
+            const response = await fetch(`${API_ENDPOINTS.UPDATE_TAG}/${selectedTags.id}`, data)
             return response.data
       }
 

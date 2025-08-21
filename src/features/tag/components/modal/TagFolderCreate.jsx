@@ -2,11 +2,13 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useCreateTagFolder } from '../../hook/useCreateTagFolder'
+import { useCommonContext } from '../../../../context/CommonContext'
 
 function TagFolderCreate({isPending}) {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const { createTagFolder, isCreating} = useCreateTagFolder()
       const [newTagFolder, setNewTagFolder] = useState("")
+      const {setErrors} = useCommonContext()
       const {id} = useParams()
 
       const handleSubmit = (e) =>{
@@ -57,6 +59,7 @@ function TagFolderCreate({isPending}) {
                                     onClick={()=>{
                                           setNewTagFolder("")
                                           setIsCreatingFolder(false)
+                                          setErrors([])
                                     }}
                               >
                                     キャンセル

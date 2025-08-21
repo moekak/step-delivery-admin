@@ -17,6 +17,7 @@ export const UserProvider =({children}) =>{
       const [originalUsers, setOriginalUsers] = useState([])
       const [selectedUser, setSelectedUser] = useState(null)
       const [action, setAction] = useState("")
+      const [adCodes, setAdcodes] = useState([]);
 
       const value = {
             users,
@@ -26,6 +27,8 @@ export const UserProvider =({children}) =>{
             action,
             setAction,
             setOriginalUsers, originalUsers,
+            adCodes,
+            setAdcodes
       }
       
             return (

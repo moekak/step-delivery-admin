@@ -11,7 +11,7 @@ import { useInflowActionContext } from "../../../context/InflowActionContext"
 function EditInflowActionModal() {
       const {updateInflowAction, isUpdating} = useEditInflowAction()
       const [showTagModal, setShowTagModal] = useState(false)
-      const {setOpenModal, setModalMenu, errors} = useCommonContext()
+      const {setOpenModal, setModalMenu, errors, setErrors} = useCommonContext()
       const {id} = useParams()
       const {selectedInflowAction, setSelectedInflowAction} = useInflowActionContext()
       const {inflowFolders} = useInflowActionCreateContext()
@@ -162,6 +162,7 @@ function EditInflowActionModal() {
                                           onClick={()=> {
                                                 setOpenModal(false)
                                                 setModalMenu("")
+                                                setErrors([])
                                           }}>
                                           キャンセル
                                     </button>

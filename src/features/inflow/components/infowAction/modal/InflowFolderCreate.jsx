@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { useCreateInflowFolder} from '../../../hook/useCreateInflowFolder'
 import { Skeleton } from '@mui/material'
+import { useCommonContext } from '../../../../../context/CommonContext'
 
 function InflowFolderCreate() {
       const [isCreatingFolder, setIsCreatingFolder] = useState(false)
       const {id} = useParams()
       const [inflowTag, setInflowTag] = useState({account_id: id, inflow_folder: ""})
       const {createInflowFolder,isCreating,fetchInflowFolder} = useCreateInflowFolder()
+      const {setErrors} = useCommonContext();
 
       const handleSubmit = (e) =>{
             e.preventDefault()
@@ -69,6 +71,7 @@ function InflowFolderCreate() {
                                           // setNewTagFolder("")
                                           setIsCreatingFolder(false)
                                           setInflowTag({account_id: id, inflow_folder: ""})
+                                          setErrors([])
                                     }}
                               >
                                     キャンセル

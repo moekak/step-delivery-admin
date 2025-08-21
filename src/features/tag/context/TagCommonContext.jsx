@@ -13,10 +13,9 @@ export const useTagCommonContext = ()=>{
 
 export const TagCommonProvider = ({children}) =>{
       const {resetState } = useCommonContext()
-      const [selectedTagId, setSelectedTagId] = useState("") //操作したいタグIDを格納
+      const [selectedTags, setSelectedTags] = useState("") //操作したいタグを格納
       const [tagFolder, setTagFolder] = useState([]) // APIで取得したタグフォルダ一覧
       const [sendingTagData, setSendingTagData] = useState([]) //タグ作成または編集するタグデータ
-      const [deleteTag, setDeleteTag] = useState([]) //削除するタグデータ
       const [tags, setTags] = useState([]) //APIで取得したタグ一覧
       const [tagLength, setTagLength] = useState(0) //タグの文字数カウント
       const [descriptionLength, setDescriptionLength] = useState(0) //タグ説明の文字数カウント
@@ -50,7 +49,7 @@ export const TagCommonProvider = ({children}) =>{
       ]
 
       const value = {
-            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,tags, setTags,selectedTagId, setSelectedTagId, deleteTag, setDeleteTag,
+            colorOptions, tagFolder, setTagFolder, sendingTagData, setSendingTagData,tags, setTags,selectedTags, setSelectedTags,
             tagLength, setTagLength, descriptionLength, setDescriptionLength, isTagEditSuccess, setIsTagEditSuccess,isTagDeleteSuccess, setIsTagDeleteSuccess,
             isTagFolderDeleteSuccess, setIsTagFolderDeleteSuccess, selectedFolderName,setSelectedFolderName,totalTagsCount, setTotalTagsCount,
             originalTags, setOriginalTags, resetTagModal, isTagCreateSuccess, setIsTagCreateSuccess,

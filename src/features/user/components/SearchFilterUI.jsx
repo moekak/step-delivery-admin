@@ -2,11 +2,13 @@ import { useEffect, useState } from 'react';
 import { useTagFetch } from '../../tag/hook/useTagFetch';
 import { useTagCommonContext } from '../../tag/context/TagCommonContext';
 import { useUserSearchContext } from '../context/UserSearchContext';
+import { useUserContext } from '../context/UserContext';
 
 const SearchFilterUI = () => {
       const {resultsCount, clearAllFilters, filterUser, searchQuery, setSearchQuery, showFilters, setShowFilters, sortBy, setSortBy, selectedTags, setSelectedTags, dateRange, setDateRange, activityStatus, setActivityStatus, adCode,setAdcode} = useUserSearchContext()
       const {mutate, isPending} = useTagFetch()
       const {tags}  = useTagCommonContext()
+      const {adCodes} = useUserContext()
 
       useEffect(()=>{
             mutate()
@@ -152,10 +154,10 @@ const SearchFilterUI = () => {
                                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                                                 >
                                                 <option value="all">すべて</option>
-                                                <option value="aa001">aa001</option>
-                                                <option value="aa002">aa002</option>
-                                                <option value="aa003">aa003</option>
-                                                <option value="aa004">aa004</option>
+                                                {adCodes.map((code)=>{
+                                                      return <option value={code}>{code}</option>
+                                                })}
+
                                           </select>
                                     </div>
                               </div>

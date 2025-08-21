@@ -10,7 +10,7 @@ import { useCommonContext } from '../../../../context/CommonContext'
 
 
 function TagCreateModal() {
-      const { errors, successMessage} = useCommonContext()
+      const { errors, successMessage,setErrors} = useCommonContext()
       const {sendingTagData,setSendingTagData, tagFolder, tagLength, setTagLength, descriptionLength, setDescriptionLength, resetTagModal } = useTagCommonContext()
       const {colorOptions} = useTagCommonContext()
       const {mutate, isPending} = useCreateTag()
@@ -253,6 +253,7 @@ function TagCreateModal() {
                                     <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isPending} 
                                           onClick={()=>{
                                                 resetTagModal()
+                                                setErrors([])
                                           }}
                                     >
                                           キャンセル

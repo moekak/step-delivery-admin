@@ -1,25 +1,112 @@
-import  { useRef } from 'react'
+
+import { useRef, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useCommonContext } from '../../../../context/CommonContext';
 import { useInflowActionContext } from '../../context/InflowActionContext';
-
 
 function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
       const {setOpenModal, setModalMenu, setOpenMenu, openMenu, menuId, setMenuId} = useCommonContext()
       const {setActiveTab,setSelectedInflowAction,setSelectedFolder } = useInflowActionContext()
 
       const timeoutRef = useRef(null);
+      const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
+      const buttonRefs = useRef({});
 
       const handleMouseEnter = () => {
-            clearTimeout(timeoutRef.current); // 早めに戻ってきたらキャンセル
+            clearTimeout(timeoutRef.current);
             setOpenMenu(true);
-            // menuIdは既にsetMenuIdで設定されているのでここでは設定しない
       };
 
       const handleMouseLeave = () => {
             timeoutRef.current = setTimeout(() => {
                   setOpenMenu(false);
                   setMenuId(null);
-            }, 100); // 0.1秒後に閉じる
+            }, 400);
+      };
+
+      const handleMenuClick = (actionId, event) => {
+            const buttonElement = buttonRefs.current[actionId];
+            if (buttonElement) {
+                  const rect = buttonElement.getBoundingClientRect();
+                  setMenuPosition({
+                        top: rect.bottom + window.scrollY,
+                        left: rect.right - 192 + window.scrollX // 192px = w-48
+                  });
+            }
+            setOpenMenu(true);
+            setMenuId(actionId);
+      };
+
+      // メニューコンポーネント
+      const DropdownMenu = ({ action }) => {
+            if (!openMenu || menuId !== action.id) return null;
+
+            return createPortal(
+                  <div 
+                        className="fixed w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50"
+                        style={{
+                              top: `${menuPosition.top}px`,
+                              left: `${menuPosition.left}px`
+                        }}
+                        onMouseEnter={handleMouseEnter}
+                        onMouseLeave={handleMouseLeave}
+                  >
+                        <div className="py-1">
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowURL")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-link mr-3 text-purple-600"></i>
+                                    URLを表示
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowActionEdit")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-edit mr-3 text-blue-600"></i>
+                                    編集
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setActiveTab("detail")
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                          setSelectedInflowAction(action)
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-chart-bar mr-3 text-green-600"></i>
+                                    詳細
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowActionDelete")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-trash mr-3 text-red-600"></i>
+                                    削除
+                              </button>
+                        </div>
+                  </div>,
+                  document.body
+            );
       };
 
       console.log(actionList);
@@ -28,8 +115,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
                   {/* フォルダヘッダー */}
                   <div className="bg-blue-50 border-b border-blue-100 px-6 py-3">
-                        <div className="flex items-center justify-between relative
-                        ">
+                        <div className="flex items-center justify-between relative">
                               <div className="flex items-center sticky top-0">
                                     <h3 className="text-sm font-semibold text-blue-900">{folderName}</h3>
                                     <span className="ml-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">
@@ -49,7 +135,6 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                           <i className="fas fa-trash"></i>
                                     </button>
 
-                                    {/* 折りたたみボタン */}
                                     <button 
                                           className="text-blue-600 hover:text-blue-800 text-xs transition-transform duration-200 p-1 rounded hover:bg-blue-100"
                                           onClick={() => toggleFolder(folderName)}
@@ -62,7 +147,8 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                   </div>
                   
                   <div className={`transition-all duration-300 ease-in-out ${isCollapsed ? 'max-h-0 overflow-hidden' : 'max-h-full'}`}>
-                        <div className="overflow-x-auto">
+                        {/* overflow-x-autoを削除し、overflowを可視にする */}
+                        <div className="overflow-visible">
                               <table className="min-w-full">
                                     <thead className="bg-gray-50">
                                           <tr>
@@ -108,85 +194,25 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap">
                                                             <div className="text-sm font-medium text-gray-900">
-                                                                  {/* 友達追加率の計算 (仮でpage_viewsプロパティがあると仮定) */}
                                                                   {action.addedFriendPercent}%
                                                             </div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{action.created_at_formatted}</td>
                                                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                            <div
-                                                                  className="relative action-menu inline-block"
-                                                                  onClick={()=>{
-                                                                        setOpenMenu(true)
-                                                                        setMenuId(action.id);
-                                                                  }}
-                                                                  onMouseEnter={handleMouseEnter}
-                                                                  onMouseLeave={handleMouseLeave}
-                                                            >
-                                                                  <button className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors" title="メニュー">
+                                                            <div className="relative action-menu inline-block">
+                                                                  <button 
+                                                                        ref={el => buttonRefs.current[action.id] = el}
+                                                                        className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors" 
+                                                                        title="メニュー"
+                                                                        onClick={(e) => handleMenuClick(action.id, e)}
+                                                                        onMouseEnter={handleMouseEnter}
+                                                                        onMouseLeave={handleMouseLeave}
+                                                                  >
                                                                         <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
                                                                               <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
                                                                         </svg>
                                                                   </button>
-
-                                                                  {openMenu && menuId === action.id && (
-                                                                        <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50"
-                                                                        >
-                                                                              <div className="py-1">
-                                                                                    <button
-                                                                                          onClick={() => {
-                                                                                                setModalMenu("inflowURL")
-                                                                                                setOpenModal(true)
-                                                                                                setSelectedInflowAction(action)
-                                                                                                setOpenMenu(false);
-                                                                                                setMenuId(null);
-                                                                                          }}
-                                                                                          className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                                    >
-                                                                                          <i className="fas fa-link mr-3 text-purple-600"></i>
-                                                                                          URLを表示
-                                                                                    </button>
-                                                                                    <button
-                                                                                          onClick={() => {
-                                                                                                setModalMenu("inflowActionEdit")
-                                                                                                setOpenModal(true)
-                                                                                                setSelectedInflowAction(action)
-                                                                                                setOpenMenu(false);
-                                                                                                setMenuId(null);
-                                                                                          }}
-                                                                                          className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                                    >
-                                                                                          <i className="fas fa-edit mr-3 text-blue-600"></i>
-                                                                                          編集
-                                                                                    </button>
-                                                                                    <button
-                                                                                          onClick={() => {
-                                                                                                setActiveTab("detail")
-                                                                                                setOpenMenu(false);
-                                                                                                setMenuId(null);
-                                                                                                setSelectedInflowAction(action)
-                                                                                          }}
-                                                                                          className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                                    >
-                                                                                          <i className="fas fa-chart-bar mr-3 text-green-600"></i>
-                                                                                          詳細
-                                                                                    </button>
-                                                                                    <button
-                                                                                          onClick={() => {
-                                                                                                setModalMenu("inflowActionDelete")
-                                                                                                setOpenModal(true)
-                                                                                                setSelectedInflowAction(action)
-                                                                                                setOpenMenu(false);
-                                                                                                setMenuId(null);
-                                                                                          }}
-                                                                                          className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                                    >
-                                                                                          <i className="fas fa-trash mr-3 text-red-600"></i>
-                                                                                          削除
-                                                                                    </button>
-                                                                              </div>
-                                                                        </div>
-                                                                  )}
+                                                                  <DropdownMenu action={action} />
                                                             </div>
                                                       </td>
                                                 </tr>
@@ -195,9 +221,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                               </table>
                         </div>
                   </div>
-      
             </div>
-            
       );
 }
 

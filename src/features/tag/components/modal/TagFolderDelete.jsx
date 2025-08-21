@@ -5,7 +5,7 @@ import { useCommonContext } from "../../../../context/CommonContext"
 
 
 function TagFolderDelete() {
-      const {errors, resetState} = useCommonContext()
+      const {errors, resetState,setErrors} = useCommonContext()
       const { tagFolders, selectedFolderName} = useTagCommonContext()
       const [confirmText, setConfirmText] = useState('')
       const [isConfirmed, setIsConfirmed] = useState(true)
@@ -120,7 +120,10 @@ function TagFolderDelete() {
                               </button>
                               <button 
                                     className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" 
-                                    onClick={() =>  resetState()}
+                                    onClick={() =>  {
+                                          resetState()
+                                          setErrors([])
+                                    }}
                                     disabled={isDeleting}
                               >
                                     キャンセル

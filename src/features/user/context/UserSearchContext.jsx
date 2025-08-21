@@ -49,6 +49,7 @@ export const UserSearchProvider =({children}) =>{
 
             // 広告コードでフィルター
             if(adCode !== "all"){
+                  console.log(filtered);
                   filtered = filtered.filter(user => user.chat_user_details?.ad_code?.toLowerCase().includes(adCode.toLowerCase()));
             }
 

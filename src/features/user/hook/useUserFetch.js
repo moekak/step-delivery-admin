@@ -8,7 +8,7 @@ import { useCommonContext } from "../../../context/CommonContext";
 export function useUserFetch(){
       const {id} = useParams()
       const data = {"account_id": id}
-      const {setUsers, setOriginalUsers} = useUserContext()
+      const {setUsers, setOriginalUsers, setAdcodes} = useUserContext()
       const {setIsFetchError, directToLogin, token} = useCommonContext()
       const {fetch} = apiClient(token)
 
@@ -26,9 +26,14 @@ export function useUserFetch(){
                   setIsFetchError(true)
             },
             onSuccess: (data)=>{
+                  const users = data.data.users
+                  const adCodes = data.data.adCode
+
+                  console.log(data.data)
                   setIsFetchError(false)
-                  setOriginalUsers(data.data)
-                  setUsers(data.data)    
+                  setOriginalUsers(users)
+                  setUsers(users)    
+                  setAdcodes(adCodes)
             }
       })
 

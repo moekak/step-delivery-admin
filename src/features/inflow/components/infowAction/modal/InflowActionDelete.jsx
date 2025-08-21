@@ -7,7 +7,7 @@ import { useInflowActionContext } from "../../../context/InflowActionContext"
 
 
 function InflowActionDelete() {
-      const {errors,  resetState} = useCommonContext()
+      const {errors,  resetState, setErrors} = useCommonContext()
       const {mutateDestory, isDeleting } = useDeleteInflowAction()
       const [confirmText, setConfirmText] = useState('')
       const [isConfirmed, setIsConfirmed] = useState(true)
@@ -119,7 +119,10 @@ function InflowActionDelete() {
                               </button>
                               <button 
                                     className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" 
-                                    onClick={() => resetState()}
+                                    onClick={() => {
+                                          resetState()
+                                          setErrors([])
+                                    }}
                                     disabled={isDeleting}
                               >
                                     キャンセル
