@@ -28,6 +28,8 @@ export function useCreateTag(){
             },
             onSuccess: (data)=>{
                   const newTags = data.data
+                  console.log(newTags);
+                  
                   setIsSearching(false)
                   setTags(newTags)
                   setOriginalTags(newTags)

@@ -13,6 +13,8 @@ function TagFolderDelete() {
 
       // 選択されたフォルダの情報を取得
       const selectedFolder = tagFolders?.find(folder => folder.name === selectedFolderName)
+      console.log(selectedFolder);
+      
 
       const handleSubmit = (e) => {
             e.preventDefault()

@@ -15,9 +15,9 @@ export function useDeleteTagFolder(){
       const data = {"account_id": id}
       const {fetch} = apiClient(token)
 
-
+      
       const destroyTag = async() =>{
-            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG_FOLDER}/${selectedTags}`, data)
+            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG_FOLDER}/${selectedTags.tag_folder_id}`, data)
             return response.data
       }
 
