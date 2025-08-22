@@ -76,7 +76,7 @@ function UserManagement() {
                                     <SearchFilterUI/>
 
                                     {/* ユーザーテーブル */}
-                                    <div className="bg-white rounded-lg border border-gray-200">
+                                    <div className="bg-white rounded-lg border border-gray-200 mb-12">
                                           <div className="overflow-x-auto">
                                                 <table className="min-w-full">
                                                       <thead className="bg-gray-50">

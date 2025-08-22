@@ -41,6 +41,7 @@ function UserEditModal() {
                                     <button className="text-gray-400 hover:text-gray-600" disabled={isPending} onClick={()=> {
                                           setOpenModal(false)
                                           setModalMenu("")
+                                          setErrors([])
                                     }}>
                                           <i className="fas fa-times text-lg"></i>
                                     </button>

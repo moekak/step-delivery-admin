@@ -10,14 +10,15 @@ const SearchFilterUI = () => {
       const {tags}  = useTagCommonContext()
       const {adCodes} = useUserContext()
 
+      console.log(adCode);
+
       useEffect(()=>{
             mutate()
       }, [])
 
       useEffect(()=>{
             filterUser()
-            console.log(sortBy);
-            
+
       }, [searchQuery, selectedTags, adCode, activityStatus, dateRange, sortBy])
 
 

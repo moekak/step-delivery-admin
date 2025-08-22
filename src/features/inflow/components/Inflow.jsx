@@ -74,7 +74,7 @@ function Inflow() {
                                                       </Alert>
                                                 </Snackbar>
                                           )}
-                                          <div className="px-6 py-6">
+                                          <div className="px-6 py-6 mb-32">
                                                 {/* 検索バー */}
                                                 {activeTab == 'actions' && (
                                                       <InflowActionSearch/>

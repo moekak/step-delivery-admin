@@ -61,8 +61,7 @@ export const UserSearchProvider =({children}) =>{
                         const isWithinOneWeek = Date.now() - lastAccess.getTime() <= oneWeekInMs;
                         const isWithinOneMonth = Date.now() - lastAccess.getTime() <= oneMonthInMs;
 
-                        // 一週間以内にアクセスあり
-                        if (activityStatus === "active") return isWithinOneWeek;
+                        if (activityStatus === "active") return isWithinOneWeek // 一週間以内にアクセスあり
                         if (activityStatus === "inactive_week") return !isWithinOneWeek;
                         if (activityStatus === "inactive_month") return !isWithinOneWeek && isWithinOneMonth;
                         if (activityStatus === "inactive_long") return !isWithinOneMonth;
