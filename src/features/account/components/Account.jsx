@@ -30,7 +30,7 @@ function Account() {
 
       const handlePrefixInputChange = (e) => {
             const value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 2);
-            value === "" ? setPrefixError("2文字のアルファベットを全角で入力してください") : setPrefixError("")
+            value === "" ? setPrefixError("2文字のアルファベットを半角で入力してください") : setPrefixError("")
             setPrefix((prev) => ({...prev, "prefix": e.target.value}))
       };
 

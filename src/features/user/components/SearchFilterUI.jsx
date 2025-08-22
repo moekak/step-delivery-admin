@@ -32,7 +32,7 @@ const SearchFilterUI = () => {
                                     <i className="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                                     <input
                                           type="text"
-                                          placeholder="名前、ID、LINE IDで検索..."
+                                          placeholder="名前で検索..."
                                           value={searchQuery}
                                           onChange={(e) => setSearchQuery(e.target.value)}
                                           className="w-full pl-10 pr-10 py-2 h-10 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"

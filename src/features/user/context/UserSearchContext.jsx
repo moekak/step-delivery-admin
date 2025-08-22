@@ -50,25 +50,31 @@ export const UserSearchProvider =({children}) =>{
             // 広告コードでフィルター
             if(adCode !== "all"){
                   console.log(filtered);
-                  filtered = filtered.filter(user => user.chat_user_details?.ad_code?.toLowerCase().includes(adCode.toLowerCase()));
+                  filtered = filtered.filter(user => user.chat_user_details?.ad_code?.toLowerCase() == adCode.toLowerCase());
             }
 
             // アクティブ状況でフィルター
             if(activityStatus !== "all"){
 
-                  filtered = filtered.filter((user)=>{
-                        const lastAccess = new Date(user.chat_user_details?.last_accessed_at);
-                        const isWithinOneWeek = Date.now() - lastAccess.getTime() <= oneWeekInMs;
-                        const isWithinOneMonth = Date.now() - lastAccess.getTime() <= oneMonthInMs;
+                  filtered = filtered.filter((user) => {
+                        // last_accessed_atがnullまたは存在しない場合の処理
+                        if (!user.chat_user_details || user.chat_user_details.last_accessed_at == null) {
+                              // これらのユーザーは「長期間非アクティブ」として扱う
+                              return activityStatus === "inactive_long";
+                        }
 
-                        if (activityStatus === "active") return isWithinOneWeek // 一週間以内にアクセスあり
-                        if (activityStatus === "inactive_week") return !isWithinOneWeek;
-                        if (activityStatus === "inactive_month") return !isWithinOneWeek && isWithinOneMonth;
+                        const lastAccess = new Date(user.chat_user_details.last_accessed_at);
+                        const timeDiff = Date.now() - lastAccess.getTime();
+                        const isWithinOneWeek = timeDiff <= oneWeekInMs;
+                        const isWithinOneMonth = timeDiff <= oneMonthInMs;
+
+                        if (activityStatus === "active") return isWithinOneWeek;
+                        if (activityStatus === "inactive_week") return !isWithinOneWeek && isWithinOneMonth;
+                        if (activityStatus === "inactive_month") return !isWithinOneMonth;
                         if (activityStatus === "inactive_long") return !isWithinOneMonth;
                         
                         return true;
-                        
-                  })
+                  });
             
             }
 

@@ -38,12 +38,12 @@ function InflowAnalysisMainContent() {
                                     tags.map(tag => {
                                           return (
                                                 <div key={tag.id} className="p-4 border rounded-lg">
-                                                      <div className="flex items-center mb-2">
+                                                      <div className="flex mb-2">
                                                             <div
-                                                                  className="w-4 h-4 rounded-full mr-2"
-                                                                  style={{ backgroundColor: tag.tag_color }}
+                                                                  className="w-3 h-3 rounded-full mr-2 flex-shrink-0"
+                                                                  style={{ backgroundColor: tag.tag_color, marginTop: '2px' }} 
                                                             />
-                                                            <span className="font-medium">{tag.tag_name}</span>
+                                                            <span className="font-medium leading-5">{tag.tag_name}</span> {/* line-heightも指定 */}
                                                       </div>
                                                       <div className="text-2xl font-semibold text-gray-900">{tag.user_count}人</div>
                                                       <div className="text-sm text-gray-500">{tag.inflow_count}アクション</div>

@@ -17,7 +17,7 @@ function Menu() {
             {icon: 'fa-user-cog', label: 'アカウント管理',  link: `/account/${id}` },
             {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
             {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
-            {icon: 'fa-paper-plane', label: '流入アクション', link: `/inflow/${id}` },
+            {icon: 'fa-paper-plane', label: '流入アクション管理', link: `/inflow/${id}` },
             {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true  },
       ];
       return (
@@ -50,7 +50,7 @@ function Menu() {
                                     className="relative group"
                               >
                                     <div
-                                          onClick={!item.upcoming ? ()=>{
+                                          onClick={!item.upcoming && item.link !== location.pathname ? ()=>{
                                                 navigate(`${item.link}?token=${token}`);
                                                 setTags([])
                                                 setOriginalTags([])

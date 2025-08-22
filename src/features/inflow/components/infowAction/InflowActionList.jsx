@@ -154,7 +154,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                           <tr>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">アクション名</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
-                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">コード</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">広告コード</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">追加数</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">友達追加率</th>
                                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">作成日</th>
@@ -179,9 +179,9 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                                   {action.inflow_action_tags.map((tag)=>{
                                                                         return(
                                                                               <span key={tag["tag"].id} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
-                                                                                    <div className="w-2 h-2 rounded-full mr-1.5" style={{ backgroundColor: tag["tag"].tag_color }} />
+                                                                                    <div className="w-2 h-2 rounded-full mr-1.5 flex-shrink-0" style={{ backgroundColor: tag["tag"].tag_color }} />
                                                                                     {tag["tag"]["tag_name"]}
-                                                                              </span>  
+                                                                              </span> 
                                                                         )
                                                                   })}
                                                             </div>

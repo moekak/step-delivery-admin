@@ -46,7 +46,7 @@ function UserManagement() {
                               <div className="px-6 py-4">
                                     <div className="flex items-center justify-between">
                                           <div>
-                                                <h1 className="text-2xl font-semibold text-gray-900 text-left">ユーザー管理</h1>
+                                                <h1 className="text-2xl font-semibold text-gray-900 text-left">友達管理</h1>
                                           </div>
                                            {/* 右側のアクションボタン */}
                                           <div className="flex items-center gap-3">
