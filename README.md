@@ -1,12 +1,76 @@
-# React + Vite
+# 流入アクションシステム(管理画面)
+## 概要
+LINE連携チャットシステムの拡張機能として、流入アクションシステムを構築。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 機能
+- ユーザー管理
+- アカウント管理
+- タグ管理
+- 流入アクション管理
 
-Currently, two official plugins are available:
+## 技術スタック
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **言語**: JavaScript
+- **ライブラリ**: React
+- **スタイル**: Tailwind
+- **パッケージ管理**: NPM
+- **ビルドツール**: vite
 
-## Expanding the ESLint configuration
+### クラウドインフラ
+- **サーバーホスティング**: AWS EC2
+- **ネットワーク**: AWS Route 53 (DNS管理)
+- **固定IP**: AWS Elastic IP (EIP)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## サーバー環境
+
+(EC2)
+- chat-managerplus
+- 
+(キー名)
+- chat-managerplus
+
+(ドメイン)
+- chat-managerplus.info
+
+
+## 必要条件
+- Node.js & NPM
+
+## インストール
+### 1. リポジトリのクローン:
+任意のディレクトリに移動し、リポジトリをクローンし、vsCodeで開く
+```bash
+git@github.com:If-you-give-up-then-it-all-ends-here/step-delivery-admin.git
+```
+```bash
+cd step-delivery-admin
+```
+
+### 2. .envファイルの設定
+configファイルを`src`直下に作成する
+> [!IMPORTANT]
+> envファイルの場所: `\\192.168.100.101\kyoyu\61.システム開発\Line連携チャットシステム\env\step-delivery-admin`
+
+
+必要なライブラリなどのインストール
+
+```bash
+npm install
+```
+
+### 4. ビルド:
+(開発)
+```bash
+npm run dev
+```
+
+```bash
+npm run build
+```
+
+### 5.　その他の注意事項
+#### a. 本番サーバーには`dist`フォルダの中身のみアップしてください。
+```
+
