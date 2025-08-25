@@ -25,6 +25,7 @@ export const CommonProvider =({children}) =>{
       const navigate = useNavigate()
       const [searchParams] = useSearchParams();
       const token = searchParams.get('token');
+      const [account, setAccount] = useState(null)
 
       // 処理失敗時の処理
       const errorProcess = (error) =>{
@@ -80,7 +81,9 @@ export const CommonProvider =({children}) =>{
             setMenuId,
             openMenuId,
             setOpenMenuId,
-            token
+            token,
+            account,
+            setAccount
 
       }
       

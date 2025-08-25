@@ -15,9 +15,12 @@ function EditInflowActionModal() {
       const {id} = useParams()
       const {selectedInflowAction, setSelectedInflowAction} = useInflowActionContext()
       const {inflowFolders} = useInflowActionCreateContext()
+      
+      // ad_code_optionを追加して初期化
       const [editInflowAction, setEditInflowAction] = useState({
             "action_name" : selectedInflowAction["action_name"],
             "ad_code" : selectedInflowAction["ad_code"],
+            "ad_code_option" : selectedInflowAction["ad_code"] ? "with_code" : "no_code", // 追加
             "inflow_folder_id" : selectedInflowAction["inflow_folder_id"],
             "account_id" : id,
             "tags": selectedInflowAction["inflow_action_tags"].reduce((acc, current)=>{
@@ -31,7 +34,6 @@ function EditInflowActionModal() {
             e.preventDefault()
             updateInflowAction(editInflowAction)
       }
-
 
       return (
             <>
@@ -58,8 +60,8 @@ function EditInflowActionModal() {
                                                 ))}
                                           </ul>
                                     </div>
-
                               )}
+                              
                               <div className="space-y-6 p-6">
                                     {/* 基本情報 */}
                                     <CreateBasicInformationModal setData={setEditInflowAction} data={editInflowAction} isFetching={false}/>
@@ -75,7 +77,6 @@ function EditInflowActionModal() {
                                           {editInflowAction.tags?.length > 0 ? (
                                                 <div className="flex flex-wrap gap-2">
                                                       {editInflowAction.tags?.map((tag) => (
-
                                                             <span 
                                                                   key={tag.id} 
                                                                   className="inline-flex items-center px-3 py-1 rounded-full text-sm bg-gray-100"
@@ -94,55 +95,108 @@ function EditInflowActionModal() {
                                           </button>
                                           <p className="text-xs text-gray-500 mt-1 text-left">タグをクリックして編集</p>
                                     </div>
-                                                
 
                                     {/* 広告コード選択 */}
                                     <div className="space-y-4">
                                           <div>
-                                                <label className="block text-sm font-medium text-gray-700 mb-2 text-left">
+                                                <label className="block text-sm font-medium text-gray-700 mb-3 text-left">
                                                       広告コード<span className="text-red-500">*</span>
                                                 </label>
-                                                <input
-                                                      type="text"
-                                                      value={editInflowAction.ad_code ?? ""}
-                                                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
-                                                      placeholder="aa001"
-                                                      onChange={(e)=>{
-                                                            setEditInflowAction((prev)=>({
-                                                                  ...prev,
-                                                                  ad_code: e.target.value
-                                                            }))
-                                                      }}
-                                                />
+                                                
+                                                {/* ラジオボタン選択 */}
+                                                <div className="space-y-3">
+                                                      {/* 広告コードありのオプション */}
+                                                      <label className="flex items-center space-x-3 cursor-pointer">
+                                                            <input
+                                                                  type="radio"
+                                                                  name="adCodeOption"
+                                                                  value="with_code"
+                                                                  checked={editInflowAction.ad_code_option === "with_code"}
+                                                                  onChange={(e) => {
+                                                                        setEditInflowAction((prev) => ({
+                                                                              ...prev,
+                                                                              ad_code_option: e.target.value,
+                                                                              ad_code: prev.ad_code || "" // 既存の値を保持
+                                                                        }))
+                                                                  }}
+                                                                  className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                                                            />
+                                                            <span className="text-sm font-medium text-gray-700">広告コードあり</span>
+                                                      </label>
+                                                      
+                                                      {/* 広告コード入力フィールド（条件付き表示） */}
+                                                      {editInflowAction.ad_code_option === "with_code" && (
+                                                            <div className="ml-7 mt-2">
+                                                                  <input
+                                                                        type="text"
+                                                                        value={editInflowAction.ad_code ?? ""}
+                                                                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                                                        placeholder="aa001"
+                                                                        onChange={(e) => {
+                                                                              setEditInflowAction((prev) => ({
+                                                                                    ...prev,
+                                                                                    ad_code: e.target.value
+                                                                              }))
+                                                                        }}
+                                                                  />
+                                                            </div>
+                                                      )}
+                                                      
+                                                      {/* 広告コードなしのオプション */}
+                                                      <label className="flex items-center space-x-3 cursor-pointer">
+                                                            <input
+                                                                  type="radio"
+                                                                  name="adCodeOption"
+                                                                  value="no_code"
+                                                                  checked={editInflowAction.ad_code_option === "no_code"}
+                                                                  onChange={(e) => {
+                                                                        setEditInflowAction((prev) => ({
+                                                                              ...prev,
+                                                                              ad_code_option: e.target.value,
+                                                                              ad_code: null // 広告コードなしの場合はnullに設定
+                                                                        }))
+                                                                  }}
+                                                                  className="w-4 h-4 text-blue-600 border-gray-300 focus:ring-blue-500"
+                                                            />
+                                                            <span className="text-sm font-medium text-gray-700">広告コードなし</span>
+                                                      </label>
+                                                </div>
+                                                
+                                                <p className="text-xs text-gray-500 mt-2 text-left">
+                                                      広告コードの有無を選択してください
+                                                </p>
                                           </div>
                                     </div>
 
-                                    {/* フォルダ選択 */}
-                                    <div className="space-y-4">
-                                          <div>
-                                                <label className="block text-sm font-medium text-gray-700 mb-2 text-left">フォルダ選択 <span className="text-red-500">*</span></label>
-                                                <select
-                                                      value={editInflowAction.inflow_folder_id ?? ""}
-                                                      onChange={(e)=>{
-                                                            setEditInflowAction((prev)=>({
-                                                                  ...prev,
-                                                                  inflow_folder_id: e.target.value
-                                                            }))
-                                                      }}
-                                                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" style={{ maxHeight: '200px', overflowY: 'auto' }}
-                                                >
-                                                      <option value="">フォルダを選択してください</option>
-                                                      {inflowFolders.map(folder => (
-                                                            <option key={folder.id} value={folder.id}>
-                                                            {folder.inflow_folder}
-                                                      </option>
-                                                      ))}
-                                                </select>
+                                    {/* フォルダ選択 - 広告コードありの場合のみ表示 */}
+                                    {editInflowAction.ad_code_option === "with_code" && (
+                                          <div className="space-y-4">
+                                                <div>
+                                                      <label className="block text-sm font-medium text-gray-700 mb-2 text-left">フォルダ選択 <span className="text-red-500">*</span></label>
+                                                      <select
+                                                            value={editInflowAction.inflow_folder_id ?? ""}
+                                                            onChange={(e)=>{
+                                                                  setEditInflowAction((prev)=>({
+                                                                        ...prev,
+                                                                        inflow_folder_id: e.target.value
+                                                                  }))
+                                                            }}
+                                                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500" style={{ maxHeight: '200px', overflowY: 'auto' }}
+                                                      >
+                                                            <option value="">フォルダを選択してください</option>
+                                                            {inflowFolders.map(folder => (
+                                                                  <option key={folder.id} value={folder.id}>
+                                                                  {folder.inflow_folder}
+                                                            </option>
+                                                            ))}
+                                                      </select>
+                                                </div>
+                                          
+                                                <InflowFolderCreate/>
                                           </div>
-                                    
-                                          <InflowFolderCreate/>
-                                    </div>
+                                    )}
                               </div>
+
                                {/* フッター */}
                               <div className="p-4 border-t bg-gray-50 flex justify-end gap-3">
                                     <button 

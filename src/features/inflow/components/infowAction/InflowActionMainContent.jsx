@@ -46,29 +46,13 @@ function InflowActionMainContent({isFetching}) {
             setCollapsedFolders(newCollapsed);
       };
 
-      console.log(inflowActionsData);
-      
+
 
       return (
             <>
 
                   {isFetching ? (
                         <>
-                              {/* Stats Cards Skeleton */}
-                              {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                                    {[...Array(4)].map((_, index) => (
-                                          <div key={index} className="bg-white p-6 rounded-lg border border-gray-200">
-                                                <div className="flex items-center justify-between">
-                                                      <div className="flex-1">
-                                                            <Skeleton variant="text" width={96} height={16} className="mb-2" />
-                                                            <Skeleton variant="text" width={64} height={32} />
-                                                      </div>
-                                                      <Skeleton variant="circular" width={20} height={20} />
-                                                </div>
-                                          </div>
-                                    ))}
-                              </div> */}
-
                               {/* Action Table Skeleton */}
                               <div className="space-y-6">
                                     {[...Array(2)].map((_, folderIndex) => (
@@ -164,62 +148,49 @@ function InflowActionMainContent({isFetching}) {
                         </>
                   ) : (
                         <>
-                              {/* <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-                                    <div className="bg-white p-6 rounded-lg border border-gray-200">
-                                          <div className="flex items-center justify-between">
-                                                <div>
-                                                      <p className="text-sm text-gray-600">総アクション数</p>
-                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">{count}</p>
-                                                </div>
-                                                <i className="fas fa-bolt text-gray-400 text-xl"></i>
-                                          </div>
-                                    </div>
-                                    <div className="bg-white p-6 rounded-lg border border-gray-200">
-                                          <div className="flex items-center justify-between">
-                                                <div>
-                                                      <p className="text-sm text-gray-600">総追加ユーザー</p>
-                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">{userCount}人</p>
-                                                </div>
-                                                <i className="fas fa-users text-gray-400 text-xl"></i>
-                                          </div>
-                                    </div>
-                                    <div className="bg-white p-6 rounded-lg border border-gray-200">
-                                          <div className="flex items-center justify-between">
-                                                <div>
-                                                      <p className="text-sm text-gray-600">アクティブアクション</p>
-                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">10個</p>
-                                                </div>
-                                                <i className="fas fa-play-circle text-green-400 text-xl"></i>
-                                          </div>
-                                    </div>
-                                    <div className="bg-white p-6 rounded-lg border border-gray-200">
-                                          <div className="flex items-center justify-between">
-                                                <div>
-                                                      <p className="text-sm text-gray-600">平均追加数/アクション</p>
-                                                      <p className="text-2xl font-semibold text-gray-900 mt-1">33</p>
-                                                </div>
-                                                <i className="fas fa-chart-line text-gray-400 text-xl"></i>
-                                          </div>
-                                    </div>
-                              </div> */}
-
                               {/* アクションテーブル */}
                               <div className="space-y-6">
                                     {Object.entries(inflowActionsData).length > 0 && (
-                                          Object.entries(inflowActionsData).map(([folderName, actionList]) => {
-                                                const isCollapsed = collapsedFolders.has(folderName);
-                                                if(actionList[0] !== undefined &&  actionList[0]["inflow_actions"]?.length > 0){
-                                                      return (
+                                          <>
+                                                {/* デフォルトURL（なしフォルダ）を最初に表示 */}
+                                                {inflowActionsData['なし'] && inflowActionsData['なし'][0]?.["inflow_actions"]?.length > 0 && (
+                                                      <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                                                      <div className="flex items-center justify-between mb-5">
+                                                            <div className="flex items-center">
+                                                                  <i className="fas fa-home text-green-600 mr-2"></i>
+                                                                  <span className="font-semibold text-green-800">デフォルトURL</span>
+                                                                  <span className="ml-2 text-xs bg-green-100 text-green-700 px-2 py-1 rounded">標準</span>
+                                                            </div>
+                                                      </div>
                                                             <InflowActionList 
-                                                                  key={folderName}
-                                                                  folderName={folderName} 
-                                                                  actionList={actionList} 
-                                                                  isCollapsed={isCollapsed}
+                                                                  key="なし"
+                                                                  folderName="なし"
+                                                                  actionList={inflowActionsData['なし']} 
+                                                                  isCollapsed={collapsedFolders.has('なし')}
                                                                   toggleFolder={toggleFolder}
                                                             />
-                                                      )
+                                                      </div>
+                                                )}
+
+                                                {/* 他のフォルダ */}
+                                                {Object.entries(inflowActionsData)
+                                                      .filter(([folderName]) => folderName !== 'なし')
+                                                      .map(([folderName, actionList]) => {
+                                                            const isCollapsed = collapsedFolders.has(folderName);
+                                                            if(actionList[0] !== undefined && actionList[0]["inflow_actions"]?.length > 0){
+                                                                  return (
+                                                                        <InflowActionList 
+                                                                        key={folderName}
+                                                                        folderName={folderName} 
+                                                                        actionList={actionList} 
+                                                                        isCollapsed={isCollapsed}
+                                                                        toggleFolder={toggleFolder}
+                                                                  />
+                                                                  )
+                                                            }
+                                                      })
                                                 }
-                                          })
+                                          </>
                                     )}
                               </div>
                         </>

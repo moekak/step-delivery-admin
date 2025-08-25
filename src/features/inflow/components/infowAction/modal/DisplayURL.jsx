@@ -45,7 +45,7 @@ function DisplayURL() {
                                     <div className="ml-3">
                                           <h3 className="text-sm font-medium text-blue-800 text-left">Regtan設定</h3>
                                           <div className="mt-2 text-sm text-blue-700">
-                                                <p className="text-left">このURLをRegtanに貼り付けてください。</p>
+                                                <p className="text-left">このURLをrdまたはregに貼り付けてください。</p>
                                           </div>
                                     </div>
                               </div>
@@ -59,7 +59,7 @@ function DisplayURL() {
                                                 readOnly
                                                 className="w-full px-3 py-2 pr-20 border border-gray-300 rounded-md bg-gray-50 text-sm resize-none"
                                                 rows={3}
-                                                value={selectedInflowAction.ad_code}
+                                                value={selectedInflowAction.ad_code ?? "なし"}
                                           />
                                           <button 
                                                 onClick={handleCopyCode}

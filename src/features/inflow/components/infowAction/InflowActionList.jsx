@@ -109,42 +109,45 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
             );
       };
 
-      console.log(actionList);
+
       
       return (
             <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
                   {/* フォルダヘッダー */}
-                  <div className="bg-blue-50 border-b border-blue-100 px-6 py-3">
-                        <div className="flex items-center justify-between relative">
-                              <div className="flex items-center sticky top-0">
-                                    <h3 className="text-sm font-semibold text-blue-900">{folderName}</h3>
-                                    <span className="ml-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">
-                                          {actionList[0]["inflow_actions"].length}個のアクション
-                                    </span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                    <button 
-                                          className="text-blue-500 hover:text-red-600 text-xs transition-colors duration-200 p-1 rounded hover:bg-blue-100"
-                                          onClick={()=>{
-                                                setOpenModal(true);
-                                                setModalMenu("inflowActionFolderDelete");
-                                                setSelectedFolder(actionList[0])
-                                          }}
-                                          title="フォルダを削除"
-                                    >
-                                          <i className="fas fa-trash"></i>
-                                    </button>
+                  {folderName !== "なし" && (
+                        <div className="bg-blue-50 border-b border-blue-100 px-6 py-3">
+                              <div className="flex items-center justify-between relative">
+                                    <div className="flex items-center sticky top-0">
+                                          <h3 className="text-sm font-semibold text-blue-900">{folderName}</h3>
+                                          <span className="ml-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">
+                                                {actionList[0]["inflow_actions"].length}個のアクション
+                                          </span>
+                                    </div>
+                                    <div className="flex items-center gap-2">
+                                          <button 
+                                                className="text-blue-500 hover:text-red-600 text-xs transition-colors duration-200 p-1 rounded hover:bg-blue-100"
+                                                onClick={()=>{
+                                                      setOpenModal(true);
+                                                      setModalMenu("inflowActionFolderDelete");
+                                                      setSelectedFolder(actionList[0])
+                                                }}
+                                                title="フォルダを削除"
+                                          >
+                                                <i className="fas fa-trash"></i>
+                                          </button>
 
-                                    <button 
-                                          className="text-blue-600 hover:text-blue-800 text-xs transition-transform duration-200 p-1 rounded hover:bg-blue-100"
-                                          onClick={() => toggleFolder(folderName)}
-                                          title={isCollapsed ? 'フォルダを展開' : 'フォルダを折りたたむ'}
-                                    >
-                                          <i className={`fas fa-chevron-down transform ${isCollapsed ? '-rotate-90' : 'rotate-0'}`}></i>
-                                    </button>
+                                          <button 
+                                                className="text-blue-600 hover:text-blue-800 text-xs transition-transform duration-200 p-1 rounded hover:bg-blue-100"
+                                                onClick={() => toggleFolder(folderName)}
+                                                title={isCollapsed ? 'フォルダを展開' : 'フォルダを折りたたむ'}
+                                          >
+                                                <i className={`fas fa-chevron-down transform ${isCollapsed ? '-rotate-90' : 'rotate-0'}`}></i>
+                                          </button>
+                                    </div>
                               </div>
                         </div>
-                  </div>
+                  )}
+                  
                   
                   <div className={`transition-all duration-300 ease-in-out ${isCollapsed ? 'max-h-0 overflow-hidden' : 'max-h-full'}`}>
                         {/* overflow-x-autoを削除し、overflowを可視にする */}
@@ -187,7 +190,7 @@ function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
                                                             </div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap">
-                                                            <div className="text-sm font-medium text-gray-900">{action.ad_code}</div>
+                                                            <div className="text-sm font-medium text-gray-900">{action.ad_code ?? "なし"}</div>
                                                       </td>
                                                       <td className="px-6 py-4 whitespace-nowrap">
                                                             <div className="text-sm font-medium text-gray-900">{action.addedFriendCount}人</div>

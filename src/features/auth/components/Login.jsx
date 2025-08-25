@@ -24,7 +24,7 @@ function Login() {
             },
             onSuccess: (data)=>{
                   const token = data["token"]
-                  navigate(`/user/${id}?token=${token}`)
+                  navigate(`/account/${id}?token=${token}`)
             }
       })
 
