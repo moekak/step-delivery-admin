@@ -13,32 +13,22 @@ export const useUserContext = () =>{
 }
 
 export const UserProvider =({children}) =>{
-      const id = useParams()
       const [users, setUsers] = useState([])
       const [originalUsers, setOriginalUsers] = useState([])
       const [selectedUser, setSelectedUser] = useState(null)
-      const [openMenu, setOpenMenu] = useState(false)
       const [action, setAction] = useState("")
-      const [menuId, setMenuId] = useState("")
-      const [prefix, setPrefix] = useState({account_id: id})
-      const [isNewPrefix, setIsNewPrefix] = useState(true)
-
+      const [adCodes, setAdcodes] = useState([]);
 
       const value = {
             users,
             setUsers, 
             selectedUser, 
             setSelectedUser, 
-            openMenu,
-            setOpenMenu,
             action,
             setAction,
-            menuId,
-            setMenuId,
             setOriginalUsers, originalUsers,
-            prefix, setPrefix,
-            isNewPrefix,
-            setIsNewPrefix
+            adCodes,
+            setAdcodes
       }
       
             return (

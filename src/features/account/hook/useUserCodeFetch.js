@@ -1,16 +1,17 @@
 import { useMutation } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
-import { useUserContext } from "../context/UserContext";
+import { useUserContext } from "../../user/context/UserContext";
 import { API_ENDPOINTS } from "../../../config/config";
 import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
+import { useAccountContext } from "../context/useAccount";
 
 export function useUserCodeFetch(){
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
-      const {setPrefix, setIsNewPrefix} = useUserContext()
-      const {setIsFetchError, directToLogin} = useCommonContext()
+      const {setIsFetchError, directToLogin, token} = useCommonContext()
+      const {fetch} = apiClient(token)
+      const {setPrefix, setIsNewPrefix} = useAccountContext()
 
 
       // ユーザー一覧を取得する

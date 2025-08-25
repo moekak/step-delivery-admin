@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTagCommonContext } from '../../features/tag/context/TagCommonContext';
 import { useUserContext } from '../../features/user/context/UserContext';
+import { useCommonContext } from '../../context/CommonContext';
 
 function Menu() {
       const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -9,14 +10,18 @@ function Menu() {
       const navigate = useNavigate();
       const {id} = useParams()
       const {setTags, setOriginalTags} = useTagCommonContext()
+      const {token, account} = useCommonContext()
 
       const menuItems = [
             // {icon: 'fa-tachometer-alt',label: 'ダッシュボード', link: '/'},
-            {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}` },
-            {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`  },
-            {icon: 'fa-paper-plane', label: '流入アクション', link: '/inflow', upcoming: true },
-            {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true  },
+            {icon: 'fa-user-cog', label: 'アカウント管理',  link: `/account/${id}`},
+            {icon: 'fa-users', label: '友だち管理',  link: `/user/${id}`,disabled : !(account.account_status == "1" || account.account_status == "4") },
+            {icon: 'fa-tags', label: 'タグ管理', link: `/tag/${id}`, disabled : !(account.account_status == "1" || account.account_status == "4")  },
+            {icon: 'fa-paper-plane', label: '流入アクション管理', link: `/inflow/${id}`, disabled : !(account.account_status == "1" || account.account_status == "4") },
+            {icon: 'fa-route', label: 'ステップ配信', badge: 'NEW', link: '/stepMessage', upcoming: true, disabled : !(account.account_status == "1" || account.account_status == "4")  },
       ];
+
+    
       return (
             <aside
                   className={`fixed lg:static inset-y-0 left-0 z-50 bg-gray-900 text-white transform transition-all duration-300 ease-in-out ${
@@ -47,13 +52,13 @@ function Menu() {
                                     className="relative group"
                               >
                                     <div
-                                          onClick={!item.upcoming ? ()=>{
-                                                navigate(`${item.link}`);
+                                          onClick={!item.upcoming && !item.disabled && item.link !== location.pathname ? ()=>{
+                                                navigate(`${item.link}?token=${token}`);
                                                 setTags([])
                                                 setOriginalTags([])
                                           } : undefined}
                                           className={`flex items-center justify-between px-4 py-3 mb-1 rounded-lg transition-colors duration-200 lg:px-3 lg:justify-center min-[1600px]:px-4 min-[1600px]:justify-between ${
-                                                item.upcoming 
+                                                item.upcoming || item.disabled
                                                       ? 'text-gray-500 bg-gray-800/50 cursor-not-allowed opacity-60' 
                                                       : item.link === location.pathname 
                                                             ? 'bg-primary text-white cursor-pointer' 
@@ -61,8 +66,8 @@ function Menu() {
                                           }`}
                                     >
                                           <div className="flex items-center space-x-3 lg:justify-center min-[1600px]:justify-start">
-                                                <i className={`fas ${item.icon} w-5 ${item.upcoming ? 'opacity-50' : ''}`}></i>
-                                                <span className={`${item.upcoming ? 'opacity-70' : ''} lg:hidden min-[1600px]:block`}>
+                                                <i className={`fas ${item.icon} w-5 ${item.upcoming || item.disabled ? 'opacity-50' : ''}`}></i>
+                                                <span className={`${item.upcoming || item.disabled ? 'opacity-70' : ''} lg:hidden min-[1600px]:block`}>
                                                       {item.label}
                                                 </span>
                                                 {item.upcoming && (

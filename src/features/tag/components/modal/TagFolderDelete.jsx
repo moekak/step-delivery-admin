@@ -5,7 +5,7 @@ import { useCommonContext } from "../../../../context/CommonContext"
 
 
 function TagFolderDelete() {
-      const {errors, resetState} = useCommonContext()
+      const {errors, resetState,setErrors} = useCommonContext()
       const { tagFolders, selectedFolderName} = useTagCommonContext()
       const [confirmText, setConfirmText] = useState('')
       const [isConfirmed, setIsConfirmed] = useState(true)
@@ -13,6 +13,8 @@ function TagFolderDelete() {
 
       // 選択されたフォルダの情報を取得
       const selectedFolder = tagFolders?.find(folder => folder.name === selectedFolderName)
+      console.log(selectedFolder);
+      
 
       const handleSubmit = (e) => {
             e.preventDefault()
@@ -120,7 +122,10 @@ function TagFolderDelete() {
                               </button>
                               <button 
                                     className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" 
-                                    onClick={() =>  resetState()}
+                                    onClick={() =>  {
+                                          resetState()
+                                          setErrors([])
+                                    }}
                                     disabled={isDeleting}
                               >
                                     キャンセル

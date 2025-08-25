@@ -44,22 +44,40 @@ return (
                                           <div>
                                                 <h1 className="text-2xl font-semibold text-gray-900 text-left">タグ管理</h1>
                                           </div>
-                                          {activeTab === 'tags' && (
-                                                isPending ? (
-                                                      <Skeleton variant="rectangular" width={120} height={40} />
-                                                ) : (
+                                          <div className='flex gap-3'>
+                                                {activeTab === 'tags' && (
+                                                      isPending ? (
+                                                            <Skeleton variant="rectangular" width={120} height={40} />
+                                                      ) : (
+                                                            <button
+                                                            onClick={(e)=>{
+                                                                  setModalMenu("tagCreate")
+                                                                  setOpenModal(true)
+                                                            }}
+                                                                  className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors"
+                                                            >
+                                                                  <i className="fas fa-plus mr-2"></i>
+                                                                  新規タグ作成
+                                                            </button>
+                                                      )
+                                                )}
+                                                {/* 右側のアクションボタン */}
+                                                <div className="flex items-center gap-3">
+                                                      
+                                                      {/* 更新ボタン */}
                                                       <button
-                                                      onClick={(e)=>{
-                                                            setModalMenu("tagCreate")
-                                                            setOpenModal(true)
-                                                      }}
-                                                            className="inline-flex items-center px-4 py-2 bg-primary text-white rounded-md hover:bg-primary-600 transition-colors"
+                                                            className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                                                            title="データを更新"
+                                                            onClick={() => {
+                                                                  mutate()
+                                                            }}
                                                       >
-                                                            <i className="fas fa-plus mr-2"></i>
-                                                            新規タグ作成
+                                                            <i className={`fas fa-sync-alt text-sm transition-transform duration-500 ${isPending ? 'animate-spin' : ''}`}></i>
+                                                            <span className="hidden sm:inline">更新</span>
                                                       </button>
-                                                )
-                                          )}
+                                                </div>
+                                          </div>
+                                          
                                     </div>
                               </div>
                         </div>

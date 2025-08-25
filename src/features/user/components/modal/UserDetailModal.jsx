@@ -78,9 +78,10 @@ function UserDetailModal({ user }) {
                               <div className="mb-4">
                                     <p className="text-sm font-medium mb-2 text-left">メモ</p>
                                     <textarea 
-                                          className="w-full p-2 border border-gray-200 rounded text-sm focus:border-blue-400 focus:outline-none"
+                                          className="w-full p-2 border border-gray-200 rounded text-sm focus:outline-none" readOnly tabIndex="-1"
                                           rows="3" 
                                           defaultValue={user.chat_user_details?.notes}
+                                          
                                     />
                               </div>
 

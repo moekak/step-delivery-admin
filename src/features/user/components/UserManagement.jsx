@@ -10,7 +10,7 @@ import SearchFilterUI from './SearchFilterUI'
 import { useCommonContext } from '../../../context/CommonContext'
 import { useUserSearchContext } from '../context/UserSearchContext'
 import ErrorDialog from '../../../components/ui/ErrorDialog'
-import UserIdSettingModal from './modal/UserIdSettingModal'
+
 
 // メインコンポーネント
 function UserManagement() {
@@ -46,33 +46,21 @@ function UserManagement() {
                               <div className="px-6 py-4">
                                     <div className="flex items-center justify-between">
                                           <div>
-                                                <h1 className="text-2xl font-semibold text-gray-900 text-left">ユーザー管理</h1>
+                                                <h1 className="text-2xl font-semibold text-gray-900 text-left">友達管理</h1>
                                           </div>
                                            {/* 右側のアクションボタン */}
                                           <div className="flex items-center gap-3">
-                                                {/* 顧客コード設定ボタン */}
-                                                <button
-                                                      onClick={()=> {
-                                                            setOpenModal(true)
-                                                            setModalMenu("userId")
-                                                      }}
-                                                      className="flex items-center gap-2 px-4 py-2 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"
-                                                      title="顧客コード設定"
-                                                >
-                                                      <i className="fas fa-cog text-sm"></i>
-                                                      <span className="hidden sm:inline">顧客コード設定</span>
-                                                </button>
                                                 
                                                 {/* 更新ボタン */}
                                                 <button
                                                       className="flex items-center gap-2 px-4 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
                                                       title="データを更新"
-                                                      onClick={()=> {
+                                                      onClick={() => {
                                                             mutate()
                                                             clearAllFilters()
                                                       }}
                                                 >
-                                                      <i className="fas fa-sync-alt text-sm"></i>
+                                                      <i className={`fas fa-sync-alt text-sm transition-transform duration-500 ${isPending ? 'animate-spin' : ''}`}></i>
                                                       <span className="hidden sm:inline">更新</span>
                                                 </button>
                                           </div>
@@ -88,7 +76,7 @@ function UserManagement() {
                                     <SearchFilterUI/>
 
                                     {/* ユーザーテーブル */}
-                                    <div className="bg-white rounded-lg border border-gray-200">
+                                    <div className="bg-white rounded-lg border border-gray-200 mb-12">
                                           <div className="overflow-x-auto">
                                                 <table className="min-w-full">
                                                       <thead className="bg-gray-50">
@@ -177,9 +165,6 @@ function UserManagement() {
                   )}
                   {openModal && modalMenu === "userEdit" && (
                         <UserEditModal />
-                  )}
-                  {openModal && modalMenu === "userId" && (
-                        <UserIdSettingModal/>
                   )}
             </div>
       )

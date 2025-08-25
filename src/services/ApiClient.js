@@ -1,8 +1,7 @@
 import axios from "axios";
 
-export function apiClient() {
+export function apiClient(token) {
       const fetch = async (url, data = {}) => {
-            const token = localStorage.getItem("token");
 
             const response = await axios.post(url, data, {
                   headers: {

@@ -9,11 +9,11 @@ import { useCommonContext } from "../../../context/CommonContext"
 import { useUserSearchContext } from "../context/UserSearchContext"
 
 export function useUserEditFetch(){
-      const {fetch} = apiClient()
       const {setUsers, selectedUser,  setSelectedUser, setOriginalUsers} = useUserContext()
-      const {errorProcess, setSuccessMessage, setOpenModal, directToLogin} = useCommonContext()
+      const {errorProcess, setSuccessMessage, setOpenModal, directToLogin, token} = useCommonContext()
       const {clearAllFilters} = useUserSearchContext()
       const {id} = useParams()
+      const {fetch} = apiClient(token)
 
       // ユーザーデータを更新する
       const submitUser = async(data) =>{

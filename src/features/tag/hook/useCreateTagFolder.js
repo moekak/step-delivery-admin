@@ -9,11 +9,11 @@ import { useParams } from "react-router-dom";
 
 export function useCreateTagFolder(){
       const [isFetchingData, setIsFetchingData] = useState(true)
-      const {setErrors, setSuccessMessage, errorProcess,directToLogin} = useCommonContext()
-      const { setTagFolder } = useTagCommonContext()
-      const {fetch} = apiClient()
+      const {setErrors, setSuccessMessage, errorProcess,directToLogin, token} = useCommonContext()
+      const { setTagFolder} = useTagCommonContext()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
-  
+
 
       // 新規タグフォルダを作成する
       const submitTagFolder = async(data) =>{

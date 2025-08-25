@@ -10,12 +10,12 @@ import { useCommonContext } from '../../../../context/CommonContext'
 
 
 function TagCreateModal() {
-      const { errors, successMessage} = useCommonContext()
+      const { errors, successMessage,setErrors} = useCommonContext()
       const {sendingTagData,setSendingTagData, tagFolder, tagLength, setTagLength, descriptionLength, setDescriptionLength, resetTagModal } = useTagCommonContext()
       const {colorOptions} = useTagCommonContext()
       const {mutate, isPending} = useCreateTag()
       
-      const id = useParams()
+      const {id} = useParams()
       const accountId = {"account_id": id}
       const {fetchTagFolder, isFetchingData} = useCreateTagFolder()
 
@@ -37,7 +37,7 @@ function TagCreateModal() {
 
       return (
             <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-                  <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-hidden shadow-xl">
+                  <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-auto shadow-xl">
                         <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                               <h2 className="text-lg font-semibold">新規タグ作成</h2>
                               <button className="text-gray-400 hover:text-gray-600" disabled={isPending} 
@@ -253,6 +253,7 @@ function TagCreateModal() {
                                     <button className="flex-1 px-4 py-2 bg-white text-gray-700 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors" disabled={isPending} 
                                           onClick={()=>{
                                                 resetTagModal()
+                                                setErrors([])
                                           }}
                                     >
                                           キャンセル

@@ -6,10 +6,10 @@ import { useCommonContext } from "../../../context/CommonContext";
 import { useParams } from "react-router-dom";
 
 export function useCreateTag(){
-      const {setErrors, setSuccessMessage, errorProcess, directToLogin} = useCommonContext()
+      const {setErrors, setSuccessMessage, errorProcess, directToLogin, token} = useCommonContext()
       const {setTotalTagsCount,totalTagsCount, setOriginalTags, setIsTagCreateSuccess, setIsSearching} = useTagCommonContext()
       const {setSendingTagData, setTags} = useTagCommonContext()
-      const {fetch} = apiClient()
+      const {fetch} = apiClient(token)
       const {id} = useParams()
 
       // 新規タグを作成する
@@ -28,6 +28,8 @@ export function useCreateTag(){
             },
             onSuccess: (data)=>{
                   const newTags = data.data
+                  console.log(newTags);
+                  
                   setIsSearching(false)
                   setTags(newTags)
                   setOriginalTags(newTags)

@@ -8,14 +8,14 @@ import { useCommonContext } from "../../../context/CommonContext";
 
 
 export function useDeleteTag(){
-      const {setSuccessMessage, setOpenModal, errorProcess, directToLogin} = useCommonContext()
-      const {selectedTagId, setTags, setIsTagDeleteSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
-      const id = useParams()
+      const {setSuccessMessage, setOpenModal, errorProcess, directToLogin, token} = useCommonContext()
+      const {selectedTags, setTags, setIsTagDeleteSuccess,setOriginalTags,setIsSearching  } = useTagCommonContext()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
+      const {fetch} = apiClient(token)
 
       const destroyTag = async() =>{
-            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG}/${selectedTagId}`, data)
+            const response = await fetch(`${API_ENDPOINTS.DELETE_TAG}/${selectedTags.id}`, data)
             return response.data
       }
 

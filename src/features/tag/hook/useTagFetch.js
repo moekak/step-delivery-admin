@@ -6,12 +6,12 @@ import { apiClient } from "../../../services/ApiClient";
 import { useCommonContext } from "../../../context/CommonContext";
 
 export function useTagFetch(type = null){
-      const id = useParams()
+      const {id} = useParams()
       const data = {"account_id": id}
-      const {fetch} = apiClient()
       const {setTags, setOriginalTags, setIsSearching } = useTagCommonContext()
-      const {setIsFetchError, directToLogin} = useCommonContext()
+      const {setIsFetchError, directToLogin, token} = useCommonContext()
       const URL = type === "byFolder" ? API_ENDPOINTS.GET_TAGS_BY_FOLDER : API_ENDPOINTS.GET_TAGS
+      const {fetch} = apiClient(token)
 
       
       // タグデータ覧を取得する
@@ -29,6 +29,8 @@ export function useTagFetch(type = null){
             },
             
             onSuccess: (data)=>{
+                  console.log(data);
+                  
                   setIsSearching(false)
                   const tags = data.data
                   setIsFetchError(false)

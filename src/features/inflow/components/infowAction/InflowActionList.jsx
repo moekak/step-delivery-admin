@@ -1,242 +1,231 @@
-import React, { useState } from 'react'
-import { useInflowActionContext } from '../../context/InflowActionContext'
 
-function InflowActionList() {
-      const {tags, setSelectedAction, setShowActionTagModal, filteredActions, setShowUserDetailModal, setActiveTab} = useInflowActionContext()
-      const [showUrlModal, setShowUrlModal] = useState(false)
-      const [selectedUrl, setSelectedUrl] = useState('')
-      const [selectedActionName, setSelectedActionName] = useState('')
-      const [copySuccess, setCopySuccess] = useState(false)
-      const [openMenuId, setOpenMenuId] = useState(null)
+import { useRef, useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useCommonContext } from '../../../../context/CommonContext';
+import { useInflowActionContext } from '../../context/InflowActionContext';
 
-      const handleShowUrl = (action) => {
-            // URLを生成（実際のURLパターンに合わせて変更してください）
-            const baseUrl = window.location.origin
-            const actionUrl = `${baseUrl}/line/add-friend?action=${action.uniqueId || action.id}`
-            
-            setSelectedUrl(actionUrl)
-            setSelectedActionName(action.actionName)
-            setShowUrlModal(true)
-            setCopySuccess(false)
-            setOpenMenuId(null)
-      }
+function InflowActionList({folderName, actionList, isCollapsed, toggleFolder}) {
+      const {setOpenModal, setModalMenu, setOpenMenu, openMenu, menuId, setMenuId} = useCommonContext()
+      const {setActiveTab,setSelectedInflowAction,setSelectedFolder } = useInflowActionContext()
 
-      const handleCopyUrl = async () => {
-            try {
-                  await navigator.clipboard.writeText(selectedUrl)
-                  setCopySuccess(true)
-                  setTimeout(() => setCopySuccess(false), 2000)
-            } catch (err) {
-                  console.error('コピーに失敗しました:', err)
+      const timeoutRef = useRef(null);
+      const [menuPosition, setMenuPosition] = useState({ top: 0, left: 0 });
+      const buttonRefs = useRef({});
+
+      const handleMouseEnter = () => {
+            clearTimeout(timeoutRef.current);
+            setOpenMenu(true);
+      };
+
+      const handleMouseLeave = () => {
+            timeoutRef.current = setTimeout(() => {
+                  setOpenMenu(false);
+                  setMenuId(null);
+            }, 400);
+      };
+
+      const handleMenuClick = (actionId, event) => {
+            const buttonElement = buttonRefs.current[actionId];
+            if (buttonElement) {
+                  const rect = buttonElement.getBoundingClientRect();
+                  setMenuPosition({
+                        top: rect.bottom + window.scrollY,
+                        left: rect.right - 192 + window.scrollX // 192px = w-48
+                  });
             }
-      }
+            setOpenMenu(true);
+            setMenuId(actionId);
+      };
 
-      const toggleMenu = (actionId) => {
-            setOpenMenuId(openMenuId === actionId ? null : actionId)
-      }
+      // メニューコンポーネント
+      const DropdownMenu = ({ action }) => {
+            if (!openMenu || menuId !== action.id) return null;
 
-      // メニュー外クリックで閉じる
-      React.useEffect(() => {
-            const handleClickOutside = (event) => {
-                  if (!event.target.closest('.action-menu')) {
-                        setOpenMenuId(null)
-                  }
-            }
+            return createPortal(
+                  <div 
+                        className="fixed w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50"
+                        style={{
+                              top: `${menuPosition.top}px`,
+                              left: `${menuPosition.left}px`
+                        }}
+                        onMouseEnter={handleMouseEnter}
+                        onMouseLeave={handleMouseLeave}
+                  >
+                        <div className="py-1">
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowURL")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-link mr-3 text-purple-600"></i>
+                                    URLを表示
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowActionEdit")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-edit mr-3 text-blue-600"></i>
+                                    編集
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setActiveTab("detail")
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                          setSelectedInflowAction(action)
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-chart-bar mr-3 text-green-600"></i>
+                                    詳細
+                              </button>
+                              <button
+                                    onClick={() => {
+                                          setModalMenu("inflowActionDelete")
+                                          setOpenModal(true)
+                                          setSelectedInflowAction(action)
+                                          setOpenMenu(false);
+                                          setMenuId(null);
+                                    }}
+                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
+                              >
+                                    <i className="fas fa-trash mr-3 text-red-600"></i>
+                                    削除
+                              </button>
+                        </div>
+                  </div>,
+                  document.body
+            );
+      };
 
-            document.addEventListener('click', handleClickOutside)
-            return () => document.removeEventListener('click', handleClickOutside)
-      }, [])
 
+      
       return (
-            <>
-                  <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-                        <table className="min-w-full">
-                              <thead className="bg-gray-50">
-                                    <tr>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">アクション名</th>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ステータス</th>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">広告コード</th>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">追加人数</th>
-                                          <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">作成日</th>
-                                          <th className="relative px-6 py-3"><span className="sr-only">アクション</span></th>
-                                    </tr>
-                              </thead>
-                              <tbody className="bg-white divide-y divide-gray-200">
-                                    {filteredActions.map(action => (
-                                          <tr key={action.id} className="hover:bg-gray-50">
-                                                <td className="px-6 py-4 whitespace-nowrap">
-                                                      <div className="flex items-center">
-                                                            <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center">
-                                                                  <i className="fas fa-bolt text-blue-600"></i>
-                                                            </div>
-                                                            <div className="ml-4">
-                                                                  <div className="text-sm font-medium text-gray-900">{action.actionName}</div>
-                                                            </div>
-                                                      </div>
-                                                </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
-                                                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                                                            action.status === 'active' ? 'bg-green-100 text-green-800' :
-                                                            action.status === 'paused' ? 'bg-yellow-100 text-yellow-800' :
-                                                            'bg-gray-100 text-gray-800'
-                                                      }`}>
-                                                            {action.status === 'active' ? 'アクティブ' :
-                                                            action.status === 'paused' ? '一時停止' : '完了'}
-                                                      </span>
-                                                </td>
-                                                <td className="px-6 py-4">
-                                                      <div className="flex flex-wrap gap-1">
-                                                            {action.tags.map(tagId => {
-                                                                  const tag = tags.find(t => t.id === tagId)
-                                                                  return tag ? (
-                                                                        <span
-                                                                              key={tag.id}
-                                                                              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium"
-                                                                              style={{ 
-                                                                                    backgroundColor: `${tag.color}20`,
-                                                                                    color: tag.color
-                                                                              }}
-                                                                        >
-                                                                              {tag.name}
-                                                                        </span>
-                                                                  ) : null
-                                                            })}
-                                                      </div>
-                                                </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
-                                                      <div className="text-sm font-medium text-gray-900">aa001</div>
-                                                </td>
-                                                <td className="px-6 py-4 whitespace-nowrap">
-                                                      <div className="text-sm font-medium text-gray-900">{action.addedCount}人</div>
-                                                </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                                      {action.createdDate}
-                                                </td>
-                                                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                                                      <div className="relative action-menu">
-                                                            <button 
-                                                                  onClick={() => toggleMenu(action.id)}
-                                                                  className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors"
-                                                                  title="メニュー"
-                                                            >
-                                                                  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
-                                                                        <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
-                                                                  </svg>
-                                                            </button>
-
-                                                            {openMenuId === action.id && (
-                                                                  <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-10">
-                                                                        <div className="py-1">
-                                                                              <button
-                                                                                    onClick={() => handleShowUrl(action)}
-                                                                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                              >
-                                                                                    <i className="fas fa-link mr-3 text-purple-600"></i>
-                                                                                    URLを表示
-                                                                              </button>
-                                                                              <button
-                                                                                    onClick={() => {
-                                                                                          setSelectedAction(action)
-                                                                                          setShowActionTagModal(true)
-                                                                                          setOpenMenuId(null)
-                                                                                    }}
-                                                                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                              >
-                                                                                    <i className="fas fa-edit mr-3 text-blue-600"></i>
-                                                                                    編集
-                                                                              </button>
-                                                                              <button
-                                                                                    onClick={() => {
-                                                                                          setActiveTab('detail')
-                                                                                          setSelectedAction(action)
-                                                                                          setShowUserDetailModal(true)
-                                                                                          setOpenMenuId(null)
-                                                                                    }}
-                                                                                    className="group flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 w-full text-left"
-                                                                              >
-                                                                                    <i className="fas fa-chart-bar mr-3 text-green-600"></i>
-                                                                                    詳細
-                                                                              </button>
-                                                                        </div>
-                                                                  </div>
-                                                            )}
-                                                      </div>
-                                                </td>
-                                          </tr>
-                                    ))}
-                              </tbody>
-                        </table>
-                  </div>
-
-                  {/* URL表示モーダル */}
-                  {showUrlModal && (
-                        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-                              <div className="bg-white rounded-lg max-w-2xl w-full shadow-xl">
-                                    {/* モーダルヘッダー */}
-                                    <div className="px-6 py-4 border-b border-gray-200">
-                                          <div className="flex items-center justify-between">
-                                                <h3 className="text-lg font-semibold text-gray-900">
-                                                      {selectedActionName} - 流入URL
-                                                </h3>
-                                                <button 
-                                                      onClick={() => setShowUrlModal(false)}
-                                                      className="text-gray-400 hover:text-gray-600 transition-colors"
-                                                >
-                                                      <i className="fas fa-times text-xl"></i>
-                                                </button>
-                                          </div>
+            <div key={folderName} className="bg-white rounded-lg border border-gray-200 shadow-sm overflow-hidden">
+                  {/* フォルダヘッダー */}
+                  {folderName !== "なし" && (
+                        <div className="bg-blue-50 border-b border-blue-100 px-6 py-3">
+                              <div className="flex items-center justify-between relative">
+                                    <div className="flex items-center sticky top-0">
+                                          <h3 className="text-sm font-semibold text-blue-900">{folderName}</h3>
+                                          <span className="ml-2 text-xs text-blue-600 bg-blue-100 px-2 py-1 rounded-full">
+                                                {actionList[0]["inflow_actions"].length}個のアクション
+                                          </span>
                                     </div>
+                                    <div className="flex items-center gap-2">
+                                          <button 
+                                                className="text-blue-500 hover:text-red-600 text-xs transition-colors duration-200 p-1 rounded hover:bg-blue-100"
+                                                onClick={()=>{
+                                                      setOpenModal(true);
+                                                      setModalMenu("inflowActionFolderDelete");
+                                                      setSelectedFolder(actionList[0])
+                                                }}
+                                                title="フォルダを削除"
+                                          >
+                                                <i className="fas fa-trash"></i>
+                                          </button>
 
-                                    {/* モーダルボディ */}
-                                    <div className="px-6 py-6">
-                                          <div className="mb-4">
-                                                <p className="text-sm text-gray-600 mb-2">
-                                                      このURLを使用して、友だち追加ページへの流入を計測できます。
-                                                </p>
-                                          </div>
-
-                                          <div className="relative">
-                                                <div className="bg-gray-50 rounded-lg p-4 pr-12 font-mono text-sm break-all">
-                                                      {selectedUrl}
-                                                </div>
-                                                <button
-                                                      onClick={handleCopyUrl}
-                                                      className="absolute top-1/2 right-3 transform -translate-y-1/2 text-gray-600 hover:text-gray-800 transition-colors"
-                                                      title="URLをコピー"
-                                                >
-                                                      {copySuccess ? (
-                                                            <i className="fas fa-check text-green-600"></i>
-                                                      ) : (
-                                                            <i className="fas fa-copy"></i>
-                                                      )}
-                                                </button>
-                                          </div>
-
-                                          {copySuccess && (
-                                                <p className="mt-2 text-sm text-green-600">
-                                                      URLをクリップボードにコピーしました！
-                                                </p>
-                                          )}
-
-                                    </div>
-
-                                    {/* モーダルフッター */}
-                                    <div className="px-6 py-4 border-t border-gray-200 bg-gray-50">
-                                          <div className="flex justify-end">
-                                                <button
-                                                      onClick={() => setShowUrlModal(false)}
-                                                      className="px-4 py-2 text-sm font-medium text-white bg-gray-600 border border-transparent rounded-md hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500"
-                                                >
-                                                      閉じる
-                                                </button>
-                                          </div>
+                                          <button 
+                                                className="text-blue-600 hover:text-blue-800 text-xs transition-transform duration-200 p-1 rounded hover:bg-blue-100"
+                                                onClick={() => toggleFolder(folderName)}
+                                                title={isCollapsed ? 'フォルダを展開' : 'フォルダを折りたたむ'}
+                                          >
+                                                <i className={`fas fa-chevron-down transform ${isCollapsed ? '-rotate-90' : 'rotate-0'}`}></i>
+                                          </button>
                                     </div>
                               </div>
                         </div>
                   )}
-            </>
-      )
+                  
+                  
+                  <div className={`transition-all duration-300 ease-in-out ${isCollapsed ? 'max-h-0 overflow-hidden' : 'max-h-full'}`}>
+                        {/* overflow-x-autoを削除し、overflowを可視にする */}
+                        <div className="overflow-visible">
+                              <table className="min-w-full">
+                                    <thead className="bg-gray-50">
+                                          <tr>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">アクション名</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">タグ</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">広告コード</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">追加数</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">友達追加率</th>
+                                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">作成日</th>
+                                                <th className="relative px-6 py-3"><span className="sr-only">アクション</span></th>
+                                          </tr>
+                                    </thead>
+                                    <tbody className="bg-white divide-y divide-gray-200">
+                                          {actionList[0]["inflow_actions"].map(action => (
+                                                <tr key={action.id} className="hover:bg-gray-50 transition-colors duration-150">
+                                                      <td className="px-6 py-4 whitespace-nowrap">
+                                                            <div className="flex items-center">
+                                                                  <div className="h-10 w-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+                                                                        <i className="fas fa-bolt text-blue-600"></i>
+                                                                  </div>
+                                                                  <div className="ml-4">
+                                                                        <div className="text-sm font-medium text-gray-900">{action.action_name}</div>
+                                                                  </div>
+                                                            </div>
+                                                      </td>
+                                                      <td className="px-6 py-4">
+                                                            <div className="flex flex-wrap gap-1">
+                                                                  {action.inflow_action_tags.map((tag)=>{
+                                                                        return(
+                                                                              <span key={tag["tag"].id} className="inline-flex items-center px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full font-medium">
+                                                                                    <div className="w-2 h-2 rounded-full mr-1.5 flex-shrink-0" style={{ backgroundColor: tag["tag"].tag_color }} />
+                                                                                    {tag["tag"]["tag_name"]}
+                                                                              </span> 
+                                                                        )
+                                                                  })}
+                                                            </div>
+                                                      </td>
+                                                      <td className="px-6 py-4 whitespace-nowrap">
+                                                            <div className="text-sm font-medium text-gray-900">{action.ad_code ?? "なし"}</div>
+                                                      </td>
+                                                      <td className="px-6 py-4 whitespace-nowrap">
+                                                            <div className="text-sm font-medium text-gray-900">{action.addedFriendCount}人</div>
+                                                      </td>
+                                                      <td className="px-6 py-4 whitespace-nowrap">
+                                                            <div className="text-sm font-medium text-gray-900">
+                                                                  {action.addedFriendPercent}%
+                                                            </div>
+                                                      </td>
+                                                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{action.created_at_formatted}</td>
+                                                      <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                                            <div className="relative action-menu inline-block">
+                                                                  <button 
+                                                                        ref={el => buttonRefs.current[action.id] = el}
+                                                                        className="text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-100 transition-colors" 
+                                                                        title="メニュー"
+                                                                        onClick={(e) => handleMenuClick(action.id, e)}
+                                                                        onMouseEnter={handleMouseEnter}
+                                                                        onMouseLeave={handleMouseLeave}
+                                                                  >
+                                                                        <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                                                                              <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                                                                        </svg>
+                                                                  </button>
+                                                                  <DropdownMenu action={action} />
+                                                            </div>
+                                                      </td>
+                                                </tr>
+                                          ))}
+                                    </tbody>
+                              </table>
+                        </div>
+                  </div>
+            </div>
+      );
 }
 
 export default InflowActionList

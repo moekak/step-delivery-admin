@@ -11,7 +11,7 @@ import { useCommonContext } from '../../../../context/CommonContext'
 function UserEditModal() {
       const id = useParams()
       const [showTagModal, setShowTagModal] = useState(false)
-      const {errors, setOpenModal, setModalMenu} = useCommonContext()
+      const {errors, setOpenModal, setModalMenu, setErrors} = useCommonContext()
       const {mutate, isPending} = useUserEditFetch()
       const {selectedUser} = useUserContext()
       const [editedUser, setEditedUser] = useState({
@@ -34,13 +34,14 @@ function UserEditModal() {
       return (
             <>
                   <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-                        <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-hidden shadow-xl">
+                        <div className="bg-white rounded-lg w-full max-w-xl max-h-[90vh] overflow-auto shadow-xl">
                               {/* ヘッダー */}
                               <div className="p-4 border-b flex items-center justify-between bg-gray-50">
                                     <h2 className="text-lg font-semibold">ユーザー情報を編集</h2>
                                     <button className="text-gray-400 hover:text-gray-600" disabled={isPending} onClick={()=> {
                                           setOpenModal(false)
                                           setModalMenu("")
+                                          setErrors([])
                                     }}>
                                           <i className="fas fa-times text-lg"></i>
                                     </button>
@@ -78,7 +79,7 @@ function UserEditModal() {
 
                                     {/* タグセクション */}
                                     <div className="mb-6">
-                                          <h3 className="text-sm font-semibold text-gray-700 mb-2 text-left">タグ</h3>
+                                          <h3 className="text-sm font-semibold text-gray-700 mb-2 text-left">タグ <span className="text-red-500">*</span></h3>
                                           <button 
                                                 onClick={() => setShowTagModal(true)}
                                                 disabled={isPending}
@@ -133,6 +134,7 @@ function UserEditModal() {
                                           onClick={()=> {
                                                 setOpenModal(false)
                                                 setModalMenu("")
+                                                setErrors([])
                                           }}>
                                           キャンセル
                                     </button>
@@ -141,7 +143,7 @@ function UserEditModal() {
                   </div>
 
                   {/* タグ選択モーダル */}
-                  {showTagModal && <ChooseTagModal setShowTagModal={setShowTagModal} setEditedUser={setEditedUser} editedUser={editedUser}/>}
+                  {showTagModal && <ChooseTagModal setShowTagModal={setShowTagModal} setData={setEditedUser} selectedTags={editedUser["tags"]}/>}
             </>
       )
 }

@@ -24,8 +24,7 @@ function Login() {
             },
             onSuccess: (data)=>{
                   const token = data["token"]
-                  localStorage.setItem("token", token)
-                  navigate(`/user/${id}`)
+                  navigate(`/account/${id}?token=${token}`)
             }
       })
 

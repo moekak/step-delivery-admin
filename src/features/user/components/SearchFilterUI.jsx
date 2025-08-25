@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react';
 import { useTagFetch } from '../../tag/hook/useTagFetch';
 import { useTagCommonContext } from '../../tag/context/TagCommonContext';
 import { useUserSearchContext } from '../context/UserSearchContext';
+import { useUserContext } from '../context/UserContext';
 
 const SearchFilterUI = () => {
       const {resultsCount, clearAllFilters, filterUser, searchQuery, setSearchQuery, showFilters, setShowFilters, sortBy, setSortBy, selectedTags, setSelectedTags, dateRange, setDateRange, activityStatus, setActivityStatus, adCode,setAdcode} = useUserSearchContext()
       const {mutate, isPending} = useTagFetch()
       const {tags}  = useTagCommonContext()
+      const {adCodes} = useUserContext()
+
+      console.log(adCode);
 
       useEffect(()=>{
             mutate()
@@ -14,8 +18,7 @@ const SearchFilterUI = () => {
 
       useEffect(()=>{
             filterUser()
-            console.log(sortBy);
-            
+
       }, [searchQuery, selectedTags, adCode, activityStatus, dateRange, sortBy])
 
 
@@ -29,7 +32,7 @@ const SearchFilterUI = () => {
                                     <i className="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
                                     <input
                                           type="text"
-                                          placeholder="名前、ID、LINE IDで検索..."
+                                          placeholder="名前で検索..."
                                           value={searchQuery}
                                           onChange={(e) => setSearchQuery(e.target.value)}
                                           className="w-full pl-10 pr-10 py-2 h-10 bg-white border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 text-sm"
@@ -152,10 +155,10 @@ const SearchFilterUI = () => {
                                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
                                                 >
                                                 <option value="all">すべて</option>
-                                                <option value="aa001">aa001</option>
-                                                <option value="aa002">aa002</option>
-                                                <option value="aa003">aa003</option>
-                                                <option value="aa004">aa004</option>
+                                                {adCodes.map((code)=>{
+                                                      return <option value={code}>{code}</option>
+                                                })}
+
                                           </select>
                                     </div>
                               </div>

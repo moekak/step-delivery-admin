@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 export const CommonContext = createContext()
 
@@ -19,8 +19,13 @@ export const CommonProvider =({children}) =>{
       const [openModal, setOpenModal] = useState(false) // モーダルの表示非表示切り替え
       const [modalMenu, setModalMenu] = useState("") //モーダルのメニュー
       const [shouldShowModal, setShouldShowModal] = useState(false) //処理成功時にモーダルを表示すべきか消すべきか
+      const [openMenu, setOpenMenu] = useState(false)
+      const [menuId, setMenuId] = useState("")
+      const [openMenuId, setOpenMenuId] = useState("")
       const navigate = useNavigate()
-
+      const [searchParams] = useSearchParams();
+      const token = searchParams.get('token');
+      const [account, setAccount] = useState(null)
 
       // 処理失敗時の処理
       const errorProcess = (error) =>{
@@ -69,7 +74,17 @@ export const CommonProvider =({children}) =>{
             errorProcess,
             isFetchError,
             setIsFetchError,
-            directToLogin
+            directToLogin,
+            openMenu,
+            setOpenMenu,
+            menuId,
+            setMenuId,
+            openMenuId,
+            setOpenMenuId,
+            token,
+            account,
+            setAccount
+
       }
       
             return (
